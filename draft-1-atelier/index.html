@@ -33,13 +33,13 @@
 
     /* Announcement bar */
     .promo-strip {
-      background: var(--clay);
+      background: linear-gradient(90deg, #F3DFD2 0%, #F9E9DC 50%, #F2DDD0 100%);
       color: var(--ink);
       font-size: 12.5px;
       text-align: center;
-      padding: 9px 16px;
+      padding: 10px 16px;
       letter-spacing: 0.02em;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(179, 92, 55, 0.2);
     }
     .promo-strip strong { color: var(--accent); }
 
@@ -53,9 +53,8 @@
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 14px 24px;
+      width: 100%;
+      padding: 15px clamp(24px, 4vw, 68px);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -106,17 +105,16 @@
       padding: 0 6px;
     }
 
-    /* HERO ATELIER 3D STAGE (Inspired by PrettySites Four in Hand + Product Stage) */
+    /* HERO ATELIER 3D STAGE (Full-View Editorial) */
     .atelier-hero {
       position: relative;
-      max-width: 1320px;
-      margin: 0 auto;
-      padding: 28px 24px 36px;
+      width: 100%;
+      padding: 28px clamp(24px, 4vw, 68px) 36px;
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.18fr 0.82fr;
-      gap: 32px;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(24px, 3vw, 48px);
       align-items: center;
     }
     @media (max-width: 960px) {
@@ -125,7 +123,7 @@
 
     .stage-box {
       position: relative;
-      min-height: 540px;
+      min-height: 580px;
       border-radius: 30px;
       background: radial-gradient(circle at 50% 42%, #FFFDFB 0%, #F1E6DB 60%, #DFCFC1 100%);
       border: 1px solid var(--border);
@@ -521,32 +519,58 @@
     .rail-item strong { display: block; font-size: 12.5px; color: var(--ink); }
     .rail-item span { font-size: 12px; font-weight: 700; color: var(--offer); }
 
+    /* Full-bleed Editorial Section Bands (Bright & Distinct!) */
+    .band-hero {
+      background: linear-gradient(180deg, #FFFDFB 0%, #FBF5EE 100%);
+      padding-bottom: 44px;
+    }
+    .band-trust {
+      background: #E6F0EA;
+      border-top: 1px solid rgba(35, 92, 62, 0.12);
+      border-bottom: 1px solid rgba(35, 92, 62, 0.12);
+      padding: 34px 0;
+    }
+    .band-lookbook {
+      background: linear-gradient(180deg, #F7E8DE 0%, #F2DFD1 100%);
+      border-bottom: 1px solid rgba(179, 92, 55, 0.14);
+      padding: 72px 0;
+    }
+    .band-catalog {
+      background: #FFFFFF;
+      padding: 72px 0;
+    }
+    .band-walkin {
+      background: linear-gradient(180deg, #E8F0F6 0%, #DFEAF3 100%);
+      border-top: 1px solid rgba(47, 78, 117, 0.14);
+      padding: 72px 0;
+    }
+
     /* Trust Bar */
     .trust-strip {
-      max-width: 1320px;
-      margin: 18px auto 0;
-      padding: 0 24px;
+      width: 100%;
+      padding: 0 clamp(24px, 4vw, 68px);
     }
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 18px;
     }
     @media (max-width: 820px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
     .trust-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(35, 92, 62, 0.14);
       border-radius: 18px;
-      padding: 16px 18px;
+      padding: 18px 20px;
       display: flex;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
+      box-shadow: 0 6px 18px rgba(24, 62, 42, 0.05);
     }
     .trust-ico {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 12px;
-      background: var(--clay);
+      background: #E6F0EA;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -558,10 +582,22 @@
 
     /* Editorial Lookbook Section */
     .section-wrap {
-      max-width: 1320px;
-      margin: 72px auto 0;
-      padding: 0 24px;
+      width: 100%;
+      padding: 0 clamp(24px, 4vw, 68px);
     }
+    .sec-kicker {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .kicker-terracotta { background: #FFFFFF; color: #A64D28; border: 1px solid rgba(166, 77, 40, 0.22); }
+    .kicker-sage { background: #E6F2EC; color: #1E6B42; border: 1px solid rgba(30, 107, 66, 0.18); }
+    .kicker-sky { background: #FFFFFF; color: #2B5482; border: 1px solid rgba(43, 84, 130, 0.22); }
     .sec-title-row {
       display: flex;
       justify-content: space-between;
@@ -597,9 +633,9 @@
     }
     .look-card img {
       width: 100%;
-      height: 360px;
+      height: 440px;
       object-fit: cover;
-      object-position: top center;
+      object-position: center 14%;
       display: block;
     }
     .look-caption {
@@ -649,10 +685,11 @@
 
     .catalog-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 20px;
     }
-    @media (max-width: 1100px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1400px) { .catalog-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 1040px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .catalog-grid { grid-template-columns: 1fr; } }
     .prod-card {
       background: var(--surface);
@@ -875,10 +912,11 @@
 
     /* Walk-In & Free Fitting Editorial Section */
     .walkin-panel {
-      background: linear-gradient(135deg, #FFFDFB 0%, #F5ECE4 100%);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid rgba(43, 84, 130, 0.16);
       border-radius: 28px;
-      padding: 32px;
+      padding: 34px;
+      box-shadow: 0 18px 40px rgba(34, 62, 96, 0.07);
     }
     .walkin-top {
       display: flex;
@@ -916,8 +954,8 @@
     }
     @media (max-width: 820px) { .branch-grid-2 { grid-template-columns: 1fr; } }
     .b-card {
-      background: #FFF;
-      border: 1px solid var(--border);
+      background: #F6F9FC;
+      border: 1px solid rgba(43, 84, 130, 0.14);
       border-radius: 22px;
       padding: 22px;
       display: flex;
@@ -925,7 +963,7 @@
       gap: 12px;
     }
     .b-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; line-height: 1.1; }
-    .b-addr { font-size: 13.5px; color: var(--ink-soft); background: #FAF6F1; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--border); }
+    .b-addr { font-size: 13.5px; color: var(--ink-soft); background: #FFFFFF; padding: 13px 15px; border-radius: 14px; border: 1px solid rgba(43, 84, 130, 0.12); }
     .b-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
     .b-links a {
       text-decoration: none;
@@ -1008,15 +1046,15 @@
     }
 
     footer {
-      margin-top: 84px;
-      background: var(--clay);
+      margin-top: 0;
+      background: #EDE0D4;
       color: var(--ink-soft);
-      border-top: 1px solid var(--border);
-      padding: 40px 24px 86px;
+      border-top: 1px solid rgba(51, 31, 20, 0.14);
+      padding: 42px 24px 86px;
     }
     .footer-inner {
-      max-width: 1320px;
-      margin: 0 auto;
+      width: 100%;
+      padding: 0 clamp(24px, 4vw, 68px);
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -1051,6 +1089,7 @@
   </nav>
 
   <!-- HERO ATELIER 3D STAGE -->
+  <div class="band-hero">
   <section class="atelier-hero" id="pentas">
     <div class="hero-grid">
       <div class="stage-box" id="stage-box">
@@ -1110,8 +1149,10 @@
       <div class="rail-track" id="boutique-rail"></div>
     </div>
   </section>
+  </div>
 
   <!-- TRUST STRIP -->
+  <div class="band-trust">
   <section class="trust-strip">
     <div class="trust-grid">
       <div class="trust-card">
@@ -1132,22 +1173,28 @@
       </div>
     </div>
   </section>
+  </div>
 
   <!-- EDITORIAL MODEL LOOKBOOK -->
-  <section class="section-wrap" id="lookbook">
+  <div class="band-lookbook" id="lookbook">
+  <section class="section-wrap">
     <div class="sec-title-row">
       <div>
+        <span class="sec-kicker kicker-terracotta">Lookbook Sebenar · Ibu &amp; Bayi</span>
         <h2>Gaya Sebenar Ibu Bapa Moden</h2>
         <p>Direka untuk keselesaan ibu selepas bersalin hingga toddler 25 kg — ringkas, elegan dan menyokong 4+1 posisi.</p>
       </div>
     </div>
     <div class="lookbook-grid" id="lookbook-grid"></div>
   </section>
+  </div>
 
   <!-- COMPLETE CATALOG -->
-  <section class="section-wrap" id="katalog">
+  <div class="band-catalog" id="katalog">
+  <section class="section-wrap">
     <div class="sec-title-row">
       <div>
+        <span class="sec-kicker kicker-sage">Koleksi Rasmi · Harga In-Store Offer</span>
         <h2>Katalog Lengkap Cuddle Me</h2>
         <p>Hanya model &amp; corak berstok aktif dipaparkan bersama harga in-store offer terkini.</p>
       </div>
@@ -1161,9 +1208,11 @@
     </div>
     <div class="catalog-grid" id="catalog-grid"></div>
   </section>
+  </div>
 
   <!-- WALK-IN FREE FITTING & BRANCHES -->
-  <section class="section-wrap" id="cawangan">
+  <div class="band-walkin" id="cawangan">
+  <section class="section-wrap">
     <div class="walkin-panel">
       <div class="walkin-top">
         <div>
@@ -1181,6 +1230,7 @@
       <div class="branch-grid-2" id="atelier-branches"></div>
     </div>
   </section>
+  </div>
 
   <footer>
     <div class="footer-inner">

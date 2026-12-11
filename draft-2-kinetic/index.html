@@ -32,17 +32,17 @@
       line-height: 1.5;
     }
 
-    /* Clean Floating Light Glass Nav */
+    /* Clean Floating Light Glass Nav (Full-View) */
     nav {
       position: fixed;
       top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      width: min(1240px, calc(100% - 28px));
+      width: calc(100% - clamp(28px, 6vw, 96px));
       z-index: 50;
-      padding: 10px 18px;
+      padding: 11px 24px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       box-shadow: 0 8px 26px rgba(39, 28, 22, 0.06);
@@ -133,12 +133,11 @@
     .hero-stage-grid {
       position: relative;
       z-index: 5;
-      max-width: 1260px;
       width: 100%;
-      margin: 0 auto;
+      padding: 0 clamp(16px, 3.5vw, 56px);
       display: grid;
-      grid-template-columns: 315px 1fr 315px;
-      gap: 24px;
+      grid-template-columns: minmax(300px, 370px) 1fr minmax(300px, 370px);
+      gap: clamp(20px, 2.8vw, 44px);
       align-items: center;
     }
     @media (max-width: 1020px) {
@@ -306,13 +305,13 @@
     .world-dock {
       position: relative;
       z-index: 6;
-      max-width: 980px;
       width: 100%;
-      margin: 24px auto 0;
+      padding: 0 clamp(16px, 3.5vw, 56px);
+      margin: 26px auto 0;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
     .dock-pill {
       display: inline-flex;
@@ -344,11 +343,38 @@
       transform: translateY(-3px);
     }
 
-    /* CLEAN LIGHT WEIGHT SLIDER MATCHER */
+    /* Full-Bleed Bright Pastel Color-Blocked Sections */
+    .band-slider {
+      background: linear-gradient(180deg, #EAF4EE 0%, #E1EFE7 100%);
+      border-bottom: 1px solid rgba(30, 107, 66, 0.14);
+      padding: 76px 0;
+    }
+    .band-shop {
+      background: #FFFDF9;
+      padding: 76px 0;
+    }
+    .band-walkin {
+      background: linear-gradient(180deg, #F9ECE3 0%, #F4E1D4 100%);
+      border-top: 1px solid rgba(166, 77, 40, 0.14);
+      padding: 76px 0;
+    }
+    .sec-kicker {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .k-mint { background: #FFFFFF; color: #197343; border: 1px solid rgba(25, 115, 67, 0.22); }
+    .k-sky { background: #E9F1FA; color: #274060; border: 1px solid rgba(39, 64, 96, 0.18); }
+
+    /* CLEAN LIGHT WEIGHT SLIDER MATCHER (Full-View) */
     .sec {
-      max-width: 1240px;
-      margin: 76px auto 0;
-      padding: 0 24px;
+      width: 100%;
+      padding: 0 clamp(24px, 4vw, 68px);
     }
     .sec-head {
       display: flex;
@@ -367,10 +393,11 @@
     .sec-head p { color: var(--muted); max-width: 500px; font-size: 14.5px; }
 
     .slider-panel {
-      background: #FAF8F5;
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1px solid rgba(25, 115, 67, 0.16);
       border-radius: 28px;
       padding: 28px;
+      box-shadow: 0 16px 36px rgba(25, 92, 56, 0.07);
     }
     .slider-top {
       display: flex;
@@ -440,13 +467,14 @@
     .match-card.fit .fit-pill { background: #E3F6EB; color: #197343; }
     .match-card.dim .fit-pill { background: #F1EEEA; color: var(--muted); }
 
-    /* CLEAN LIGHT HOVER MODEL-REVEAL SHOP GRID */
+    /* CLEAN LIGHT HOVER MODEL-REVEAL SHOP GRID (Full-View) */
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
     }
-    @media (max-width: 1080px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 1420px) { .shop-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 1020px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .shop-grid { grid-template-columns: 1fr; } }
 
     .k-card {
@@ -623,12 +651,12 @@
     .draft-switcher a.current, .draft-switcher a:hover { background: var(--world-ink); color: #FFF; }
 
     footer {
-      margin-top: 84px;
-      background: #FAF7F3;
-      border-top: 1px solid var(--border);
-      padding: 36px 24px 86px;
+      margin-top: 0;
+      background: #E6EFF8;
+      border-top: 1px solid rgba(39, 64, 96, 0.14);
+      padding: 38px 24px 86px;
       text-align: center;
-      color: var(--muted);
+      color: #3A4D63;
       font-size: 13px;
     }
   </style>
@@ -692,9 +720,11 @@
   </section>
 
   <!-- INTERACTIVE BABY WEIGHT SLIDER -->
-  <section class="sec" id="padanan">
+  <div class="band-slider" id="padanan">
+  <section class="sec">
     <div class="sec-head">
       <div>
+        <span class="sec-kicker k-mint">Padanan Pintar · Ikut Berat Bayi</span>
         <h2>Gelungsur Berat Bayi Anda</h2>
         <p>Tarik gelungsur dari 2 kg hingga 25 kg untuk lihat serta-merta model Cuddle Me yang paling sesuai dengan bayi anda.</p>
       </div>
@@ -711,32 +741,38 @@
       <div class="match-grid" id="match-grid"></div>
     </div>
   </section>
+  </div>
 
   <!-- HOVER MODEL REVEAL CATALOG -->
-  <section class="sec" id="koleksi">
+  <div class="band-shop" id="koleksi">
+  <section class="sec">
     <div class="sec-head">
       <div>
+        <span class="sec-kicker k-sky">Katalog Aktif · Hover Lihat Model</span>
         <h2>Koleksi Aktif Cuddle Me</h2>
         <p>Halakan tetikus pada kad produk untuk melihat foto sebenar model memakai gendongan.</p>
       </div>
     </div>
     <div class="shop-grid" id="shop-grid"></div>
   </section>
+  </div>
 
   <!-- WALK-IN FREE FITTING & BRANCHES -->
-  <section class="sec" id="cawangan">
+  <div class="band-walkin" id="cawangan">
+  <section class="sec">
     <div class="sec-head">
       <div>
-        <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#E6F6ED;color:#1A7A46;font-size:12px;font-weight:700;margin-bottom:8px;">
+        <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#FFFFFF;border:1px solid rgba(166,77,40,0.22);color:#9B4523;font-size:12px;font-weight:700;margin-bottom:8px;">
           ❤️ Untuk Walk-In · Free Fitting CuddleMe Baby Carrier · 9:00 AM – 7:00 PM
         </span>
         <h2>Walk-In &amp; Free Fitting di Baby World</h2>
         <p>Cuba sendiri semua model di cawangan Johor Bahru atau Shah Alam, atau pilih Self-Pickup Percuma di halaman Checkout. Tel/WhatsApp: <strong>+60 17-774 1772</strong>.</p>
       </div>
-      <a href="../info/index.html" style="text-decoration:none;padding:10px 16px;border-radius:999px;background:var(--soft);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:700;">Info Penuh &amp; FAQ →</a>
+      <a href="../info/index.html" style="text-decoration:none;padding:10px 16px;border-radius:999px;background:#FFFFFF;border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:700;">Info Penuh &amp; FAQ →</a>
     </div>
     <div class="branch-studio-grid" id="studio-branches"></div>
   </section>
+  </div>
 
   <footer>
     Cuddle Me Malaysia · <strong>Baby World (cuddlemebaby.com)</strong> · Branch Johor Bahru (Skudai) &amp; Branch Selangor (Shah Alam) · 9:00 AM – 7:00 PM · +60 17-774 1772 ·
