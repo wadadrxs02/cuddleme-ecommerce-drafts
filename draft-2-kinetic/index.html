@@ -3,34 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Draf 2: Kinetic World 3D — Cuddle Me Malaysia</title>
+  <title>Draf 2: Airy Studio 3D — Cuddle Me Malaysia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --world-a: #182740;
-      --world-b: #0B1220;
-      --world-accent: #7FA8E0;
-      --surface-dark: #111318;
-      --card-dark: #181B22;
-      --border: rgba(255, 255, 255, 0.13);
-      --text: #F7F5F2;
-      --muted: #B6B2AC;
-      --offer: #FF5A52;
+      --world-a: #F4F8FD;
+      --world-b: #E6EFFA;
+      --world-ink: #274060;
+      --bg: #FFFFFF;
+      --card: #FFFFFF;
+      --soft: #F7F5F2;
+      --border: rgba(44, 32, 24, 0.10);
+      --text: #271C16;
+      --muted: #6F6158;
+      --offer: #C9332B;
+      --accent: #33527A;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'DM Sans', system-ui, sans-serif;
-      background: #0D0F14;
+      background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
       line-height: 1.5;
     }
 
-    /* Sticky Glass Nav */
+    /* Clean Floating Light Glass Nav */
     nav {
       position: fixed;
       top: 14px;
@@ -40,67 +42,67 @@
       z-index: 50;
       padding: 10px 18px;
       border-radius: 999px;
-      background: rgba(14, 16, 22, 0.72);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
+      box-shadow: 0 8px 26px rgba(39, 28, 22, 0.06);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
     }
     .nav-logo {
-      background: #FAF5F0;
-      padding: 6px 12px;
-      border-radius: 999px;
       display: inline-flex;
       align-items: center;
+      padding: 2px 6px;
     }
-    .nav-logo img { height: 22px; display: block; }
+    .nav-logo img { height: 24px; display: block; }
     .nav-links {
       display: flex;
-      gap: 24px;
+      gap: 26px;
       list-style: none;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.03em;
     }
-    .nav-links a { text-decoration: none; color: #E5E1DC; transition: color 0.2s; }
-    .nav-links a:hover { color: #FFF; }
+    .nav-links a { text-decoration: none; color: var(--text); transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
     @media (max-width: 760px) { .nav-links { display: none; } }
     .bag-btn {
       padding: 9px 16px;
       border-radius: 999px;
-      border: none;
-      background: #FFF;
-      color: #111;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: background 0.2s, transform 0.2s;
     }
-    .bag-btn:hover { background: #F5C29B; }
+    .bag-btn:hover { background: #EFE8E0; transform: translateY(-1px); }
     .bag-pill {
-      background: #111;
+      background: var(--accent);
       color: #FFF;
       border-radius: 999px;
       font-size: 11px;
       padding: 2px 7px;
     }
 
-    /* WORLD-SHIFTING 3D HERO CAROUSEL (OFFFORM + BIBIMBAP inspiration) */
+    /* CLEAN BRIGHT AIRY 3D STUDIO CAROUSEL */
     .world-hero {
       position: relative;
-      min-height: 100vh;
+      min-height: 96vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 96px 24px 36px;
-      background: radial-gradient(circle at 50% 44%, var(--world-a) 0%, var(--world-b) 72%);
+      padding: 94px 24px 36px;
+      background: radial-gradient(circle at 50% 42%, var(--world-a) 0%, var(--world-b) 78%);
       transition: background 0.7s ease;
       overflow: hidden;
       perspective: 1400px;
+      border-bottom: 1px solid var(--border);
     }
     #world-canvas {
       position: absolute;
@@ -115,26 +117,27 @@
       transform: translate(-50%, -56%);
       z-index: 2;
       font-family: 'Syne', sans-serif;
-      font-size: clamp(4.6rem, 15vw, 14rem);
+      font-size: clamp(4.6rem, 14.5vw, 13.5rem);
       font-weight: 800;
       letter-spacing: -0.04em;
       text-transform: uppercase;
       white-space: nowrap;
-      color: rgba(255, 255, 255, 0.14);
+      color: var(--world-ink);
+      opacity: 0.065;
       user-select: none;
       pointer-events: none;
-      transition: transform 0.35s cubic-bezier(.22,1,.36,1), opacity 0.35s;
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), opacity 0.35s, color 0.6s;
     }
     .giant-word.fade { opacity: 0; transform: translate(-50%, -44%) scale(0.94); }
 
     .hero-stage-grid {
       position: relative;
       z-index: 5;
-      max-width: 1280px;
+      max-width: 1260px;
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 310px 1fr 310px;
+      grid-template-columns: 315px 1fr 315px;
       gap: 24px;
       align-items: center;
     }
@@ -143,41 +146,43 @@
     }
 
     .hud-glass {
-      background: rgba(14, 17, 24, 0.52);
+      background: rgba(255, 255, 255, 0.84);
       backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 24px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      border: 1px solid rgba(44, 32, 24, 0.09);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 18px 42px rgba(44, 32, 24, 0.07);
     }
     .world-badge {
       display: inline-block;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.14);
+      background: #F4EDE6;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      color: #FFD9B8;
+      color: var(--world-ink);
       margin-bottom: 10px;
     }
     .hud-glass h1 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-size: clamp(1.55rem, 2.6vw, 2.1rem);
       line-height: 1.08;
+      color: var(--text);
       margin-bottom: 10px;
     }
-    .hud-glass p { font-size: 13.5px; color: #D8D4CE; margin-bottom: 16px; }
+    .hud-glass p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
     .hud-specs {
       display: grid;
-      gap: 8px;
+      gap: 9px;
       font-size: 12.5px;
       border-top: 1px solid var(--border);
       padding-top: 12px;
     }
     .hud-specs div { display: flex; justify-content: space-between; gap: 10px; }
     .hud-specs span { color: var(--muted); }
+    .hud-specs strong { color: var(--text); text-align: right; }
 
     /* Center 3D Orbital Carrier */
     .center-orbit {
@@ -193,11 +198,11 @@
     .orbit-carrier {
       position: relative;
       z-index: 6;
-      height: 340px;
+      height: 345px;
       max-width: 86%;
       width: auto;
       object-fit: contain;
-      filter: drop-shadow(0 38px 36px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 30px 28px rgba(39, 28, 22, 0.22));
       transition: transform 0.2s ease-out, opacity 0.3s;
       animation: orbitFloat 4.2s ease-in-out infinite;
       user-select: none;
@@ -205,11 +210,21 @@
     }
     .orbit-carrier.fly-out {
       opacity: 0;
-      transform: translateX(-80px) rotateY(-35deg) scale(0.84) !important;
+      transform: translateX(-70px) rotateY(-30deg) scale(0.86) !important;
     }
     @keyframes orbitFloat {
       0%, 100% { translate: 0 0px; }
-      50% { translate: 0 -14px; }
+      50% { translate: 0 -13px; }
+    }
+    .orbit-floor {
+      position: absolute;
+      bottom: 24px;
+      width: 210px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(39, 28, 22, 0.16) 0%, rgba(39, 28, 22, 0) 70%);
+      z-index: 3;
+      pointer-events: none;
     }
     .orbit-arrows {
       position: absolute;
@@ -222,18 +237,19 @@
     }
     .arrow-btn {
       pointer-events: auto;
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(14,17,24,0.58);
-      backdrop-filter: blur(10px);
-      color: #FFF;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--text);
       font-size: 20px;
       cursor: pointer;
+      box-shadow: 0 8px 20px rgba(39, 28, 22, 0.08);
       transition: transform 0.2s, background 0.2s;
     }
-    .arrow-btn:hover { background: #FFF; color: #111; transform: scale(1.08); }
+    .arrow-btn:hover { background: var(--world-ink); color: #FFF; transform: scale(1.07); }
 
     /* Right HUD Buy Box */
     .price-big {
@@ -244,14 +260,14 @@
       flex-wrap: wrap;
     }
     @media (max-width: 1020px) { .price-big, .swatches { justify-content: center; } }
-    .price-big strong { font-family: 'Syne', sans-serif; font-size: 2.2rem; color: #FFF; }
+    .price-big strong { font-family: 'Syne', sans-serif; font-size: 2.15rem; color: var(--offer); }
     .price-big s { color: var(--muted); font-size: 1rem; }
     .save-tag {
-      background: var(--offer);
-      color: #FFF;
+      background: #FDECEC;
+      color: var(--offer);
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
     }
     .swatches {
@@ -269,30 +285,30 @@
       background: transparent;
       cursor: pointer;
     }
-    .sw span { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); }
-    .sw.active, .sw:hover { border-color: #FFF; transform: scale(1.12); }
+    .sw span { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid rgba(0,0,0,0.14); }
+    .sw.active, .sw:hover { border-color: var(--text); transform: scale(1.12); }
 
     .btn-cta {
       width: 100%;
       padding: 14px 18px;
       border-radius: 14px;
       border: none;
-      background: #FFF;
-      color: #111;
-      font-weight: 800;
+      background: var(--world-ink);
+      color: #FFF;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
+      transition: transform 0.2s, opacity 0.2s;
     }
-    .btn-cta:hover { background: #F5C29B; transform: translateY(-2px); }
+    .btn-cta:hover { opacity: 0.92; transform: translateY(-2px); }
 
-    /* Bottom World Switcher Dock */
+    /* Bottom Clean Light World Dock */
     .world-dock {
       position: relative;
       z-index: 6;
-      max-width: 960px;
+      max-width: 980px;
       width: 100%;
-      margin: 26px auto 0;
+      margin: 24px auto 0;
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -301,36 +317,37 @@
     .dock-pill {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 14px 8px 8px;
+      gap: 9px;
+      padding: 7px 14px 7px 7px;
       border-radius: 999px;
-      background: rgba(14,17,24,0.62);
-      border: 1px solid rgba(255,255,255,0.16);
-      color: #E7E3DD;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--border);
+      color: var(--text);
       cursor: pointer;
       font-size: 12.5px;
       font-weight: 700;
-      backdrop-filter: blur(10px);
-      transition: all 0.25s;
+      box-shadow: 0 6px 16px rgba(39, 28, 22, 0.05);
+      transition: all 0.22s;
     }
     .dock-pill img {
       width: 34px;
       height: 34px;
       object-fit: contain;
-      background: rgba(255,255,255,0.12);
+      background: var(--soft);
       border-radius: 50%;
       padding: 3px;
     }
     .dock-pill.active, .dock-pill:hover {
-      background: #FFF;
-      color: #111;
+      background: var(--world-ink);
+      color: #FFF;
+      border-color: var(--world-ink);
       transform: translateY(-3px);
     }
 
-    /* WEIGHT SLIDER MATCHER SECTION */
+    /* CLEAN LIGHT WEIGHT SLIDER MATCHER */
     .sec {
-      max-width: 1260px;
-      margin: 84px auto 0;
+      max-width: 1240px;
+      margin: 76px auto 0;
       padding: 0 24px;
     }
     .sec-head {
@@ -339,17 +356,18 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 16px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .sec-head h2 {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
-      line-height: 1.05;
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+      line-height: 1.08;
+      color: var(--text);
     }
     .sec-head p { color: var(--muted); max-width: 500px; font-size: 14.5px; }
 
     .slider-panel {
-      background: linear-gradient(145deg, #171B24, #101218);
+      background: #FAF8F5;
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 28px;
@@ -364,21 +382,22 @@
     }
     .kg-readout {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(2rem, 4vw, 3.2rem);
-      color: #F5C29B;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      color: var(--world-ink);
     }
     .kg-stage-label {
-      padding: 7px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
-      background: rgba(245,194,155,0.16);
-      border: 1px solid rgba(245,194,155,0.35);
-      color: #F5C29B;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      color: var(--world-ink);
       font-size: 13px;
       font-weight: 700;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
     input[type="range"] {
       width: 100%;
-      accent-color: #F5C29B;
+      accent-color: var(--world-ink);
       height: 8px;
       cursor: pointer;
       margin-bottom: 24px;
@@ -390,25 +409,26 @@
     }
     @media (max-width: 1020px) { .match-grid { grid-template-columns: repeat(2, 1fr); } }
     .match-card {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
       border-radius: 18px;
       padding: 14px;
       text-align: center;
       transition: all 0.3s cubic-bezier(.22,1,.36,1);
     }
     .match-card.fit {
-      border-color: #6BE09E;
-      background: rgba(107, 224, 158, 0.1);
+      border-color: #2A9D62;
+      background: #F4FBF7;
       transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(42, 157, 98, 0.10);
     }
     .match-card.dim {
-      opacity: 0.34;
-      filter: grayscale(0.8);
-      transform: scale(0.96);
+      opacity: 0.42;
+      filter: grayscale(0.75);
+      transform: scale(0.97);
     }
-    .match-card img { height: 96px; width: auto; margin: 0 auto 8px; display: block; }
-    .match-card strong { display: block; font-size: 13.5px; }
+    .match-card img { height: 92px; width: auto; margin: 0 auto 8px; display: block; }
+    .match-card strong { display: block; font-size: 13.5px; color: var(--text); }
     .match-card span { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
     .fit-pill {
       display: inline-block;
@@ -417,10 +437,10 @@
       font-size: 10.5px;
       font-weight: 700;
     }
-    .match-card.fit .fit-pill { background: #6BE09E; color: #0B1A11; }
-    .match-card.dim .fit-pill { background: rgba(255,255,255,0.1); color: var(--muted); }
+    .match-card.fit .fit-pill { background: #E3F6EB; color: #197343; }
+    .match-card.dim .fit-pill { background: #F1EEEA; color: var(--muted); }
 
-    /* HOVER MODEL-REVEAL SHOP GRID (FIRN inspiration!) */
+    /* CLEAN LIGHT HOVER MODEL-REVEAL SHOP GRID */
     .shop-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -430,29 +450,30 @@
     @media (max-width: 560px) { .shop-grid { grid-template-columns: 1fr; } }
 
     .k-card {
-      background: var(--card-dark);
+      background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 22px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.25s, border-color 0.25s;
+      box-shadow: 0 8px 22px rgba(39, 28, 22, 0.04);
+      transition: transform 0.25s, box-shadow 0.25s;
     }
-    .k-card:hover { transform: translateY(-6px); border-color: rgba(245,194,155,0.5); }
+    .k-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(39, 28, 22, 0.09); }
     .k-media {
       position: relative;
-      height: 250px;
-      background: radial-gradient(circle at 50% 45%, #262C38, #14171F);
+      height: 245px;
+      background: radial-gradient(circle at 50% 45%, #FFFFFF, #F5F1EC);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
     .k-media .img-cutout {
-      max-height: 196px;
+      max-height: 192px;
       width: auto;
       z-index: 2;
-      filter: drop-shadow(0 18px 18px rgba(0,0,0,0.4));
+      filter: drop-shadow(0 16px 16px rgba(39, 28, 22, 0.16));
       transition: opacity 0.35s, transform 0.35s;
     }
     .k-media .img-model {
@@ -463,7 +484,7 @@
       object-fit: cover;
       object-position: top center;
       opacity: 0;
-      transform: scale(1.06);
+      transform: scale(1.05);
       transition: opacity 0.4s, transform 0.45s;
       z-index: 3;
     }
@@ -474,11 +495,13 @@
       bottom: 10px;
       right: 10px;
       z-index: 4;
-      padding: 4px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(10,12,16,0.75);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
       font-size: 10.5px;
-      color: #E7E3DD;
+      font-weight: 700;
+      color: var(--text);
     }
     .k-body {
       padding: 16px;
@@ -486,7 +509,7 @@
       flex-direction: column;
       flex: 1;
     }
-    .k-body h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin-bottom: 4px; }
+    .k-body h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; margin-bottom: 4px; color: var(--text); }
     .k-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .k-foot {
       margin-top: auto;
@@ -496,61 +519,64 @@
       padding-top: 10px;
       border-top: 1px solid var(--border);
     }
-    .k-price strong { font-size: 1.15rem; color: #F5C29B; }
+    .k-price strong { font-size: 1.15rem; color: var(--offer); }
     .k-price s { font-size: 12px; color: var(--muted); margin-left: 5px; }
     .k-add {
       padding: 8px 13px;
       border-radius: 10px;
       border: none;
-      background: #FFF;
-      color: #111;
+      background: var(--world-ink);
+      color: #FFF;
       font-weight: 700;
       font-size: 12px;
       cursor: pointer;
     }
-    .k-add:hover { background: #F5C29B; }
+    .k-add:hover { opacity: 0.9; }
 
-    /* Cart Drawer */
+    /* Clean Light Cart Drawer */
     .drawer-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+      position: fixed; inset: 0; background: rgba(39, 28, 22, 0.35); backdrop-filter: blur(4px);
       z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.25s;
     }
     .drawer-bg.open { opacity: 1; pointer-events: auto; }
     .drawer {
       position: fixed; top: 0; right: 0; bottom: 0; width: min(410px, 94vw);
-      background: #14171F; border-left: 1px solid var(--border); z-index: 90;
+      background: #FFFFFF; border-left: 1px solid var(--border); z-index: 90;
       transform: translateX(102%); transition: transform 0.3s cubic-bezier(.22,1,.36,1);
-      display: flex; flex-direction: column;
+      display: flex; flex-direction: column; box-shadow: -14px 0 36px rgba(0,0,0,0.1);
     }
     .drawer.open { transform: translateX(0); }
     .drawer-head { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .drawer-head h3 { font-family: 'Syne', sans-serif; }
+    .drawer-head h3 { font-family: 'Syne', sans-serif; color: var(--text); }
     .drawer-items { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-    .c-row { display: flex; gap: 12px; align-items: center; background: #1D212C; border-radius: 14px; padding: 10px 12px; }
+    .c-row { display: flex; gap: 12px; align-items: center; background: #FAF8F5; border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
     .c-row img { width: 48px; height: 48px; object-fit: contain; }
     .c-row-txt { flex: 1; font-size: 13px; }
     .c-row-txt span { display: block; font-size: 11.5px; color: var(--muted); }
-    .qty button { width: 24px; height: 24px; border-radius: 6px; border: none; background: rgba(255,255,255,0.14); color: #FFF; cursor: pointer; }
-    .drawer-foot { padding: 18px 20px; border-top: 1px solid var(--border); background: #0E1016; }
+    .qty button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: #FFF; color: var(--text); cursor: pointer; font-weight: 700; }
+    .drawer-foot { padding: 18px 20px; border-top: 1px solid var(--border); background: #FAF8F5; }
     .wa-btn {
       display: block; width: 100%; text-align: center; padding: 14px; border-radius: 12px;
-      background: #25A85A; color: #FFF; font-weight: 700; text-decoration: none; font-size: 14px; margin-top: 10px;
+      background: #1B7A43; color: #FFF; font-weight: 700; text-decoration: none; font-size: 14px; margin-top: 10px;
     }
 
+    /* Clean Light Floating Draft Switcher */
     .draft-switcher {
       position: fixed; bottom: 18px; left: 18px; z-index: 70;
       display: flex; gap: 6px; padding: 6px; border-radius: 999px;
-      background: rgba(14,16,22,0.88); backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(39, 28, 22, 0.12);
     }
     .draft-switcher a {
-      text-decoration: none; color: #D7D2CC; font-size: 12px; font-weight: 700;
-      padding: 7px 12px; border-radius: 999px;
+      text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 700;
+      padding: 7px 12px; border-radius: 999px; transition: all 0.2s;
     }
-    .draft-switcher a.current, .draft-switcher a:hover { background: #FFF; color: #111; }
+    .draft-switcher a.current, .draft-switcher a:hover { background: var(--world-ink); color: #FFF; }
 
     footer {
       margin-top: 84px;
+      background: #FAF7F3;
       border-top: 1px solid var(--border);
       padding: 36px 24px 86px;
       text-align: center;
@@ -563,14 +589,14 @@
   <nav>
     <a class="nav-logo" href="#"><img src="../assets/logo-cuddleme.png" alt="Cuddle Me" /></a>
     <ul class="nav-links">
-      <li><a href="#dunia">Dunia 3D</a></li>
+      <li><a href="#dunia">Studio 3D</a></li>
       <li><a href="#padanan">Gelungsur Berat</a></li>
       <li><a href="#koleksi">Semua Model</a></li>
     </ul>
     <button class="bag-btn" id="open-bag">Beg <span class="bag-pill" id="bag-count">0</span></button>
   </nav>
 
-  <!-- WORLD-SHIFTING 3D HERO -->
+  <!-- BRIGHT AIRY 3D STUDIO CAROUSEL -->
   <section class="world-hero" id="dunia">
     <canvas id="world-canvas"></canvas>
     <div class="giant-word" id="giant-word">MAGNETICO</div>
@@ -593,16 +619,17 @@
           <button class="arrow-btn" id="next-world" aria-label="Seterusnya">›</button>
         </div>
         <img class="orbit-carrier" id="orbit-img" src="../assets/carriers/magnetico-denim.png" alt="Carrier 3D" />
+        <div class="orbit-floor"></div>
       </div>
 
       <div class="hud-glass">
-        <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;">In-Store Offer Terkini</div>
+        <div style="font-size:11.5px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;">In-Store Offer Terkini</div>
         <div class="price-big">
           <strong id="w-offer">RM229</strong>
           <s id="w-retail">RM279</s>
           <span class="save-tag" id="w-save">JIMAT RM50</span>
         </div>
-        <div style="font-size:12.5px;color:#E5E1DC;">Corak: <strong id="w-var-name">Dusty Denim</strong></div>
+        <div style="font-size:12.5px;color:var(--muted);">Corak Aktif: <strong style="color:var(--text);" id="w-var-name">Dusty Denim</strong></div>
         <div class="swatches" id="w-swatches"></div>
         <button class="btn-cta" id="w-add-btn">Tambah ke Beg — RM229</button>
         <div style="margin-top:10px;font-size:11.5px;color:var(--muted);text-align:center;">
@@ -640,14 +667,14 @@
     <div class="sec-head">
       <div>
         <h2>Koleksi Aktif Cuddle Me</h2>
-        <p>Halakan tetikus pada kad produk untuk melihat foto sebenar model memakai gendongan (gaya FIRN reveal).</p>
+        <p>Halakan tetikus pada kad produk untuk melihat foto sebenar model memakai gendongan.</p>
       </div>
     </div>
     <div class="shop-grid" id="shop-grid"></div>
   </section>
 
   <footer>
-    Cuddle Me Malaysia (<strong>cuddlemebaby.com</strong>) · Draf 2: Kinetic World 3D · Inspirasi PrettySites OFFFORM &amp; FIRN
+    Cuddle Me Malaysia (<strong>cuddlemebaby.com</strong>) · Draf 2: Airy Studio 3D · Cerah, Bersih &amp; Interaktif
   </footer>
 
   <!-- CART DRAWER -->
@@ -655,7 +682,7 @@
   <aside class="drawer" id="drawer">
     <div class="drawer-head">
       <h3>Beg Belian</h3>
-      <button id="close-bag" style="background:none;border:none;color:#FFF;font-size:18px;cursor:pointer;">✕</button>
+      <button id="close-bag" style="background:var(--soft);border:none;width:32px;height:32px;border-radius:50%;color:var(--text);font-size:16px;cursor:pointer;">✕</button>
     </div>
     <div class="drawer-items" id="drawer-items"></div>
     <div class="drawer-foot">
@@ -677,13 +704,14 @@
   <script src="../assets/products-data.js"></script>
   <script>
     const products = window.CUDDLEME_DATA.products;
+    // Soft luminous pastel studio themes (zero dark backgrounds!)
     const worlds = [
-      { id: "ultimo-magnetico", a: "#274166", b: "#0B1322", threeHex: 0x7CA7E8 },
-      { id: "wingme-popart", a: "#3E3831", b: "#12100E", threeHex: 0xE6C6A4 },
-      { id: "levana-air", a: "#6E311C", b: "#180B07", threeHex: 0xF09B72 },
-      { id: "lite-carrier", a: "#2D4A31", b: "#0C170E", threeHex: 0x9AD19B },
-      { id: "geosfit-air", a: "#5E1F2E", b: "#17090D", threeHex: 0xF29BB0 },
-      { id: "wrapper", a: "#22447A", b: "#0A1426", threeHex: 0x78B6FF }
+      { id: "ultimo-magnetico", a: "#F6FAFF", b: "#E4EEFA", ink: "#2F4E75", threeHex: 0x8BB0DF },
+      { id: "wingme-popart",    a: "#FCFBF9", b: "#EFECE6", ink: "#473E36", threeHex: 0xBFB4A6 },
+      { id: "levana-air",       a: "#FFF9F5", b: "#F7E6DC", ink: "#8E4527", threeHex: 0xDFA184 },
+      { id: "lite-carrier",     a: "#F6FBF6", b: "#E4F0E5", ink: "#395B3D", threeHex: 0x95BD99 },
+      { id: "geosfit-air",      a: "#FFF7F9", b: "#F8E5EB", ink: "#822D41", threeHex: 0xE2A2B4 },
+      { id: "wrapper",          a: "#F5FAFF", b: "#E3EEFA", ink: "#2A5494", threeHex: 0x8EB8ED }
     ];
 
     let worldIdx = 0;
@@ -703,6 +731,8 @@
 
       document.documentElement.style.setProperty('--world-a', w.a);
       document.documentElement.style.setProperty('--world-b', w.b);
+      document.documentElement.style.setProperty('--world-ink', w.ink);
+      document.documentElement.style.setProperty('--accent', w.ink);
       threeColorTarget.setHex(w.threeHex);
 
       if (animate) {
@@ -713,7 +743,7 @@
           giantWord.textContent = p.shortName.toUpperCase();
           orbitImg.classList.remove('fly-out');
           giantWord.classList.remove('fade');
-        }, 220);
+        }, 210);
       } else {
         orbitImg.src = v.img;
         giantWord.textContent = p.shortName.toUpperCase();
@@ -744,7 +774,6 @@
       document.querySelectorAll('.dock-pill').forEach((d, i) => d.classList.toggle('active', i === worldIdx));
     }
 
-    // Build Dock
     const dock = document.getElementById('world-dock');
     dock.innerHTML = worlds.map((w, i) => {
       const p = products.find(x => x.id === w.id);
@@ -761,23 +790,21 @@
       if (e.key === 'ArrowLeft') setWorld(worldIdx - 1);
     });
 
-    // Cursor 3D Tilt on Orbital Carrier
     const heroEl = document.getElementById('dunia');
     heroEl.addEventListener('mousemove', e => {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      orbitImg.style.transform = `rotateY(${nx * 30}deg) rotateX(${-ny * 22}deg)`;
-      giantWord.style.transform = `translate(calc(-50% + ${-nx * 44}px), calc(-56% + ${-ny * 20}px))`;
+      orbitImg.style.transform = `rotateY(${nx * 28}deg) rotateX(${-ny * 20}deg)`;
+      giantWord.style.transform = `translate(calc(-50% + ${-nx * 40}px), calc(-56% + ${-ny * 18}px))`;
     });
 
-    // Weight Slider Matcher
     const slider = document.getElementById('kg-slider');
     function updateWeightMatcher() {
       const kg = parseFloat(slider.value);
       document.getElementById('kg-val').textContent = `${kg.toFixed(1)} kg`;
       const fits = products.filter(p => kg >= p.minKg && kg <= p.maxKg);
       let stage = "Bayi Baru Lahir (0–3 Bulan)";
-      if (kg >= 7 && kg < 12) stage = "Bayi Aktif (4–12 Bulan · Sesuai Lite Cotton Bamboo!)";
+      if (kg >= 7 && kg < 12) stage = "Bayi Aktif (4–12 Bulan · Sesuai Lite Cotton Bamboo)";
       else if (kg >= 12 && kg < 18) stage = "Toddler Muda (1–2.5 Tahun)";
       else if (kg >= 18) stage = "Toddler Besar (2.5–3.5 Tahun · Sokongan 25 kg)";
       document.getElementById('kg-stage').textContent = `${stage} · ${fits.length} Model Sesuai`;
@@ -797,7 +824,6 @@
     }
     slider.addEventListener('input', updateWeightMatcher);
 
-    // Shop Grid with FIRN Hover Model Reveal
     const shopGrid = document.getElementById('shop-grid');
     shopGrid.innerHTML = products.map(p => `
       <article class="k-card" data-pid="${p.id}">
@@ -821,7 +847,6 @@
       card.querySelector('.k-add').addEventListener('click', () => addToCart(p, 0));
     });
 
-    // Cart
     function addToCart(p, vIdx = 0) {
       const v = p.variants[vIdx] || p.variants[0];
       const ex = cart.find(c => c.id === p.id && c.variant === v.name);
@@ -872,13 +897,13 @@
     document.getElementById('close-bag').addEventListener('click', closeDrawer);
     document.getElementById('drawer-bg').addEventListener('click', closeDrawer);
 
-    // Three.js Morphing World Rings + Wireframe Orb
+    // Subtle airy light-mode Three.js studio rings & soft floating dots
     (function initWorldThree() {
       const canvas = document.getElementById('world-canvas');
       if (!window.THREE || !canvas) return;
       const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
       camera.position.z = 8.5;
 
       const resize = () => {
@@ -890,25 +915,26 @@
       resize();
       window.addEventListener('resize', resize);
 
-      const matRing = new THREE.MeshBasicMaterial({ color: 0x7CA7E8, transparent: true, opacity: 0.25 });
-      const torus = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.025, 16, 120), matRing);
+      const matRing = new THREE.MeshBasicMaterial({ color: 0x8BB0DF, transparent: true, opacity: 0.34 });
+      const torus = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.022, 16, 120), matRing);
       scene.add(torus);
 
-      const matWire = new THREE.MeshBasicMaterial({ color: 0x7CA7E8, wireframe: true, transparent: true, opacity: 0.11 });
-      const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2.5, 1), matWire);
-      scene.add(ico);
+      const matRing2 = new THREE.MeshBasicMaterial({ color: 0x8BB0DF, transparent: true, opacity: 0.18 });
+      const torus2 = new THREE.Mesh(new THREE.TorusGeometry(3.8, 0.014, 16, 120), matRing2);
+      torus2.rotation.set(0.9, 0.6, 0);
+      scene.add(torus2);
 
       const pGeo = new THREE.BufferGeometry();
-      const pos = new Float32Array(90 * 3);
-      for (let i = 0; i < 90; i++) {
-        pos[i * 3] = (Math.random() - 0.5) * 16;
-        pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
-        pos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+      const pos = new Float32Array(50 * 3);
+      for (let i = 0; i < 50; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 14;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 9;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 5;
       }
       pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      const pMat = new THREE.PointsMaterial({ color: 0xFFFFFF, size: 0.07, transparent: true, opacity: 0.45 });
-      const stars = new THREE.Points(pGeo, pMat);
-      scene.add(stars);
+      const pMat = new THREE.PointsMaterial({ color: 0x8BB0DF, size: 0.08, transparent: true, opacity: 0.35 });
+      const dots = new THREE.Points(pGeo, pMat);
+      scene.add(dots);
 
       let mx = 0, my = 0;
       window.addEventListener('mousemove', e => {
@@ -919,13 +945,15 @@
       function tick(t) {
         requestAnimationFrame(tick);
         matRing.color.lerp(threeColorTarget, 0.06);
-        matWire.color.lerp(threeColorTarget, 0.06);
-        torus.rotation.x = 1.1 + my * 0.5;
-        torus.rotation.y = mx * 0.7;
-        torus.rotation.z = t * 0.00035;
-        ico.rotation.y = t * 0.00025 + mx * 0.6;
-        ico.rotation.x = t * 0.00018 + my * 0.4;
-        stars.rotation.y = -t * 0.00008;
+        matRing2.color.lerp(threeColorTarget, 0.06);
+        pMat.color.lerp(threeColorTarget, 0.06);
+        torus.rotation.x = 1.15 + my * 0.45;
+        torus.rotation.y = mx * 0.6;
+        torus.rotation.z = t * 0.00028;
+        torus2.rotation.x = 0.85 - my * 0.35;
+        torus2.rotation.y = 0.5 - mx * 0.45;
+        torus2.rotation.z = -t * 0.00018;
+        dots.rotation.y = -t * 0.00007;
         renderer.render(scene, camera);
       }
       tick(0);

@@ -33,14 +33,15 @@
 
     /* Announcement bar */
     .promo-strip {
-      background: var(--ink);
-      color: #F7ECE2;
+      background: var(--clay);
+      color: var(--ink);
       font-size: 12.5px;
       text-align: center;
       padding: 9px 16px;
       letter-spacing: 0.02em;
+      border-bottom: 1px solid var(--border);
     }
-    .promo-strip strong { color: #F5C29B; }
+    .promo-strip strong { color: var(--accent); }
 
     /* Navbar */
     nav {
@@ -902,30 +903,31 @@
       gap: 6px;
       padding: 6px;
       border-radius: 999px;
-      background: rgba(24, 15, 10, 0.88);
+      background: rgba(255, 253, 250, 0.94);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(51, 31, 20, 0.12);
     }
     .draft-switcher a {
       text-decoration: none;
-      color: #E7D8CB;
+      color: var(--ink-soft);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 7px 12px;
       border-radius: 999px;
       transition: background 0.2s, color 0.2s;
     }
     .draft-switcher a.current, .draft-switcher a:hover {
-      background: #FAF6F1;
-      color: #24150D;
+      background: var(--accent);
+      color: #FFFFFF;
     }
 
     footer {
       margin-top: 84px;
-      background: var(--ink);
-      color: #E6D8CC;
-      padding: 44px 24px 86px;
+      background: var(--clay);
+      color: var(--ink-soft);
+      border-top: 1px solid var(--border);
+      padding: 40px 24px 86px;
     }
     .footer-inner {
       max-width: 1320px;
@@ -1076,7 +1078,7 @@
   <footer>
     <div class="footer-inner">
       <div>
-        <strong style="color:#FFF;font-size:15px;">Cuddle Me Malaysia · cuddlemebaby.com</strong><br/>
+        <strong style="color:var(--ink);font-size:15px;">Cuddle Me Malaysia · cuddlemebaby.com</strong><br/>
         Gendongan Bayi Ergonomik M-Shape · WhatsApp @cuddlemebabyworld
       </div>
       <div>Draf 1 — Atelier Stage 3D · Inspirasi PrettySites Four in Hand &amp; Artipoppe</div>

@@ -5,15 +5,15 @@ Cadangan 3 konsep rekaan e-dagang interaktif 3D + motion (inspirasi **PrettySite
 ## Pautan Pratonton Langsung (GitHub Pages)
 - **Portal Pembentangan & Kajian Pesaing:** https://wadadrxs02.github.io/cuddleme-ecommerce-drafts/
 - **Draf 1 — Atelier Stage 3D:** https://wadadrxs02.github.io/cuddleme-ecommerce-drafts/draft-1-atelier/
-- **Draf 2 — Kinetic World 3D:** https://wadadrxs02.github.io/cuddleme-ecommerce-drafts/draft-2-kinetic/
+- **Draf 2 — Airy Studio 3D:** https://wadadrxs02.github.io/cuddleme-ecommerce-drafts/draft-2-kinetic/
 - **Draf 3 — Floating Boutique 3D:** https://wadadrxs02.github.io/cuddleme-ecommerce-drafts/draft-3-boutique/
 
-## Ringkasan 3 Konsep Rekaan
+## Ringkasan 3 Konsep Rekaan (Semua Tema Cerah & Bersih)
 1. **Draf 1 — Atelier Stage 3D** *(Inspirasi PrettySites Four in Hand + Product Stage + Artipoppe)*
    - Gaya editorial mewah bertona krim & koko Cuddle Me.
    - Pentas 3D interaktif dengan mod **Lihat Dekat (Zoom 3D)**, 3 hotspot ergonomik, rel butik berayun, dan tukar corak secara langsung.
-2. **Draf 2 — Kinetic World 3D** *(Inspirasi PrettySites OFFFORM + FIRN + Mawaru)*
-   - Karousel 3D berubah dunia warna & cahaya WebGL bagi setiap model dengan tipografi besar berlapis di belakang produk.
+2. **Draf 2 — Airy Studio 3D** *(Inspirasi PrettySites OFFFORM Light + FIRN)*
+   - Karousel 3D berlatar putih & pastel lembut yang berubah tona halus bagi setiap model dengan tipografi besar bersih di belakang produk.
    - Dilengkapi **Gelungsur Berat Bayi (2–25 kg)** dan kesan hover dedah foto model.
 3. **Draf 3 — Floating Boutique 3D** *(Inspirasi PrettySites Pocket Garden + Dusk Supply + Happikiddo)*
    - Gaya butik ibu bapa moden yang ceria dan mesra.
