@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout &amp; Pembayaran — Cuddle Me Malaysia (cuddleme.my)</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F5;
+      --surface: #FFFFFF;
+      --soft: #F5EFE8;
+      --border: rgba(54, 34, 22, 0.12);
+      --ink: #2C1B12;
+      --muted: #766053;
+      --accent: #B85D38;
+      --accent-soft: #FBE9DF;
+      --green: #1A7A46;
+      --green-soft: #E6F6ED;
+      --offer: #C62B2B;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCF8F3 60%, #F7EFE6 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Top Demo Notice */
+    .demo-banner {
+      background: #FFF4EC;
+      border-bottom: 1px solid rgba(184, 93, 56, 0.22);
+      padding: 9px 18px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #7D391B;
+      font-weight: 600;
+    }
+    .demo-banner strong { color: var(--accent); }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .head-in {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .head-left img { height: 26px; display: block; }
+    .secure-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .back-link {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+    .back-link:hover { background: var(--accent-soft); color: var(--accent); }
+
+    /* Progress Steps */
+    .steps-bar {
+      max-width: 760px;
+      margin: 26px auto 0;
+      padding: 0 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .step-pill {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.25s;
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--soft);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .step-pill.active {
+      border-color: var(--accent);
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(184, 93, 56, 0.10);
+    }
+    .step-pill.active .step-num { background: var(--accent); color: #FFF; }
+    .step-pill.done { border-color: var(--green); color: var(--green); background: #F5FCF8; }
+    .step-pill.done .step-num { background: var(--green); color: #FFF; }
+    @media (max-width: 640px) {
+      .steps-bar { grid-template-columns: 1fr; }
+    }
+
+    /* Main Grid */
+    .wrap {
+      max-width: 1180px;
+      margin: 24px auto 72px;
+      padding: 0 22px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .wrap { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(44, 27, 18, 0.04);
+      margin-bottom: 18px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .card-head h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.35rem;
+      color: var(--ink);
+    }
+    .btn-demo-fill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(184, 93, 56, 0.35);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-demo-fill:hover { background: var(--accent); color: #FFF; }
+
+    /* Fulfillment Switch */
+    .fulfill-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 560px) { .fulfill-grid { grid-template-columns: 1fr; } }
+    .fulfill-opt {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      background: #FFF;
+      transition: all 0.2s;
+      text-align: left;
+    }
+    .fulfill-opt.active {
+      border-color: var(--accent);
+      background: #FFF9F5;
+      box-shadow: 0 6px 16px rgba(184, 93, 56, 0.10);
+    }
+    .fulfill-opt strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 3px; }
+    .fulfill-opt span { font-size: 12px; color: var(--muted); display: block; }
+    .fulfill-opt .badge-free {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Branch Picker inside Pickup */
+    .branch-picker {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 560px) { .branch-picker { grid-template-columns: 1fr; } }
+    .branch-opt {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      background: #FAF7F4;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .branch-opt.active {
+      border-color: var(--green);
+      background: #F4FCF7;
+    }
+    .branch-opt strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 4px; }
+    .branch-opt p { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFDFB;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--accent);
+      background: #FFF;
+    }
+
+    /* Payment Gateway Tabs */
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 680px) { .pay-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .pay-tab {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      background: #FFF;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .pay-tab.active {
+      border-color: var(--accent);
+      background: #FFF8F3;
+      box-shadow: 0 6px 14px rgba(184, 93, 56, 0.10);
+    }
+    .pay-tab .ico { font-size: 20px; display: block; margin-bottom: 4px; }
+    .pay-tab strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .pay-tab span { font-size: 11px; color: var(--muted); }
+
+    .pay-panel { display: none; }
+    .pay-panel.active { display: block; }
+
+    /* FPX Bank Grid */
+    .bank-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .bank-grid { grid-template-columns: repeat(2, 1fr); } }
+    .bank-btn {
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 10px;
+      background: #FFF;
+      cursor: pointer;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .bank-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFF;
+    }
+    .bank-btn.active {
+      border-color: var(--accent);
+      background: #FFF8F3;
+      box-shadow: 0 4px 12px rgba(184, 93, 56, 0.14);
+    }
+
+    /* Visual Card Preview */
+    .card-preview {
+      border-radius: 18px;
+      padding: 20px;
+      background: linear-gradient(135deg, #F6E6DA 0%, #EAD4C2 55%, #DEC0AA 100%);
+      border: 1px solid rgba(54, 34, 22, 0.14);
+      color: var(--ink);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card-preview-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: 0.06em; }
+    .card-preview-num { font-family: 'Bricolage Grotesque', monospace; font-size: 1.35rem; letter-spacing: 0.1em; }
+    .card-preview-bot { display: flex; justify-content: space-between; font-size: 12px; }
+
+    /* DuitNow QR Box */
+    .qr-box {
+      background: #FAF8F5;
+      border: 1.5px dashed rgba(184, 93, 56, 0.35);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .qr-frame {
+      background: #FFF;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .qr-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FCE6EE;
+      color: #C2185B;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    /* Installment Plan */
+    .bnpl-box {
+      background: #F6FBF8;
+      border: 1.5px solid rgba(26, 122, 70, 0.22);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .bnpl-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .bnpl-step {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .bnpl-step span { display: block; font-size: 11px; color: var(--muted); }
+    .bnpl-step strong { font-size: 15px; color: var(--green); }
+
+    /* Order Summary Sidebar */
+    .summary-sticky { position: sticky; top: 82px; }
+    .sample-alert {
+      background: #FFF6EB;
+      border: 1px solid rgba(184, 93, 56, 0.28);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #7D391B;
+      margin-bottom: 14px;
+    }
+    .sum-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .sum-item {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px;
+      border-radius: 14px;
+      background: #FAF7F3;
+      border: 1px solid var(--border);
+    }
+    .sum-item img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      background: #FFF;
+      border-radius: 10px;
+      padding: 4px;
+      border: 1px solid var(--border);
+    }
+    .sum-item-info { flex: 1; font-size: 13px; }
+    .sum-item-info strong { display: block; }
+    .sum-item-info span { font-size: 11.5px; color: var(--muted); }
+    .qty-mini { display: flex; align-items: center; gap: 5px; }
+    .qty-mini button {
+      width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--border);
+      background: #FFF; cursor: pointer; font-weight: 700;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .promo-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    .promo-row button {
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: none;
+      background: var(--soft);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .promo-row button:hover { background: var(--accent-soft); color: var(--accent); }
+    .promo-hint { font-size: 11.5px; color: var(--muted); margin-bottom: 14px; }
+    .promo-hint code { background: var(--soft); padding: 1px 6px; border-radius: 5px; color: var(--accent); font-weight: 700; }
+
+    .totals {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .tot-row { display: flex; justify-content: space-between; color: var(--muted); }
+    .tot-row strong { color: var(--ink); }
+    .tot-row.save { color: var(--green); font-weight: 700; }
+    .tot-row.grand {
+      border-top: 1.5px solid var(--border);
+      padding-top: 12px;
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .tot-row.grand strong { color: var(--offer); font-size: 20px; }
+
+    .btn-pay-now {
+      width: 100%;
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #FFF;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(184, 93, 56, 0.25);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-pay-now:hover { background: #9C4927; transform: translateY(-2px); }
+
+    .quick-add-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .quick-add-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .q-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .q-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Gateway Simulation Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 27, 18, 0.42);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .gw-modal {
+      width: min(500px, 100%);
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 60px rgba(44, 27, 18, 0.22);
+      overflow: hidden;
+    }
+    .gw-top {
+      background: linear-gradient(135deg, #FFF7F0, #F5EAE0);
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gw-body { padding: 24px; }
+    .gw-meta {
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 7px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .gw-meta div { display: flex; justify-content: space-between; }
+    .gw-actions { display: grid; gap: 10px; }
+    .btn-gw-ok {
+      padding: 14px;
+      border-radius: 13px;
+      border: none;
+      background: var(--green);
+      color: #FFF;
+      font-weight: 800;
+      font-size: 14.5px;
+      cursor: pointer;
+    }
+    .btn-gw-ok:hover { background: #146237; }
+    .btn-gw-fail {
+      padding: 12px;
+      border-radius: 13px;
+      border: 1.5px solid #E5B4B4;
+      background: #FFF6F6;
+      color: #B42323;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Confirmation Receipt View */
+    .receipt-wrap {
+      display: none;
+      max-width: 780px;
+      margin: 28px auto 80px;
+      padding: 0 22px;
+    }
+    .receipt-wrap.show { display: block; }
+    .receipt-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(26, 122, 70, 0.25);
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 18px 46px rgba(44, 27, 18, 0.08);
+    }
+    .check-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 32px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+    .receipt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin: 22px 0;
+      font-size: 13px;
+    }
+    @media (max-width: 580px) { .receipt-grid { grid-template-columns: 1fr; } }
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .btn-wa-rec {
+      flex: 1;
+      min-width: 210px;
+      text-align: center;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: #1B7A43;
+      color: #FFF;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .btn-sec-rec {
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .status-toast {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #FFF3F3;
+      border: 1px solid #F0B9B9;
+      color: #B42323;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .status-toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>MOD SIMULASI CHECKOUT &amp; PAYMENT GATEWAY (DUMMY):</strong> Tiada caj sebenar dikenakan. Sedia diintegrasikan dengan Billplz, ToyyibPay, CHIP, iPay88 atau Stripe bila website live.
+  </div>
+
+  <header>
+    <div class="head-in">
+      <div class="head-left">
+        <a href="../"><img src="../assets/logo-cuddleme.png" alt="Cuddle Me Malaysia" /></a>
+        <span class="secure-tag">🔒 Checkout Selamat SSL · Demo Gateway</span>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a class="back-link" href="../info/">📍 Cawangan &amp; Free Fitting</a>
+        <a class="back-link" id="back-store-link" href="../">← Kembali ke Kedai</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="steps-bar">
+    <div class="step-pill active" id="st-1"><span class="step-num">1</span> Maklumat &amp; Penghantaran</div>
+    <div class="step-pill active" id="st-2"><span class="step-num">2</span> Payment Gateway Malaysia</div>
+    <div class="step-pill" id="st-3"><span class="step-num">3</span> Resit &amp; Pengesahan</div>
+  </div>
+
+  <!-- MAIN CHECKOUT VIEW -->
+  <main class="wrap" id="checkout-main">
+    <div>
+      <!-- 1. FULFILLMENT & CUSTOMER INFO -->
+      <section class="card">
+        <div class="card-head">
+          <h2>1. Cara Terima &amp; Maklumat Pembeli</h2>
+          <button class="btn-demo-fill" id="fill-demo-btn" type="button">⚡ Isi Data Demo</button>
+        </div>
+
+        <div class="fulfill-grid">
+          <button class="fulfill-opt active" type="button" data-mode="delivery">
+            <strong>📦 Pos Kurier Seluruh Malaysia</strong>
+            <span>Semenanjung RM8 (Percuma ≥ RM200) · Sabah/Sarawak RM15</span>
+          </button>
+          <button class="fulfill-opt" type="button" data-mode="pickup">
+            <strong>❤️ Ambil Sendiri + Free Fitting</strong>
+            <span>Walk-in di Baby World JB atau Shah Alam (9AM–7PM)</span>
+            <span class="badge-free">PERCUMA + FREE FITTING</span>
+          </button>
+        </div>
+
+        <div id="pickup-branches" style="display:none;">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;color:var(--ink);">Pilih Cawangan Baby World Untuk Ambil &amp; Free Fitting:</div>
+          <div class="branch-picker" id="branch-picker"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">Nama Penuh *</label>
+            <input id="f-name" type="text" placeholder="Contoh: Nurul Aina Binti Ahmad" required />
+          </div>
+          <div class="field">
+            <label for="f-phone">No. Telefon / WhatsApp *</label>
+            <input id="f-phone" type="tel" placeholder="Contoh: 012-345 6789" required />
+          </div>
+          <div class="field full">
+            <label for="f-email">Alamat E-mel (Untuk Resit) *</label>
+            <input id="f-email" type="email" placeholder="Contoh: aina@email.com" required />
+          </div>
+        </div>
+
+        <div class="form-grid" id="delivery-fields" style="margin-top:14px;">
+          <div class="field full">
+            <label for="f-addr">Alamat Penghantaran *</label>
+            <input id="f-addr" type="text" placeholder="No rumah, jalan, taman perumahan..." />
+          </div>
+          <div class="field">
+            <label for="f-postcode">Poskod &amp; Bandar *</label>
+            <input id="f-postcode" type="text" placeholder="Contoh: 40200 Shah Alam" />
+          </div>
+          <div class="field">
+            <label for="f-region">Wilayah Pos *</label>
+            <select id="f-region">
+              <option value="wm">Semenanjung Malaysia (RM8 · Percuma ≥ RM200)</option>
+              <option value="em">Sabah, Sarawak &amp; Labuan (RM15)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field full" style="margin-top:14px;">
+          <label for="f-note">Nota Tambahan (Pilihan — cth: umur/berat bayi atau masa walk-in)</label>
+          <input id="f-note" type="text" placeholder="Contoh: Bayi 5 bulan (7.5kg), nak semak fitting posisi M-Shape." />
+        </div>
+      </section>
+
+      <!-- 2. PAYMENT GATEWAY -->
+      <section class="card">
+        <div class="card-head">
+          <h2>2. Pilih Kaedah Pembayaran (Dummy Gateway)</h2>
+          <span style="font-size:12px;color:var(--green);font-weight:700;">FPX · Kad · DuitNow · Atome</span>
+        </div>
+
+        <div class="pay-tabs" id="pay-tabs">
+          <button class="pay-tab active" type="button" data-pay="fpx">
+            <span class="ico">🏦</span>
+            <strong>FPX Online</strong>
+            <span>Bank Malaysia</span>
+          </button>
+          <button class="pay-tab" type="button" data-pay="card">
+            <span class="ico">💳</span>
+            <strong>Kad Kredit/Debit</strong>
+            <span>Visa / Mastercard</span>
+          </button>
+          <button class="pay-tab" type="button" data-pay="duitnow">
+            <span class="ico">📱</span>
+            <strong>DuitNow QR</strong>
+            <span>TnG · MAE · Grab</span>
+          </button>
+          <button class="pay-tab" type="button" data-pay="atome">
+            <span class="ico">🗓️</span>
+            <strong>Atome 0%</strong>
+            <span>3x Ansuran</span>
+          </button>
+        </div>
+
+        <!-- FPX PANEL -->
+        <div class="pay-panel active" id="panel-fpx">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+            Pilih bank pilihan anda di bawah. Klik <strong>Bayar Sekarang</strong> untuk membuka paparan simulasi gerbang FPX.
+          </p>
+          <div class="bank-grid" id="bank-grid"></div>
+        </div>
+
+        <!-- CARD PANEL -->
+        <div class="pay-panel" id="panel-card">
+          <div class="card-preview">
+            <div class="card-preview-top">
+              <span>CUDDLE ME PAY · DEMO CARD</span>
+              <span id="cp-brand">VISA</span>
+            </div>
+            <div class="card-preview-num" id="cp-num">4242 •••• •••• 4242</div>
+            <div class="card-preview-bot">
+              <span id="cp-holder">NAMA PEMEGANG KAD</span>
+              <span id="cp-exp">12/29</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+            <button class="btn-demo-fill" id="fill-card-btn" type="button">💳 Isi Kad Demo (Test Visa)</button>
+          </div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="c-num">Nombor Kad (Demo sahaja)</label>
+              <input id="c-num" type="text" maxlength="19" placeholder="4242 4242 4242 4242" />
+            </div>
+            <div class="field">
+              <label for="c-exp">Tarikh Luput (MM/YY)</label>
+              <input id="c-exp" type="text" maxlength="5" placeholder="12/29" />
+            </div>
+            <div class="field">
+              <label for="c-cvv">CVV</label>
+              <input id="c-cvv" type="text" maxlength="4" placeholder="123" />
+            </div>
+          </div>
+        </div>
+
+        <!-- DUITNOW QR PANEL -->
+        <div class="pay-panel" id="panel-duitnow">
+          <div class="qr-box">
+            <div class="qr-frame">
+              <svg width="132" height="132" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="DuitNow Demo QR">
+                <rect width="120" height="120" fill="#FFFFFF"/>
+                <rect x="8" y="8" width="30" height="30" rx="4" fill="none" stroke="#C2185B" stroke-width="6"/>
+                <rect x="17" y="17" width="12" height="12" rx="2" fill="#2C1B12"/>
+                <rect x="82" y="8" width="30" height="30" rx="4" fill="none" stroke="#C2185B" stroke-width="6"/>
+                <rect x="91" y="17" width="12" height="12" rx="2" fill="#2C1B12"/>
+                <rect x="8" y="82" width="30" height="30" rx="4" fill="none" stroke="#C2185B" stroke-width="6"/>
+                <rect x="17" y="91" width="12" height="12" rx="2" fill="#2C1B12"/>
+                <rect x="46" y="10" width="8" height="8" fill="#2C1B12"/><rect x="62" y="10" width="8" height="8" fill="#2C1B12"/>
+                <rect x="54" y="22" width="8" height="8" fill="#2C1B12"/><rect x="46" y="34" width="16" height="8" fill="#2C1B12"/>
+                <rect x="10" y="48" width="12" height="8" fill="#2C1B12"/><rect x="28" y="48" width="14" height="8" fill="#2C1B12"/>
+                <rect x="48" y="48" width="24" height="24" rx="5" fill="#C2185B"/>
+                <text x="60" y="63" text-anchor="middle" fill="#FFF" font-size="9" font-weight="800" font-family="sans-serif">QR</text>
+                <rect x="78" y="48" width="12" height="8" fill="#2C1B12"/><rect x="96" y="48" width="14" height="8" fill="#2C1B12"/>
+                <rect x="10" y="64" width="16" height="8" fill="#2C1B12"/><rect x="80" y="64" width="16" height="8" fill="#2C1B12"/>
+                <rect x="48" y="80" width="8" height="16" fill="#2C1B12"/><rect x="64" y="80" width="10" height="10" fill="#2C1B12"/>
+                <rect x="82" y="82" width="14" height="14" fill="#2C1B12"/><rect x="100" y="96" width="12" height="14" fill="#2C1B12"/>
+                <rect x="58" y="100" width="20" height="10" fill="#2C1B12"/>
+              </svg>
+              <div><span class="qr-badge">DuitNow QR · DEMO</span></div>
+            </div>
+            <div style="flex:1;min-width:210px;">
+              <strong style="font-size:15px;display:block;margin-bottom:6px;">Imbas dengan Mana-Mana Aplikasi Bank / e-Wallet</strong>
+              <p style="font-size:13px;color:var(--muted);margin-bottom:8px;">
+                Menyokong MAE, Touch 'n Go eWallet, GrabPay, Boost, ShopeePay &amp; semua aplikasi bank Malaysia.
+              </p>
+              <div style="font-size:12.5px;color:var(--ink);font-weight:700;">
+                Penerima: Baby World — Cuddle Me Malaysia (Demo)<br/>
+                Jumlah Imbasan: <span id="qr-amount" style="color:var(--offer);">RM0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATOME / BNPL PANEL -->
+        <div class="pay-panel" id="panel-atome">
+          <div class="bnpl-box">
+            <strong style="font-size:14.5px;color:var(--ink);">Bahagikan Bayaran Kepada 3x Ansuran 0% Faedah</strong>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:3px;">
+              Tiada caj tersembunyi. Bayaran pertama hari ini, baki 2 bayaran setiap 30 hari (Atome / SPayLater).
+            </p>
+            <div class="bnpl-steps">
+              <div class="bnpl-step">
+                <span>Hari Ini (1/3)</span>
+                <strong id="bnpl-1">RM0.00</strong>
+              </div>
+              <div class="bnpl-step">
+                <span>Bulan 2 (2/3)</span>
+                <strong id="bnpl-2">RM0.00</strong>
+              </div>
+              <div class="bnpl-step">
+                <span>Bulan 3 (3/3)</span>
+                <strong id="bnpl-3">RM0.00</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT SUMMARY -->
+    <aside class="card summary-sticky">
+      <div class="card-head" style="margin-bottom:12px;">
+        <h2>Ringkasan Pesanan</h2>
+        <span id="sum-count" style="font-size:12.5px;color:var(--muted);font-weight:700;">0 item</span>
+      </div>
+
+      <div class="sample-alert" id="sample-alert" style="display:none;">
+        <strong>Item pratonton dimasukkan:</strong> Beg anda kosong tadi, jadi kami masukkan 1 model contoh supaya anda boleh terus uji aliran checkout &amp; gateway.
+      </div>
+
+      <div class="sum-items" id="sum-items"></div>
+
+      <div class="promo-row">
+        <input id="promo-input" type="text" placeholder="Kod kupon demo..." />
+        <button id="promo-apply" type="button">Guna</button>
+      </div>
+      <div class="promo-hint" id="promo-hint">
+        Cuba kod demo: <code>CUDDLE10</code> (diskaun RM10) atau <code>FREEPOST</code> (pos percuma)
+      </div>
+
+      <div class="totals">
+        <div class="tot-row"><span>Subjumlah Harga Offer</span><strong id="t-sub">RM0.00</strong></div>
+        <div class="tot-row save" id="t-retail-save-row"><span>Penjimatan In-Store Offer</span><span id="t-retail-save">-RM0.00</span></div>
+        <div class="tot-row save" id="t-promo-row" style="display:none;"><span id="t-promo-label">Kupon Demo</span><span id="t-promo-val">-RM0.00</span></div>
+        <div class="tot-row"><span id="t-ship-label">Pos Kurier</span><strong id="t-ship">RM0.00</strong></div>
+        <div class="tot-row grand"><span>Jumlah Bayaran</span><strong id="t-grand">RM0.00</strong></div>
+      </div>
+
+      <div class="status-toast" id="checkout-error"></div>
+
+      <button class="btn-pay-now" id="pay-now-btn" type="button">
+        🔒 Bayar Sekarang (Simulasi Gateway)
+      </button>
+
+      <div class="quick-add-bar">
+        <strong>Tambah pantas model lain untuk uji beg:</strong>
+        <div class="quick-add-chips" id="quick-add-chips"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ORDER CONFIRMATION RECEIPT VIEW -->
+  <section class="receipt-wrap" id="receipt-view">
+    <div class="receipt-card">
+      <div class="check-circle">✓</div>
+      <h1 style="font-family:'Bricolage Grotesque',sans-serif;text-align:center;font-size:2rem;margin-bottom:6px;">
+        Pembayaran Demo Berjaya!
+      </h1>
+      <p style="text-align:center;color:var(--muted);font-size:14.5px;max-width:520px;margin:0 auto;">
+        Terima kasih! Ini ialah resit pengesahan simulasi checkout e-dagang <strong>Cuddle Me Malaysia (cuddleme.my)</strong>.
+      </p>
+
+      <div class="receipt-grid" id="receipt-meta"></div>
+
+      <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.1rem;margin-bottom:10px;">Butiran Item Ditempah</h3>
+      <div id="receipt-items" style="display:grid;gap:8px;margin-bottom:14px;"></div>
+      <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1.5px solid var(--border);font-size:17px;font-weight:800;">
+        <span>Jumlah Dibayar (Demo)</span>
+        <span id="rec-grand" style="color:var(--green);">RM0.00</span>
+      </div>
+
+      <div class="receipt-actions">
+        <a class="btn-wa-rec" id="rec-wa-btn" href="#" target="_blank" rel="noopener">
+          Hantar Salinan Resit ke WhatsApp (+60 17-774 1772) →
+        </a>
+        <button class="btn-sec-rec" type="button" onclick="window.print()">🖨️ Cetak Resit</button>
+        <a class="btn-sec-rec" id="rec-back-btn" href="../">← Kembali ke Kedai</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAYMENT GATEWAY SIMULATION MODAL -->
+  <div class="modal-bg" id="gw-modal-bg">
+    <div class="gw-modal">
+      <div class="gw-top">
+        <div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);">Simulasi Payment Gateway</div>
+          <h3 id="gw-title" style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.3rem;">Gerbang FPX Online Banking</h3>
+        </div>
+        <button id="gw-close" type="button" style="border:none;background:#FFF;width:32px;height:32px;border-radius:50%;cursor:pointer;font-weight:800;">✕</button>
+      </div>
+      <div class="gw-body">
+        <div class="gw-meta" id="gw-meta"></div>
+        <div id="gw-extra" style="margin-bottom:16px;"></div>
+        <div class="gw-actions">
+          <button class="btn-gw-ok" id="gw-approve" type="button">✓ Sahkan Pembayaran Berjaya (Simulasi)</button>
+          <button class="btn-gw-fail" id="gw-decline" type="button">✕ Simulasi Pembayaran Dibatalkan / Gagal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>window.CUDDLEME_ASSET_BASE = "../assets"; window.CUDDLEME_ROOT_BASE = "../";</script>
+  <script src="../assets/products-data.js"></script>
+  <script>
+    const DATA = window.CUDDLEME_DATA;
+    const products = DATA.products;
+    const branches = DATA.branches;
+
+    const fromDraft = 'cuddleme-my';
+    document.getElementById('back-store-link').href = '../';
+    document.getElementById('back-store-link').textContent = '← Kembali ke cuddleme.my';
+    document.getElementById('rec-back-btn').href = '../';
+
+    // Load cart or seed sample item for instant preview
+    let cart = window.cuddleMeLoadCart();
+    if (!cart.length) {
+      const sample = products[0];
+      cart = [{
+        id: sample.id,
+        name: sample.name,
+        variant: sample.variants[0].name,
+        priceOffer: sample.priceOffer,
+        priceRetail: sample.priceRetail,
+        img: sample.variants[0].img,
+        qty: 1
+      }];
+      document.getElementById('sample-alert').style.display = 'block';
+    }
+
+    // State
+    let fulfillMode = 'delivery'; // 'delivery' | 'pickup'
+    let selectedBranchId = branches[0].id;
+    let payMethod = 'fpx';
+    let selectedBank = 'Maybank2u';
+    let promoCode = '';
+
+    const banks = [
+      { name: 'Maybank2u', code: 'M2U', color: '#E6A100' },
+      { name: 'CIMB Clicks', code: 'CIMB', color: '#B71C1C' },
+      { name: 'Public Bank', code: 'PBe', color: '#C62828' },
+      { name: 'RHB Now', code: 'RHB', color: '#0277BD' },
+      { name: 'Hong Leong', code: 'HLB', color: '#1A237E' },
+      { name: 'Bank Islam', code: 'BIMB', color: '#880E4F' },
+      { name: 'AmOnline', code: 'AM', color: '#D84315' },
+      { name: 'BSN', code: 'BSN', color: '#00695C' }
+    ];
+
+    // Render pickup branch picker
+    const bp = document.getElementById('branch-picker');
+    bp.innerHTML = branches.map((b, i) => `
+      <div class="branch-opt ${i === 0 ? 'active' : ''}" data-bid="${b.id}">
+        <strong>📍 ${b.label} (${b.store})</strong>
+        <p>${b.addressLines.join(', ')}<br/>Waktu: ${b.hours} · Free Fitting ✓</p>
+      </div>
+    `).join('');
+    bp.querySelectorAll('.branch-opt').forEach(el => {
+      el.addEventListener('click', () => {
+        selectedBranchId = el.dataset.bid;
+        bp.querySelectorAll('.branch-opt').forEach(x => x.classList.toggle('active', x.dataset.bid === selectedBranchId));
+      });
+    });
+
+    // Render FPX Banks
+    const bg = document.getElementById('bank-grid');
+    bg.innerHTML = banks.map((b, i) => `
+      <button type="button" class="bank-btn ${i === 0 ? 'active' : ''}" data-bank="${b.name}">
+        <span class="bank-dot" style="background:${b.color};">${b.code}</span>
+        <span>${b.name}</span>
+      </button>
+    `).join('');
+    bg.querySelectorAll('.bank-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedBank = btn.dataset.bank;
+        bg.querySelectorAll('.bank-btn').forEach(x => x.classList.toggle('active', x.dataset.bank === selectedBank));
+      });
+    });
+
+    // Fulfillment Toggle
+    document.querySelectorAll('.fulfill-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        fulfillMode = btn.dataset.mode;
+        document.querySelectorAll('.fulfill-opt').forEach(x => x.classList.toggle('active', x.dataset.mode === fulfillMode));
+        document.getElementById('pickup-branches').style.display = fulfillMode === 'pickup' ? 'block' : 'none';
+        document.getElementById('delivery-fields').style.display = fulfillMode === 'delivery' ? 'grid' : 'none';
+        calcTotals();
+      });
+    });
+
+    // Payment Tabs
+    document.querySelectorAll('.pay-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        payMethod = tab.dataset.pay;
+        document.querySelectorAll('.pay-tab').forEach(t => t.classList.toggle('active', t.dataset.pay === payMethod));
+        document.querySelectorAll('.pay-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${payMethod}`));
+      });
+    });
+
+    // Live Card Preview
+    document.getElementById('c-num').addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = v.replace(/(.{4})/g, '$1 ').trim();
+      document.getElementById('cp-num').textContent = e.target.value || '4242 •••• •••• 4242';
+      document.getElementById('cp-brand').textContent = v.startsWith('5') ? 'MASTERCARD' : 'VISA';
+    });
+    document.getElementById('c-exp').addEventListener('input', e => {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 4);
+      if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
+      e.target.value = v;
+      document.getElementById('cp-exp').textContent = v || '12/29';
+    });
+    document.getElementById('f-name').addEventListener('input', e => {
+      document.getElementById('cp-holder').textContent = (e.target.value || 'NAMA PEMEGANG KAD').toUpperCase();
+    });
+
+    // 1-Click Demo Fillers
+    document.getElementById('fill-demo-btn').addEventListener('click', () => {
+      document.getElementById('f-name').value = 'Nurul Aina Binti Ahmad';
+      document.getElementById('f-phone').value = '017-774 1772';
+      document.getElementById('f-email').value = 'aina.demo@cuddleme.my';
+      document.getElementById('f-addr').value = 'No 18 Jalan Kristal 7/68, Seksyen 7';
+      document.getElementById('f-postcode').value = '40000 Shah Alam';
+      document.getElementById('f-note').value = 'Bayi 5 bulan (7.5kg) — mohon sertakan panduan posisi M-Shape.';
+      document.getElementById('cp-holder').textContent = 'NURUL AINA BINTI AHMAD';
+      hideError();
+    });
+    document.getElementById('fill-card-btn').addEventListener('click', () => {
+      document.getElementById('c-num').value = '4242 4242 4242 4242';
+      document.getElementById('c-exp').value = '12/29';
+      document.getElementById('c-cvv').value = '888';
+      document.getElementById('cp-num').textContent = '4242 4242 4242 4242';
+      document.getElementById('cp-exp').textContent = '12/29';
+      document.getElementById('cp-brand').textContent = 'VISA';
+    });
+
+    // Promo code
+    document.getElementById('promo-apply').addEventListener('click', () => {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      if (code === 'CUDDLE10' || code === 'FREEPOST') {
+        promoCode = code;
+        document.getElementById('promo-hint').innerHTML = `<span style="color:var(--green);font-weight:700;">✓ Kod <code>${code}</code> berjaya digunakan!</span>`;
+      } else {
+        promoCode = '';
+        document.getElementById('promo-hint').innerHTML = `<span style="color:var(--offer);">Kod tidak sah. Cuba kod demo: <code>CUDDLE10</code> atau <code>FREEPOST</code></span>`;
+      }
+      calcTotals();
+    });
+
+    document.getElementById('f-region').addEventListener('change', calcTotals);
+
+    // Quick add chips
+    const qChips = document.getElementById('quick-add-chips');
+    const quickIds = ['lite-carrier', 'geosfit-air', 'levana-air', 'wingme-popart'];
+    qChips.innerHTML = quickIds.map(id => {
+      const p = products.find(x => x.id === id);
+      return `<button type="button" class="q-chip" data-qid="${p.id}">+ ${p.shortName} (RM${p.priceOffer})</button>`;
+    }).join('');
+    qChips.querySelectorAll('.q-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = products.find(x => x.id === btn.dataset.qid);
+        const ex = cart.find(c => c.id === p.id && c.variant === p.variants[0].name);
+        if (ex) ex.qty++;
+        else cart.push({
+          id: p.id, name: p.name, variant: p.variants[0].name,
+          priceOffer: p.priceOffer, priceRetail: p.priceRetail,
+          img: p.variants[0].img, qty: 1
+        });
+        document.getElementById('sample-alert').style.display = 'none';
+        renderSummary();
+      });
+    });
+
+    function getRetailPrice(item) {
+      if (item.priceRetail) return item.priceRetail;
+      const found = products.find(p => p.id === item.id);
+      return found ? found.priceRetail : item.priceOffer;
+    }
+
+    function calcTotals() {
+      const sub = cart.reduce((s, i) => s + i.priceOffer * i.qty, 0);
+      const retail = cart.reduce((s, i) => s + getRetailPrice(i) * i.qty, 0);
+      const offerSave = Math.max(0, retail - sub);
+
+      let ship = 0;
+      let shipLabel = 'Ambil Sendiri + Free Fitting';
+      if (fulfillMode === 'delivery') {
+        const region = document.getElementById('f-region').value;
+        if (region === 'wm') {
+          ship = sub >= 200 ? 0 : 8;
+          shipLabel = ship === 0 ? 'Pos Semenanjung (PERCUMA ≥ RM200)' : 'Pos Semenanjung';
+        } else {
+          ship = 15;
+          shipLabel = 'Pos Sabah & Sarawak';
+        }
+      }
+
+      let promoDiscount = 0;
+      if (promoCode === 'CUDDLE10' && sub > 0) promoDiscount = 10;
+      if (promoCode === 'FREEPOST') ship = 0;
+
+      const grand = Math.max(0, sub - promoDiscount + ship);
+
+      document.getElementById('sum-count').textContent = `${cart.reduce((s, i) => s + i.qty, 0)} item`;
+      document.getElementById('t-sub').textContent = `RM${sub.toFixed(2)}`;
+      document.getElementById('t-retail-save').textContent = `-RM${offerSave.toFixed(2)}`;
+      document.getElementById('t-retail-save-row').style.display = offerSave > 0 ? 'flex' : 'none';
+
+      const promoRow = document.getElementById('t-promo-row');
+      if (promoDiscount > 0) {
+        promoRow.style.display = 'flex';
+        document.getElementById('t-promo-label').textContent = `Kupon (${promoCode})`;
+        document.getElementById('t-promo-val').textContent = `-RM${promoDiscount.toFixed(2)}`;
+      } else {
+        promoRow.style.display = 'none';
+      }
+
+      document.getElementById('t-ship-label').textContent = shipLabel;
+      document.getElementById('t-ship').textContent = ship === 0 ? 'PERCUMA' : `RM${ship.toFixed(2)}`;
+      document.getElementById('t-grand').textContent = `RM${grand.toFixed(2)}`;
+      document.getElementById('qr-amount').textContent = `RM${grand.toFixed(2)}`;
+
+      const part = (grand / 3).toFixed(2);
+      document.getElementById('bnpl-1').textContent = `RM${part}`;
+      document.getElementById('bnpl-2').textContent = `RM${part}`;
+      document.getElementById('bnpl-3').textContent = `RM${part}`;
+
+      document.getElementById('pay-now-btn').textContent = `🔒 Bayar RM${grand.toFixed(2)} (Simulasi Gateway)`;
+      return { sub, offerSave, promoDiscount, ship, shipLabel, grand };
+    }
+
+    function renderSummary() {
+      window.cuddleMeSaveCart(cart, fromDraft);
+      const wrap = document.getElementById('sum-items');
+      wrap.innerHTML = cart.length ? cart.map((item, idx) => `
+        <div class="sum-item">
+          <img src="${window.cuddleMeResolveImg(item.img)}" alt="${item.name}" />
+          <div class="sum-item-info">
+            <strong>${item.name}</strong>
+            <span>${item.variant} · RM${item.priceOffer}</span>
+          </div>
+          <div class="qty-mini">
+            <button type="button" data-a="dec" data-i="${idx}">-</button>
+            <span style="font-size:12.5px;font-weight:700;padding:0 3px;">${item.qty}</span>
+            <button type="button" data-a="inc" data-i="${idx}">+</button>
+          </div>
+        </div>
+      `).join('') : `<p style="text-align:center;color:var(--muted);font-size:13px;padding:18px 0;">Beg kosong. Klik butang tambah pantas di bawah.</p>`;
+
+      wrap.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.i);
+          if (b.dataset.a === 'inc') cart[idx].qty++;
+          else { cart[idx].qty--; if (cart[idx].qty <= 0) cart.splice(idx, 1); }
+          renderSummary();
+        });
+      });
+      calcTotals();
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('checkout-error');
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+    function hideError() {
+      document.getElementById('checkout-error').classList.remove('show');
+    }
+
+    // Launch Simulated Payment Gateway Modal
+    let currentRef = '';
+    document.getElementById('pay-now-btn').addEventListener('click', () => {
+      hideError();
+      if (!cart.length) { showError('Sila tambah sekurang-kurangnya 1 produk ke dalam beg dahulu.'); return; }
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      if (!name || !phone) {
+        showError('Sila isi Nama Penuh dan No. Telefon (atau klik "⚡ Isi Data Demo" di atas).');
+        document.getElementById('f-name').focus();
+        return;
+      }
+
+      const totals = calcTotals();
+      currentRef = 'CM-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      const methodLabelMap = {
+        fpx: `FPX Online Banking (${selectedBank})`,
+        card: `Kad Kredit/Debit (${document.getElementById('cp-brand').textContent})`,
+        duitnow: 'DuitNow QR / e-Wallet',
+        atome: `Atome / SPayLater 0% (3x RM${(totals.grand / 3).toFixed(2)})`
+      };
+
+      document.getElementById('gw-title').textContent = methodLabelMap[payMethod];
+      document.getElementById('gw-meta').innerHTML = `
+        <div><span>Peniaga</span><strong>Baby World · Cuddle Me Malaysia</strong></div>
+        <div><span>No. Rujukan</span><strong>${currentRef}</strong></div>
+        <div><span>Pembeli</span><strong>${name}</strong></div>
+        <div><span>Jumlah Transaksi</span><strong style="color:var(--offer);">RM${totals.grand.toFixed(2)}</strong></div>
+      `;
+
+      let extraHtml = '';
+      if (payMethod === 'fpx') {
+        extraHtml = `<div style="font-size:12.5px;color:var(--muted);background:#F5F9FF;border:1px solid #D3E3FA;padding:12px;border-radius:12px;">
+          Anda sedang melihat skrin simulasi log masuk <strong>${selectedBank}</strong>. Dalam versi live, pembeli akan terus dibawa ke halaman bank sebenar melalui Billplz / ToyyibPay / CHIP.
+        </div>`;
+      } else if (payMethod === 'card') {
+        extraHtml = `<div style="font-size:12.5px;color:var(--muted);background:#FFF8F2;border:1px solid #F3DAC6;padding:12px;border-radius:12px;">
+          <strong>Simulasi 3D-Secure OTP:</strong> Kod pengesahan bank demo <code>482910</code> disahkan secara automatik.
+        </div>`;
+      } else if (payMethod === 'duitnow') {
+        extraHtml = `<div style="font-size:12.5px;color:var(--muted);background:#FDF2F7;border:1px solid #F3C6D9;padding:12px;border-radius:12px;">
+          <strong>Simulasi DuitNow QR:</strong> Klik butang hijau di bawah untuk simulasi imbasan QR berjaya dari aplikasi bank / e-Wallet.
+        </div>`;
+      } else {
+        extraHtml = `<div style="font-size:12.5px;color:var(--muted);background:#F2FBF6;border:1px solid #C5EBD4;padding:12px;border-radius:12px;">
+          <strong>Kelulusan Ansuran 0%:</strong> Bayaran pertama RM${(totals.grand / 3).toFixed(2)} hari ini, baki 2 bayaran dijadualkan secara automatik.
+        </div>`;
+      }
+      document.getElementById('gw-extra').innerHTML = extraHtml;
+      document.getElementById('gw-modal-bg').classList.add('open');
+    });
+
+    document.getElementById('gw-close').addEventListener('click', () => {
+      document.getElementById('gw-modal-bg').classList.remove('open');
+    });
+
+    document.getElementById('gw-decline').addEventListener('click', () => {
+      document.getElementById('gw-modal-bg').classList.remove('open');
+      showError('Simulasi transaksi dibatalkan/gagal — pembeli kekal di halaman checkout dengan beg terpelihara dan boleh cuba kaedah bayaran lain.');
+    });
+
+    document.getElementById('gw-approve').addEventListener('click', () => {
+      document.getElementById('gw-modal-bg').classList.remove('open');
+      const totals = calcTotals();
+      const name = document.getElementById('f-name').value.trim();
+      const phone = document.getElementById('f-phone').value.trim();
+      const email = document.getElementById('f-email').value.trim() || 'pelanggan@cuddleme.my';
+      const note = document.getElementById('f-note').value.trim();
+      const branch = branches.find(b => b.id === selectedBranchId);
+      const fulfillTxt = fulfillMode === 'pickup'
+        ? `Ambil Sendiri + Free Fitting (${branch.label}: ${branch.fullAddress})`
+        : `${document.getElementById('f-addr').value.trim() || 'Alamat Semenanjung'}, ${document.getElementById('f-postcode').value.trim()}`;
+
+      const methodLabelMap = {
+        fpx: `FPX Online Banking (${selectedBank})`,
+        card: `Kad Kredit/Debit (${document.getElementById('cp-brand').textContent})`,
+        duitnow: 'DuitNow QR / e-Wallet',
+        atome: `Atome / SPayLater 0% (3x RM${(totals.grand / 3).toFixed(2)})`
+      };
+
+      document.getElementById('st-1').className = 'step-pill done';
+      document.getElementById('st-2').className = 'step-pill done';
+      document.getElementById('st-3').className = 'step-pill done';
+
+      document.getElementById('receipt-meta').innerHTML = `
+        <div><span style="color:var(--muted);display:block;font-size:11.5px;">No. Pesanan</span><strong>${currentRef}</strong></div>
+        <div><span style="color:var(--muted);display:block;font-size:11.5px;">Kaedah Bayaran</span><strong>${methodLabelMap[payMethod]}</strong></div>
+        <div><span style="color:var(--muted);display:block;font-size:11.5px;">Nama &amp; Telefon</span><strong>${name} (${phone})</strong></div>
+        <div><span style="color:var(--muted);display:block;font-size:11.5px;">E-mel Resit</span><strong>${email}</strong></div>
+        <div style="grid-column:1/-1;"><span style="color:var(--muted);display:block;font-size:11.5px;">Penghantaran / Walk-In</span><strong>${fulfillTxt}</strong></div>
+        ${note ? `<div style="grid-column:1/-1;"><span style="color:var(--muted);display:block;font-size:11.5px;">Nota Pembeli</span><strong>${note}</strong></div>` : ''}
+      `;
+
+      document.getElementById('receipt-items').innerHTML = cart.map(item => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:#FAF8F5;border-radius:12px;border:1px solid var(--border);font-size:13.5px;">
+          <div><strong>${item.name}</strong> <span style="color:var(--muted);">(${item.variant}) × ${item.qty}</span></div>
+          <strong>RM${(item.priceOffer * item.qty).toFixed(2)}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('rec-grand').textContent = `RM${totals.grand.toFixed(2)}`;
+
+      // WhatsApp copy link with REAL phone 60177741772
+      const waLines = [
+        `Hai Cuddle Me Malaysia! Pengesahan Pesanan Demo (${currentRef}):`,
+        `Nama: ${name} (${phone})`,
+        `Kaedah: ${methodLabelMap[payMethod]}`,
+        `Terima: ${fulfillTxt}`,
+        ...cart.map((it, idx) => `${idx + 1}. ${it.name} (${it.variant}) x${it.qty} = RM${it.priceOffer * it.qty}`),
+        `Jumlah: RM${totals.grand.toFixed(2)}`
+      ];
+      document.getElementById('rec-wa-btn').href = `https://wa.me/${DATA.brand.phoneIntl}?text=` + encodeURIComponent(waLines.join('\n'));
+
+      document.getElementById('checkout-main').style.display = 'none';
+      document.getElementById('receipt-view').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.cuddleMeSaveCart([], fromDraft);
+    });
+
+    renderSummary();
+  </script>
+</body>
+</html>
