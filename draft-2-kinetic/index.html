@@ -555,10 +555,58 @@
     .c-row-txt span { display: block; font-size: 11.5px; color: var(--muted); }
     .qty button { width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border); background: #FFF; color: var(--text); cursor: pointer; font-weight: 700; }
     .drawer-foot { padding: 18px 20px; border-top: 1px solid var(--border); background: #FAF8F5; }
-    .wa-btn {
-      display: block; width: 100%; text-align: center; padding: 14px; border-radius: 12px;
-      background: #1B7A43; color: #FFF; font-weight: 700; text-decoration: none; font-size: 14px; margin-top: 10px;
+    .gw-btn {
+      display: block; width: 100%; text-align: center; padding: 14px; border-radius: 12px; border: none;
+      background: var(--world-ink); color: #FFF; font-weight: 800; font-size: 14px; margin-top: 10px; cursor: pointer;
     }
+    .gw-btn:hover { opacity: 0.92; }
+    .wa-btn {
+      display: block; width: 100%; text-align: center; padding: 11px 14px; border-radius: 12px;
+      background: #EAF6EE; border: 1px solid rgba(27, 122, 67, 0.25); color: #166537; font-weight: 700; text-decoration: none; font-size: 13px; margin-top: 8px;
+    }
+    .wa-btn:hover { background: #1B7A43; color: #FFF; }
+
+    /* Airy Walk-In & Free Fitting Section */
+    .branch-studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 820px) { .branch-studio-grid { grid-template-columns: 1fr; } }
+    .bs-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(39, 28, 22, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bs-card h3 { font-family: 'Syne', sans-serif; font-size: 1.25rem; color: var(--text); }
+    .bs-addr {
+      background: #FAF8F5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .bs-addr strong { color: var(--text); }
+    .bs-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .bs-actions a {
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #FFF;
+      color: var(--text);
+    }
+    .bs-actions a:hover { border-color: var(--world-ink); color: var(--world-ink); }
+    .bs-actions a.wa-fit { background: #1B7A43; color: #FFF; border-color: #1B7A43; }
+    .bs-actions a.wa-fit:hover { background: #146134; }
 
     /* Clean Light Floating Draft Switcher */
     .draft-switcher {
@@ -592,6 +640,8 @@
       <li><a href="#dunia">Studio 3D</a></li>
       <li><a href="#padanan">Gelungsur Berat</a></li>
       <li><a href="#koleksi">Semua Model</a></li>
+      <li><a href="#cawangan">Walk-In &amp; Fitting</a></li>
+      <li><a href="../checkout/index.html?from=draft-2">Checkout</a></li>
     </ul>
     <button class="bag-btn" id="open-bag">Beg <span class="bag-pill" id="bag-count">0</span></button>
   </nav>
@@ -673,8 +723,24 @@
     <div class="shop-grid" id="shop-grid"></div>
   </section>
 
+  <!-- WALK-IN FREE FITTING & BRANCHES -->
+  <section class="sec" id="cawangan">
+    <div class="sec-head">
+      <div>
+        <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#E6F6ED;color:#1A7A46;font-size:12px;font-weight:700;margin-bottom:8px;">
+          ❤️ Untuk Walk-In · Free Fitting CuddleMe Baby Carrier · 9:00 AM – 7:00 PM
+        </span>
+        <h2>Walk-In &amp; Free Fitting di Baby World</h2>
+        <p>Cuba sendiri semua model di cawangan Johor Bahru atau Shah Alam, atau pilih Self-Pickup Percuma di halaman Checkout. Tel/WhatsApp: <strong>+60 17-774 1772</strong>.</p>
+      </div>
+      <a href="../info/index.html" style="text-decoration:none;padding:10px 16px;border-radius:999px;background:var(--soft);border:1px solid var(--border);color:var(--text);font-size:13px;font-weight:700;">Info Penuh &amp; FAQ →</a>
+    </div>
+    <div class="branch-studio-grid" id="studio-branches"></div>
+  </section>
+
   <footer>
-    Cuddle Me Malaysia (<strong>cuddlemebaby.com</strong>) · Draf 2: Airy Studio 3D · Cerah, Bersih &amp; Interaktif
+    Cuddle Me Malaysia · <strong>Baby World (cuddlemebaby.com)</strong> · Branch Johor Bahru (Skudai) &amp; Branch Selangor (Shah Alam) · 9:00 AM – 7:00 PM · +60 17-774 1772 ·
+    <a href="../checkout/index.html?from=draft-2" style="color:var(--world-ink);font-weight:700;">Demo Checkout &amp; Gateway</a>
   </footer>
 
   <!-- CART DRAWER -->
@@ -690,7 +756,8 @@
         <span>Jumlah Offer</span>
         <span id="cart-total">RM0</span>
       </div>
-      <a class="wa-btn" id="wa-btn" href="#" target="_blank" rel="noopener">Tempah di WhatsApp (@cuddlemebabyworld) →</a>
+      <button class="gw-btn" id="gw-btn" type="button">🔒 Checkout &amp; Payment Gateway (Demo) →</button>
+      <a class="wa-btn" id="wa-btn" href="#" target="_blank" rel="noopener">Atau Tempah di WhatsApp (+60 17-774 1772)</a>
     </div>
   </aside>
 
@@ -699,6 +766,8 @@
     <a href="../draft-1-atelier/index.html">Draf 1</a>
     <a class="current" href="../draft-2-kinetic/index.html">Draf 2</a>
     <a href="../draft-3-boutique/index.html">Draf 3</a>
+    <a href="../checkout/index.html?from=draft-2">Checkout</a>
+    <a href="../info/index.html">Walk-In</a>
   </div>
 
   <script src="../assets/products-data.js"></script>
@@ -716,7 +785,7 @@
 
     let worldIdx = 0;
     let varIdx = 0;
-    let cart = [];
+    let cart = window.cuddleMeLoadCart();
     let threeColorTarget = new THREE.Color(worlds[0].threeHex);
 
     const orbitImg = document.getElementById('orbit-img');
@@ -851,12 +920,13 @@
       const v = p.variants[vIdx] || p.variants[0];
       const ex = cart.find(c => c.id === p.id && c.variant === v.name);
       if (ex) ex.qty++;
-      else cart.push({ id: p.id, name: p.name, variant: v.name, priceOffer: p.priceOffer, img: v.img, qty: 1 });
+      else cart.push({ id: p.id, name: p.name, variant: v.name, priceOffer: p.priceOffer, priceRetail: p.priceRetail, img: v.img, qty: 1 });
       renderCart();
       document.getElementById('drawer').classList.add('open');
       document.getElementById('drawer-bg').classList.add('open');
     }
     function renderCart() {
+      window.cuddleMeSaveCart(cart, 'draft-2');
       document.getElementById('bag-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
       const total = cart.reduce((s, i) => s + i.priceOffer * i.qty, 0);
       document.getElementById('cart-total').textContent = `RM${total}`;
@@ -886,6 +956,25 @@
       const p = products.find(x => x.id === worlds[worldIdx].id);
       addToCart(p, varIdx);
     });
+    document.getElementById('gw-btn').addEventListener('click', () => window.cuddleMeGoCheckout(cart, 'draft-2'));
+    document.getElementById('studio-branches').innerHTML = window.CUDDLEME_DATA.branches.map(b => `
+      <article class="bs-card">
+        <div>
+          <span style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--world-ink);">📍 ${b.label}</span>
+          <h3>${b.store}</h3>
+        </div>
+        <div class="bs-addr">
+          <strong>Baby World</strong><br/>
+          ${b.addressLines.join('<br/>')}<br/>
+          <span>Waktu: ${b.hours} · Tel/WhatsApp: ${b.phone}</span>
+        </div>
+        <div class="bs-actions">
+          <a href="${b.mapsUrl}" target="_blank" rel="noopener">🗺️ Google Maps</a>
+          <a href="${b.wazeUrl}" target="_blank" rel="noopener">🚗 Waze</a>
+          <a class="wa-fit" href="${window.cuddleMeFittingWhatsAppUrl(b.label)}" target="_blank" rel="noopener">❤️ Free Fitting (${b.state})</a>
+        </div>
+      </article>
+    `).join('');
     document.getElementById('open-bag').addEventListener('click', () => {
       document.getElementById('drawer').classList.add('open');
       document.getElementById('drawer-bg').classList.add('open');

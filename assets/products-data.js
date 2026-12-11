@@ -5,11 +5,72 @@
 window.CUDDLEME_DATA = {
   brand: {
     name: "Cuddle Me Malaysia",
+    storeName: "Baby World (Pengedar Rasmi Cuddle Me Malaysia)",
     domain: "cuddlemebaby.com",
+    legacyDomain: "https://www.cuddlememalaysia.com",
     owner: "Rozie (@cuddlemebabyworld)",
     tagline: "Gendongan Ergonomik M-Shape Untuk Ibu Bapa Moden Malaysia",
-    whatsappHandle: "@cuddlemebabyworld"
+    whatsappHandle: "@cuddlemebabyworld",
+    phoneDisplay: "+60 17-774 1772",
+    phoneIntl: "60177741772",
+    hours: "9:00 AM – 7:00 PM (Setiap Hari)",
+    freeFittingTitle: "Free Fitting CuddleMe Baby Carrier",
+    freeFittingDesc: "Datang terus secara walk-in bersama bayi anda untuk cuba sendiri setiap model Cuddle Me, semak posisi ergonomik M-Shape, dan dapatkan bimbingan saiz percuma daripada pasukan Baby World."
   },
+  branches: [
+    {
+      id: "jb",
+      state: "Johor Bahru",
+      label: "Branch Johor Bahru",
+      store: "Baby World — Skudai",
+      addressLines: [
+        "No 33 Jalan Bakti 1",
+        "Taman Mutiara Rini",
+        "Skudai 81300 Skudai, Johor"
+      ],
+      fullAddress: "Baby World, No 33 Jalan Bakti 1, Taman Mutiara Rini, 81300 Skudai, Johor",
+      hours: "9:00 AM – 7:00 PM",
+      phone: "+60 17-774 1772",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Baby+World+No+33+Jalan+Bakti+1+Taman+Mutiara+Rini+81300+Skudai+Johor",
+      wazeUrl: "https://waze.com/ul?q=Baby%20World%20No%2033%20Jalan%20Bakti%201%20Taman%20Mutiara%20Rini%2081300%20Skudai%20Johor",
+      services: ["Free Fitting CuddleMe", "Cuba Semua 10 Model Aktif", "Ambil Sendiri (Self-Pickup)", "Bimbingan Posisi Newborn & Toddler"]
+    },
+    {
+      id: "selangor",
+      state: "Selangor",
+      label: "Branch Selangor",
+      store: "Baby World — Shah Alam",
+      addressLines: [
+        "D-12-G, Jalan Serai Wangi H 16/H",
+        "Seksyen 16, Alam Avenue 1",
+        "40200 Shah Alam, Selangor"
+      ],
+      fullAddress: "Baby World, D-12-G, Jalan Serai Wangi H 16/H, Seksyen 16, Alam Avenue 1, 40200 Shah Alam, Selangor",
+      hours: "9:00 AM – 7:00 PM",
+      phone: "+60 17-774 1772",
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=D-12-G+Jalan+Serai+Wangi+H+16%2FH+Seksyen+16+Alam+Avenue+1+40200+Shah+Alam+Selangor",
+      wazeUrl: "https://waze.com/ul?q=D-12-G%20Jalan%20Serai%20Wangi%20H%2016%2FH%20Seksyen%2016%20Alam%20Avenue%201%2040200%20Shah%20Alam%20Selangor",
+      services: ["Free Fitting CuddleMe", "Cuba Semua 10 Model Aktif", "Ambil Sendiri (Self-Pickup)", "Bimbingan Posisi Newborn & Toddler"]
+    }
+  ],
+  faqs: [
+    {
+      q: "Perlu buat temu janji untuk Free Fitting CuddleMe di cawangan?",
+      a: "Ibu bapa boleh terus walk-in ke Baby World Johor Bahru (Taman Mutiara Rini) atau Baby World Shah Alam (Alam Avenue 1) setiap hari 9:00 AM – 7:00 PM. Jika mahu semak stok corak tertentu dahulu, boleh WhatsApp +60 17-774 1772."
+    },
+    {
+      q: "Apakah kaedah pembayaran yang disokong di website?",
+      a: "Laman ini menyokong FPX Online Banking (Maybank2u, CIMB Clicks, Public Bank, RHB, Bank Islam & lain-lain), Kad Kredit/Debit (Visa & Mastercard), DuitNow QR / e-Wallet, serta ansuran 0% Atome / SPayLater."
+    },
+    {
+      q: "Model mana sesuai untuk bayi baru lahir (newborn) vs 4 bulan ke atas?",
+      a: "Untuk newborn seawal 2–3.2 kg, pilih Wrapper, GeosFit Air, Levana Air/Neo (mesra ibu C-Sec), Ultimo atau Wingme. Lite Carrier Cotton Bamboo pula direka khas untuk bayi 4 bulan ke atas (7kg–20kg)."
+    },
+    {
+      q: "Boleh beli online dan ambil sendiri (Self-Pickup) sambil buat fitting?",
+      a: "Ya! Semasa di halaman Checkout, pilih mod 'Ambil Sendiri & Free Fitting di Cawangan (PERCUMA)' dan pilih sama ada cawangan Johor Bahru atau Shah Alam."
+    }
+  ],
   competitors: [
     {
       brand: "Tugeda (MY)",
@@ -482,14 +543,47 @@ window.cuddleMeFormatRM = function (amount) {
 };
 
 window.cuddleMeWhatsAppUrl = function (cartItems) {
+  const phone = (window.CUDDLEME_DATA && window.CUDDLEME_DATA.brand && window.CUDDLEME_DATA.brand.phoneIntl) || "60177741772";
   const lines = ["Hai Cuddle Me Malaysia (@cuddlemebabyworld), saya berminat nak tempah dari cuddlemebaby.com:"];
   let total = 0;
-  cartItems.forEach((item, idx) => {
+  (cartItems || []).forEach((item, idx) => {
     const sub = item.priceOffer * item.qty;
     total += sub;
     lines.push(`${idx + 1}. ${item.name} (${item.variant}) x${item.qty} - RM${sub}`);
   });
-  lines.push(`Jumlah Anggaran (Harga Offer): RM${total}`);
+  if (cartItems && cartItems.length) {
+    lines.push(`Jumlah Anggaran (Harga Offer): RM${total}`);
+  }
   lines.push("Boleh bantu semak stok & kos pos?");
-  return "https://wa.me/?text=" + encodeURIComponent(lines.join("\n"));
+  return `https://wa.me/${phone}?text=` + encodeURIComponent(lines.join("\n"));
+};
+
+window.cuddleMeFittingWhatsAppUrl = function (branchName) {
+  const phone = (window.CUDDLEME_DATA && window.CUDDLEME_DATA.brand && window.CUDDLEME_DATA.brand.phoneIntl) || "60177741772";
+  const msg = `Hai Baby World / Cuddle Me Malaysia! Saya berminat untuk walk-in Free Fitting CuddleMe Baby Carrier di ${branchName}. Boleh saya tahu jika model pilihan ada stok hari ini?`;
+  return `https://wa.me/${phone}?text=` + encodeURIComponent(msg);
+};
+
+window.cuddleMeSaveCart = function (cartItems, sourceDraft) {
+  try {
+    localStorage.setItem("cuddleme_cart_v1", JSON.stringify(cartItems || []));
+    if (sourceDraft) localStorage.setItem("cuddleme_source_draft", sourceDraft);
+  } catch (e) {}
+};
+
+window.cuddleMeLoadCart = function () {
+  try {
+    const raw = localStorage.getItem("cuddleme_cart_v1");
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+};
+
+window.cuddleMeGoCheckout = function (cartItems, sourceDraft) {
+  window.cuddleMeSaveCart(cartItems, sourceDraft);
+  const fromParam = sourceDraft ? `?from=${encodeURIComponent(sourceDraft)}` : "";
+  window.location.href = `../checkout/index.html${fromParam}`;
 };

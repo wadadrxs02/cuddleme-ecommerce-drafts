@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Walk-In Free Fitting &amp; Info Cawangan — Cuddle Me Malaysia (Baby World)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FCF9F5;
+      --surface: #FFFFFF;
+      --soft: #F5EFE8;
+      --border: rgba(54, 34, 22, 0.11);
+      --ink: #2C1B12;
+      --muted: #756054;
+      --accent: #B85D38;
+      --accent-soft: #FBEAE0;
+      --green: #1A7A46;
+      --green-soft: #E6F6ED;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FCF8F3 55%, #F7EFE7 100%);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .head-in {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .head-in img { height: 26px; display: block; }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      transition: all 0.2s;
+    }
+    .nav-pill:hover, .nav-pill.primary { background: var(--accent); color: #FFF; border-color: var(--accent); }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      margin-top: 34px;
+      background: linear-gradient(135deg, #FFFDFB 0%, #FAF0E6 65%, #F6E6D9 100%);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 40px 36px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: 0 14px 36px rgba(44, 27, 18, 0.05);
+    }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 28px 22px; } }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FFF;
+      border: 1px solid rgba(184, 93, 56, 0.28);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hero p { font-size: 15px; color: var(--muted); margin-bottom: 20px; max-width: 600px; }
+
+    .hours-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(44, 27, 18, 0.06);
+    }
+    .open-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 800;
+      width: fit-content;
+    }
+    .open-dot { width: 8px; height: 8px; border-radius: 50%; background: #1E9C57; }
+    .info-line { font-size: 13.5px; color: var(--muted); }
+    .info-line strong { display: block; color: var(--ink); font-size: 15px; }
+    .info-line a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+    /* Section Headings */
+    .sec { margin-top: 56px; }
+    .sec h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+    .sec .sub { font-size: 14.5px; color: var(--muted); margin-bottom: 22px; max-width: 640px; }
+
+    /* Branch Cards */
+    .branch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+    @media (max-width: 820px) { .branch-grid { grid-template-columns: 1fr; } }
+    .branch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(44, 27, 18, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .branch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .branch-tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .branch-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.5rem;
+      color: var(--ink);
+    }
+    .addr-box {
+      background: #FAF7F4;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 17px;
+      font-size: 14px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .service-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .service-chips span {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .branch-actions {
+      margin-top: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      padding-top: 8px;
+    }
+    .btn-map {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1.5px solid var(--border);
+      background: #FFF;
+      color: var(--ink);
+      transition: all 0.2s;
+    }
+    .btn-map:hover { border-color: var(--accent); color: var(--accent); background: #FFF9F5; }
+    .btn-wa-book {
+      width: 100%;
+      text-align: center;
+      padding: 13px 16px;
+      border-radius: 13px;
+      text-decoration: none;
+      background: #1B7A43;
+      color: #FFF;
+      font-weight: 800;
+      font-size: 13.5px;
+    }
+    .btn-wa-book:hover { background: #146336; }
+
+    /* 3-Step Free Fitting Experience */
+    .steps-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 780px) { .steps-3 { grid-template-columns: 1fr; } }
+    .step-card {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+    }
+    .step-card .n {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .step-card h4 { font-size: 15.5px; margin-bottom: 6px; }
+    .step-card p { font-size: 13.5px; color: var(--muted); }
+
+    /* FAQ Accordion */
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item {
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      padding: 17px 20px;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-item summary::after { content: "+"; font-size: 18px; color: var(--accent); font-weight: 800; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      padding: 0 20px 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 72px;
+      border-top: 1px solid var(--border);
+      background: #FAF6F1;
+      padding: 28px 24px 48px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head-in">
+      <a href="../index.html"><img src="../assets/logo-cuddleme.png" alt="Cuddle Me Malaysia" /></a>
+      <div class="nav-btns">
+        <a class="nav-pill" href="../index.html">Portal 3 Draf</a>
+        <a class="nav-pill" href="../draft-1-atelier/index.html">Draf 1</a>
+        <a class="nav-pill" href="../draft-2-kinetic/index.html">Draf 2</a>
+        <a class="nav-pill" href="../draft-3-boutique/index.html">Draf 3</a>
+        <a class="nav-pill primary" href="../checkout/index.html">🛒 Demo Checkout &amp; Gateway</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">❤️ Untuk Walk-In · Percuma Tanpa Obligasi</span>
+        <h1>Free Fitting CuddleMe Baby Carrier di Baby World</h1>
+        <p>
+          Tak pasti model mana paling selesa untuk bayi baru lahir, bayi 4 bulan ke atas atau toddler 25kg?
+          Singgah terus ke cawangan <strong>Baby World Johor Bahru</strong> atau <strong>Baby World Shah Alam</strong> untuk cuba sendiri semua model aktif dengan bimbingan posisi ergonomik M-Shape percuma.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="nav-pill primary" id="hero-wa-call" href="#" target="_blank" rel="noopener">💬 WhatsApp +60 17-774 1772</a>
+          <a class="nav-pill" href="../checkout/index.html">🛒 Beli Online &amp; Pilih Self-Pickup →</a>
+        </div>
+      </div>
+
+      <div class="hours-card">
+        <div class="open-badge"><span class="open-dot"></span> Buka Setiap Hari · 9:00 AM – 7:00 PM</div>
+        <div class="info-line">
+          No. Telefon &amp; WhatsApp Rasmi
+          <strong><a href="tel:+60177741772">+60 17-774 1772</a></strong>
+        </div>
+        <div class="info-line">
+          Pengendali &amp; Konsultasi Babywearing
+          <strong>Rozie (@cuddlemebabyworld)</strong>
+        </div>
+        <div class="info-line">
+          Laman Web Rasmi
+          <strong>cuddlemebaby.com · <a href="https://www.cuddlememalaysia.com" target="_blank" rel="noopener">cuddlememalaysia.com</a></strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="cawangan">
+      <h2>2 Lokasi Walk-In Baby World (Johor &amp; Selangor)</h2>
+      <p class="sub">Kedua-dua cawangan menyediakan ruang fitting mesra ibu bapa dan bayi serta harga in-store offer terkini (RM69–RM286).</p>
+      <div class="branch-grid" id="branch-grid"></div>
+    </section>
+
+    <section class="sec">
+      <h2>Apa Yang Anda Dapat Semasa Sesi Free Fitting?</h2>
+      <p class="sub">Hanya 10–15 minit walk-in — terus rasa perbezaan fabrik Cotton Bamboo, AirMesh, Oat Mesh dan Corduroy Velvet.</p>
+      <div class="steps-3">
+        <div class="step-card">
+          <div class="n">01</div>
+          <h4>Semakan Berat &amp; Umur Bayi</h4>
+          <p>Pasukan Baby World bantu padankan model ikut fasa bayi — sama ada newborn (2–3.2kg), 4 bulan+ (Lite Cotton Bamboo) atau toddler hingga 25kg.</p>
+        </div>
+        <div class="step-card">
+          <div class="n">02</div>
+          <h4>Cuba Posisi Ergonomik M-Shape</h4>
+          <p>Latihan praktikal pelarasan tali bahu, padding paha, pinggang mesra ibu C-Sec dan cara tukar posisi FFI/FFO/Back Carry dengan selamat.</p>
+        </div>
+        <div class="step-card">
+          <div class="n">03</div>
+          <h4>Harga In-Store Offer Terus</h4>
+          <p>Boleh terus bawa pulang corak aktif pilihan anda dengan harga in-store offer (jimat sehingga RM53) atau buat bayaran FPX / DuitNow / Atome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <h2>Soalan Lazim (FAQ)</h2>
+      <p class="sub">Jawapan ringkas mengenai sesi walk-in, pembayaran online dan pemilihan gendongan Cuddle Me.</p>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+  </div>
+
+  <footer>
+    <strong>Cuddle Me Malaysia · Baby World</strong> · +60 17-774 1772 · 9:00 AM – 7:00 PM · Branch Johor Bahru (Skudai) &amp; Branch Selangor (Shah Alam)
+  </footer>
+
+  <script src="../assets/products-data.js"></script>
+  <script>
+    const DATA = window.CUDDLEME_DATA;
+    document.getElementById('hero-wa-call').href = window.cuddleMeFittingWhatsAppUrl('Baby World (JB / Shah Alam)');
+
+    document.getElementById('branch-grid').innerHTML = DATA.branches.map(b => `
+      <article class="branch-card">
+        <div class="branch-top">
+          <div>
+            <span class="branch-tag">📍 ${b.label}</span>
+            <h3 style="margin-top:8px;">${b.store}</h3>
+          </div>
+          <span style="font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);padding:5px 11px;border-radius:999px;">
+            🕒 ${b.hours}
+          </span>
+        </div>
+
+        <div class="addr-box">
+          <strong>Baby World</strong><br/>
+          ${b.addressLines.join('<br/>')}<br/>
+          <span style="color:var(--muted);font-size:13px;">Tel / WhatsApp: <strong>${b.phone}</strong></span>
+        </div>
+
+        <div class="service-chips">
+          ${b.services.map(s => `<span>✓ ${s}</span>`).join('')}
+        </div>
+
+        <div class="branch-actions">
+          <a class="btn-map" href="${b.mapsUrl}" target="_blank" rel="noopener">🗺️ Google Maps</a>
+          <a class="btn-map" href="${b.wazeUrl}" target="_blank" rel="noopener">🚗 Buka Waze</a>
+          <a class="btn-wa-book" href="${window.cuddleMeFittingWhatsAppUrl(b.label + ' (' + b.store + ')')}" target="_blank" rel="noopener">
+            ❤️ WhatsApp Free Fitting — ${b.state} →
+          </a>
+        </div>
+      </article>
+    `).join('');
+
+    document.getElementById('faq-list').innerHTML = DATA.faqs.map((f, i) => `
+      <details class="faq-item" ${i === 0 ? 'open' : ''}>
+        <summary>${f.q}</summary>
+        <p>${f.a}</p>
+      </details>
+    `).join('');
+  </script>
+</body>
+</html>
