@@ -631,13 +631,43 @@
       transform: translateY(-6px);
       box-shadow: 0 22px 44px rgba(51,31,20,0.12);
     }
-    .look-card img {
-      width: 100%;
-      height: 440px;
-      object-fit: cover;
-      object-position: center 14%;
-      display: block;
+    .look-media {
+      position: relative;
+      background: #E8DDDB;
+      height: 460px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
     }
+    .look-card img {
+      width: auto;
+      max-width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center bottom;
+      display: block;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+    }
+    .look-card:hover .look-media img { transform: scale(1.03); }
+    .look-zoom-pill {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: 0 6px 16px rgba(51, 31, 20, 0.12);
+      transition: background 0.2s, color 0.2s;
+    }
+    .look-card:hover .look-zoom-pill { background: var(--ink); color: #FFF; }
     .look-caption {
       padding: 18px 20px;
       display: flex;
@@ -706,21 +736,37 @@
     }
     .prod-media {
       position: relative;
-      height: 230px;
+      height: 245px;
       background: radial-gradient(circle at 50% 45%, #FFF 0%, #F3EAE2 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
+      cursor: pointer;
     }
     .prod-media img {
-      max-height: 184px;
+      max-height: 192px;
       max-width: 86%;
       object-fit: contain;
       filter: drop-shadow(0 14px 16px rgba(51,31,20,0.18));
       transition: transform 0.35s cubic-bezier(.22,1,.36,1);
     }
     .prod-card:hover .prod-media img { transform: scale(1.07) translateY(-4px); }
+    .prod-peek-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--border);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink);
+      opacity: 0.9;
+      transition: background 0.2s, color 0.2s;
+    }
+    .prod-card:hover .prod-peek-pill { background: var(--ink); color: #FFF; }
     .prod-badge {
       position: absolute;
       top: 12px;
@@ -979,42 +1025,117 @@
     .b-links a.b-wa { background: #1B7A43; color: #FFF; border-color: #1B7A43; }
     .b-links a.b-wa:hover { background: #146134; }
 
-    /* Modal Quick View */
+    /* Modal Quick View (Full Uncropped Model & Product Stage) */
     .modal-wrap {
       position: fixed;
       inset: 0;
       z-index: 95;
-      background: rgba(20, 12, 8, 0.55);
-      backdrop-filter: blur(6px);
+      background: rgba(24, 16, 11, 0.58);
+      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: clamp(14px, 3vw, 28px);
     }
     .modal-wrap.open { display: flex; }
     .modal-card {
-      width: min(860px, 100%);
-      max-height: 90vh;
-      overflow-y: auto;
+      width: min(940px, 100%);
+      max-height: 92vh;
       background: #FAF6F1;
-      border-radius: 26px;
-      padding: 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      position: relative;
-    }
-    @media (max-width: 720px) { .modal-card { grid-template-columns: 1fr; } }
-    .modal-img-box {
-      background: #FFF;
-      border-radius: 18px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
       overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(300px, 1.05fr) 1fr;
+      position: relative;
+      box-shadow: 0 30px 70px rgba(20, 12, 8, 0.28);
+      animation: modalPop 0.28s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes modalPop {
+      from { transform: translateY(16px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @media (max-width: 760px) { .modal-card { grid-template-columns: 1fr; overflow-y: auto; } }
+    .modal-close-x {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 250, 0.95);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(51, 31, 20, 0.12);
+    }
+    .modal-close-x:hover { background: var(--ink); color: #FFF; }
+    .modal-img-box {
+      position: relative;
+      background: #E8DDDB;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 320px;
+      min-height: 460px;
+      max-height: 82vh;
+      padding: 18px 18px 60px;
     }
-    .modal-img-box img { width: 100%; height: 100%; max-height: 400px; object-fit: cover; object-position: top; }
+    .modal-img-box.mode-cutout {
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFE5DC 100%);
+      padding: 28px 28px 64px;
+    }
+    .modal-img-box img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(51, 31, 20, 0.10);
+    }
+    .modal-img-box.mode-cutout img {
+      max-height: 54vh;
+      box-shadow: none;
+      filter: drop-shadow(0 24px 26px rgba(51, 31, 20, 0.22));
+    }
+    .modal-toggle {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 253, 250, 0.94);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(51, 31, 20, 0.12);
+      white-space: nowrap;
+    }
+    .modal-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .modal-toggle button.active { background: var(--ink); color: #FFF; }
+    .modal-details {
+      padding: 28px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+      max-height: 82vh;
+    }
 
     /* Floating Draft Switcher */
     .draft-switcher {
@@ -1268,19 +1389,28 @@
   </aside>
 
   <!-- MODEL QUICK VIEW MODAL -->
-  <div class="modal-wrap" id="model-modal">
-    <div class="modal-card">
-      <div class="modal-img-box">
+  <div class="modal-wrap" id="model-modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close-x" id="close-modal-x" aria-label="Tutup">✕</button>
+      <div class="modal-img-box" id="modal-img-box">
         <img id="modal-model-img" src="../assets/models/magnetico.jpg" alt="Model Cuddle Me" />
+        <div class="modal-toggle">
+          <button type="button" class="active" id="modal-tab-model">👩 Foto Model Penuh</button>
+          <button type="button" id="modal-tab-cutout">🎒 Produk 3D</button>
+        </div>
       </div>
-      <div style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="modal-details">
         <div class="series-kicker" id="modal-series"></div>
-        <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;margin-bottom:8px;" id="modal-title"></h2>
-        <div class="price-row">
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;line-height:1.05;margin-bottom:8px;" id="modal-title"></h2>
+        <div class="price-row" style="margin-bottom:10px;">
           <span class="price-offer" id="modal-offer"></span>
           <span class="price-retail" id="modal-retail"></span>
+          <span class="save-pill" id="modal-save"></span>
         </div>
-        <ul id="modal-bullets" style="padding-left:18px;font-size:13.5px;color:var(--ink-soft);display:grid;gap:7px;margin-bottom:20px;"></ul>
+        <div class="spec-pills" id="modal-specs" style="margin-bottom:14px;"></div>
+        <ul id="modal-bullets" style="padding-left:18px;font-size:13px;color:var(--ink-soft);display:grid;gap:6px;margin-bottom:14px;"></ul>
+        <div class="swatch-label" style="margin-bottom:8px;">Pilih Corak: <strong id="modal-var-name"></strong></div>
+        <div class="swatch-row" id="modal-swatches" style="margin-bottom:18px;"></div>
         <div class="cta-group">
           <button class="btn-primary" id="modal-add-btn">Tambah ke Beg</button>
           <button class="btn-outline" id="close-modal-btn">Tutup</button>
@@ -1426,7 +1556,10 @@
       const p = products.find(x => x.id === id);
       return `
         <article class="look-card">
-          <img src="${p.modelPhoto}" alt="${p.name} Model" />
+          <div class="look-media" data-look-modal="${p.id}" title="Klik untuk lihat foto model penuh">
+            <img src="${p.modelPhoto}" alt="${p.name} Model" />
+            <span class="look-zoom-pill">🔍 Klik lihat penuh</span>
+          </div>
           <div class="look-caption">
             <div>
               <strong>${p.name} · RM${p.priceOffer}</strong>
@@ -1437,6 +1570,12 @@
         </article>
       `;
     }).join('');
+    document.querySelectorAll('[data-look-modal]').forEach(el => {
+      el.addEventListener('click', () => {
+        const p = products.find(x => x.id === el.dataset.lookModal);
+        openModelModal(p, 0, 'model');
+      });
+    });
     document.querySelectorAll('[data-look]').forEach(btn => {
       btn.addEventListener('click', () => {
         const p = products.find(x => x.id === btn.dataset.look);
@@ -1457,9 +1596,10 @@
       const grid = document.getElementById('catalog-grid');
       grid.innerHTML = filtered.map(p => `
         <article class="prod-card" data-pid="${p.id}">
-          <div class="prod-media">
+          <div class="prod-media" title="Klik untuk lihat foto penuh model">
             <span class="prod-badge">${p.badge}</span>
             <img src="${p.variants[0].img}" alt="${p.name}" class="card-prod-img" />
+            <span class="prod-peek-pill">🔍 Lihat model penuh</span>
           </div>
           <div class="prod-info">
             <h3>${p.name}</h3>
@@ -1493,7 +1633,7 @@
             dot.classList.add('active');
           });
         });
-        card.querySelector('.prod-media').addEventListener('click', () => openModelModal(p, chosen));
+        card.querySelector('.prod-media').addEventListener('click', () => openModelModal(p, chosen, 'model'));
         card.querySelector('.btn-add-mini').addEventListener('click', () => addToCart(p, chosen));
       });
     }
@@ -1506,28 +1646,79 @@
       });
     });
 
-    // Modal Model Quick View
+    // Modal Model Quick View (Uncropped Full Portrait + Cutout Switcher)
     let modalProd = products[0];
     let modalVar = 0;
-    function openModelModal(p, vIdx = 0) {
+    let modalMode = 'model';
+    const modalWrapEl = document.getElementById('model-modal');
+    const modalImgBox = document.getElementById('modal-img-box');
+    const modalImgEl = document.getElementById('modal-model-img');
+    const modalTabModel = document.getElementById('modal-tab-model');
+    const modalTabCutout = document.getElementById('modal-tab-cutout');
+
+    function updateModalVisual() {
+      const v = modalProd.variants[modalVar] || modalProd.variants[0];
+      modalImgBox.classList.toggle('mode-cutout', modalMode === 'cutout');
+      modalTabModel.classList.toggle('active', modalMode === 'model');
+      modalTabCutout.classList.toggle('active', modalMode === 'cutout');
+      modalImgEl.src = modalMode === 'model' ? modalProd.modelPhoto : v.img;
+      modalImgEl.alt = modalMode === 'model' ? `${modalProd.name} dipakai model` : `${modalProd.name} - ${v.name}`;
+      document.getElementById('modal-var-name').textContent = v.name;
+    }
+
+    function openModelModal(p, vIdx = 0, mode = 'model') {
       modalProd = p;
       modalVar = vIdx;
-      document.getElementById('modal-model-img').src = p.modelPhoto;
-      document.getElementById('modal-series').textContent = `${p.series} · ${p.positions}`;
+      modalMode = mode;
+      document.getElementById('modal-series').textContent = `${p.series} · ${p.badge}`;
       document.getElementById('modal-title').textContent = p.name;
       document.getElementById('modal-offer').textContent = `RM${p.priceOffer}`;
       document.getElementById('modal-retail').textContent = `RM${p.priceRetail}`;
+      document.getElementById('modal-save').textContent = `Jimat RM${p.priceRetail - p.priceOffer}`;
+      document.getElementById('modal-specs').innerHTML = `
+        <span class="spec-pill">👶 ${p.ageLabel}</span>
+        <span class="spec-pill">🔄 ${p.positions}</span>
+        <span class="spec-pill">🧵 ${p.material}</span>
+      `;
       document.getElementById('modal-bullets').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
-      document.getElementById('model-modal').classList.add('open');
+      document.getElementById('modal-add-btn').textContent = `Tambah ke Beg — RM${p.priceOffer}`;
+
+      const swWrap = document.getElementById('modal-swatches');
+      swWrap.innerHTML = p.variants.map((v, i) => `
+        <button class="swatch-btn ${i === modalVar ? 'active' : ''}" title="${v.name}" data-vidx="${i}">
+          <span style="background:${v.hex}"></span>
+        </button>
+      `).join('');
+      swWrap.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalVar = Number(btn.dataset.vidx);
+          modalMode = 'cutout';
+          swWrap.querySelectorAll('.swatch-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          updateModalVisual();
+        });
+      });
+
+      updateModalVisual();
+      modalWrapEl.classList.add('open');
+      modalWrapEl.setAttribute('aria-hidden', 'false');
     }
-    document.getElementById('hero-model-btn').addEventListener('click', () => openModelModal(activeProduct, activeVariantIdx));
-    document.getElementById('close-modal-btn').addEventListener('click', () => document.getElementById('model-modal').classList.remove('open'));
-    document.getElementById('model-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'model-modal') e.target.classList.remove('open');
-    });
+    function closeModelModal() {
+      modalWrapEl.classList.remove('open');
+      modalWrapEl.setAttribute('aria-hidden', 'true');
+    }
+    modalTabModel.addEventListener('click', () => { modalMode = 'model'; updateModalVisual(); });
+    modalTabCutout.addEventListener('click', () => { modalMode = 'cutout'; updateModalVisual(); });
+    document.getElementById('hero-model-btn').addEventListener('click', () => openModelModal(activeProduct, activeVariantIdx, 'model'));
+    document.getElementById('close-modal-btn').addEventListener('click', closeModelModal);
+    document.getElementById('close-modal-x').addEventListener('click', closeModelModal);
+    modalWrapEl.addEventListener('click', (e) => { if (e.target === modalWrapEl) closeModelModal(); });
     document.getElementById('modal-add-btn').addEventListener('click', () => {
       addToCart(modalProd, modalVar);
-      document.getElementById('model-modal').classList.remove('open');
+      closeModelModal();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalWrapEl.classList.contains('open')) closeModelModal();
     });
 
     // Cart System

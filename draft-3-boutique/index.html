@@ -363,6 +363,7 @@
     @media (max-width: 1020px) { .shelf-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 560px) { .shelf-grid { grid-template-columns: 1fr; } }
     .shelf-card {
+      position: relative;
       background: #FFF;
       border: 1.5px solid var(--ink);
       border-radius: 20px;
@@ -373,7 +374,27 @@
       transition: transform 0.25s;
     }
     .shelf-card:hover { transform: translateY(-6px); }
-    .shelf-card img { height: 140px; width: auto; margin: 0 auto 10px; object-fit: contain; }
+    .shelf-card img { height: 140px; width: auto; margin: 0 auto 10px; object-fit: contain; cursor: pointer; transition: transform 0.25s; }
+    .shelf-card:hover img { transform: scale(1.06); }
+    .peek-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .shelf-card:hover .peek-tag, .mini-shop:hover .peek-tag, .extra-card:hover .peek-tag {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
     .shelf-card h4 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.15rem; margin-bottom: 4px; }
     .shelf-card p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .shelf-buy {
@@ -404,6 +425,7 @@
     }
     @media (max-width: 960px) { .extra-grid { grid-template-columns: repeat(2, 1fr); } }
     .extra-card {
+      position: relative;
       background: #FFF;
       border: 1.5px solid var(--border);
       border-radius: 18px;
@@ -411,7 +433,7 @@
       transition: transform 0.25s;
     }
     .extra-card:hover { transform: translateY(-5px) rotate(-0.8deg); }
-    .extra-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .extra-card img { width: 100%; height: 210px; object-fit: cover; display: block; cursor: pointer; }
     .extra-foot {
       padding: 12px 14px;
       display: flex;
@@ -439,6 +461,7 @@
     }
     @media (max-width: 1080px) { .all-grid { grid-template-columns: repeat(2, 1fr); } }
     .mini-shop {
+      position: relative;
       background: #FFF;
       border: 1.5px solid var(--border);
       border-radius: 20px;
@@ -446,10 +469,198 @@
       display: flex;
       flex-direction: column;
       text-align: center;
+      transition: transform 0.22s;
     }
-    .mini-shop img { height: 120px; object-fit: contain; margin: 0 auto 8px; }
+    .mini-shop:hover { transform: translateY(-4px); }
+    .mini-shop img { height: 120px; object-fit: contain; margin: 0 auto 8px; cursor: pointer; }
     .mini-shop strong { font-size: 14px; }
     .mini-shop span { font-size: 11.5px; color: var(--muted); margin-bottom: 8px; }
+
+    /* Boutique Full-View Model & Product Modal */
+    .bm-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(34, 20, 13, 0.56);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 28px);
+    }
+    .bm-backdrop.open { display: flex; }
+    .bm-modal {
+      position: relative;
+      width: min(940px, 100%);
+      max-height: 92vh;
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 28px;
+      box-shadow: 0 14px 0 var(--ink), 0 32px 64px rgba(34, 20, 13, 0.28);
+      display: grid;
+      grid-template-columns: minmax(300px, 1.05fr) 1fr;
+      overflow: hidden;
+      animation: bmPop 0.28s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes bmPop {
+      from { transform: translateY(16px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @media (max-width: 760px) { .bm-modal { grid-template-columns: 1fr; overflow-y: auto; } }
+    .bm-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--ink);
+      background: #FFF;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .bm-close:hover { background: var(--ink); color: #FFF; }
+    .bm-stage {
+      position: relative;
+      background: #E8DDDB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      max-height: 82vh;
+      padding: 18px 18px 60px;
+      border-right: 1.5px solid var(--border);
+    }
+    .bm-stage.mode-cutout {
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FBECE1 100%);
+      padding: 28px 28px 64px;
+    }
+    .bm-stage img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(52, 31, 21, 0.10);
+    }
+    .bm-stage.mode-cutout img {
+      max-height: 54vh;
+      box-shadow: none;
+      filter: drop-shadow(0 22px 24px rgba(52, 31, 21, 0.22));
+    }
+    .bm-toggle {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--ink);
+      white-space: nowrap;
+    }
+    .bm-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .bm-toggle button.active { background: var(--ink); color: #FFF; }
+    .bm-info {
+      padding: 28px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+      max-height: 82vh;
+    }
+    .bm-info h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+    .bm-price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .bm-price strong { font-size: 1.75rem; font-weight: 800; color: var(--offer); }
+    .bm-price s { color: var(--muted); font-size: 14px; }
+    .bm-save {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #E2F4E9;
+      color: #166537;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+    .bm-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .bm-specs span {
+      padding: 5px 10px;
+      border-radius: 10px;
+      background: #FFF;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .bm-bullets {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .bm-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 18px;
+    }
+    .bm-sw {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 2px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .bm-sw span { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid rgba(0,0,0,0.16); }
+    .bm-sw.active, .bm-sw:hover { border-color: var(--ink); transform: scale(1.12); }
+    .bm-add {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: 2px solid var(--ink);
+      background: var(--butter);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--ink);
+      transition: transform 0.15s;
+    }
+    .bm-add:hover { transform: translateY(-2px); background: #FCE6AE; }
 
     /* Cart Drawer */
     .drawer-bg {
@@ -682,6 +893,34 @@
     <a href="../checkout/index.html?from=draft-3" style="color:var(--coral);font-weight:800;">Demo Checkout &amp; Gateway</a>
   </footer>
 
+  <!-- FULL-VIEW MODEL & PRODUCT MODAL -->
+  <div class="bm-backdrop" id="bm-modal" aria-hidden="true">
+    <div class="bm-modal" role="dialog" aria-modal="true" aria-labelledby="bm-title">
+      <button class="bm-close" id="bm-close" aria-label="Tutup">✕</button>
+      <div class="bm-stage" id="bm-stage">
+        <img id="bm-img" src="../assets/models/magnetico.jpg" alt="Foto Penuh Model Cuddle Me" />
+        <div class="bm-toggle">
+          <button type="button" class="active" id="bm-tab-model">👩 Foto Model Penuh</button>
+          <button type="button" id="bm-tab-cutout">🎒 Produk 3D</button>
+        </div>
+      </div>
+      <div class="bm-info">
+        <span class="pill-tag" id="bm-kicker" style="align-self:flex-start;margin-bottom:10px;">TERLARIS</span>
+        <h2 id="bm-title">Ultimo Magnetico</h2>
+        <div class="bm-price">
+          <strong id="bm-offer">RM229</strong>
+          <s id="bm-retail">RM279</s>
+          <span class="bm-save" id="bm-save">Jimat RM50</span>
+        </div>
+        <div class="bm-specs" id="bm-specs"></div>
+        <ul class="bm-bullets" id="bm-bullets"></ul>
+        <div style="font-size:12px;color:var(--muted);">Pilih Corak: <strong style="color:var(--ink);" id="bm-var-name">Dusty Denim</strong></div>
+        <div class="bm-swatches" id="bm-swatches"></div>
+        <button class="bm-add" id="bm-add-btn" type="button">+ Tambah ke Beg — RM229</button>
+      </div>
+    </div>
+  </div>
+
   <!-- CART DRAWER -->
   <div class="drawer-bg" id="drawer-bg"></div>
   <aside class="drawer" id="drawer">
@@ -750,7 +989,8 @@
               </div>
               <div class="back-actions">
                 <button class="btn-back-add" data-add="${p.id}">+ Beg (RM${p.priceOffer})</button>
-                <button class="btn-back-turn" data-turn>↺ Depan</button>
+                <button class="btn-back-turn" data-model="${p.id}">👩 Model</button>
+                <button class="btn-back-turn" data-turn>↺</button>
               </div>
             </div>
           </div>
@@ -765,6 +1005,12 @@
           e.stopPropagation();
           const p = products.find(x => x.id === e.target.closest('[data-add]').dataset.add);
           addToCart(p, 0);
+          return;
+        }
+        if (e.target.closest('[data-model]')) {
+          e.stopPropagation();
+          const p = products.find(x => x.id === e.target.closest('[data-model]').dataset.model);
+          openBoutiqueModal(p, 0, 'model');
           return;
         }
         scene.classList.toggle('flipped');
@@ -807,13 +1053,20 @@
       const sg = document.getElementById('shelf-grid');
       sg.innerHTML = matches.length ? matches.map(p => `
         <div class="shelf-card">
-          <img src="${p.heroCutout}" alt="${p.name}" />
+          <button type="button" class="peek-tag" data-speek="${p.id}">🔍 Model</button>
+          <img src="${p.heroCutout}" alt="${p.name}" data-speek="${p.id}" title="Klik untuk lihat foto penuh model" />
           <h4>${p.name}</h4>
           <p>${p.ageLabel}<br/>${p.material}</p>
           <button class="shelf-buy" data-sadd="${p.id}">+ Tambah RM${p.priceOffer} (Jimat RM${p.priceRetail - p.priceOffer})</button>
         </div>
       `).join('') : `<p style="grid-column:1/-1;text-align:center;padding:20px;font-weight:600;">Tiada kombinasi tepat — cuba pilih "Semua Fabrik" untuk lihat semua cadangan.</p>`;
 
+      sg.querySelectorAll('[data-speek]').forEach(el => {
+        el.addEventListener('click', () => {
+          const p = products.find(x => x.id === el.dataset.speek);
+          openBoutiqueModal(p, 0, 'model');
+        });
+      });
       sg.querySelectorAll('[data-sadd]').forEach(b => {
         b.addEventListener('click', () => {
           const p = products.find(x => x.id === b.dataset.sadd);
@@ -845,14 +1098,18 @@
     const extraGrid = document.getElementById('extra-grid');
     extraGrid.innerHTML = extraVariants.map((v, idx) => `
       <div class="extra-card">
-        <img src="${v.img}" alt="Lite Carrier ${v.name}" />
+        <button type="button" class="peek-tag" data-epeek="${idx + 6}">🔍 Penuh</button>
+        <img src="${v.img}" alt="Lite Carrier ${v.name}" data-epeek="${idx + 6}" title="Klik untuk lihat penuh" />
         <div class="extra-foot">
           <strong>${v.name}</strong>
           <button data-eidx="${idx + 6}">+ RM114</button>
         </div>
       </div>
     `).join('');
-    extraGrid.querySelectorAll('button').forEach(b => {
+    extraGrid.querySelectorAll('[data-epeek]').forEach(el => {
+      el.addEventListener('click', () => openBoutiqueModal(liteProd, Number(el.dataset.epeek), 'cutout'));
+    });
+    extraGrid.querySelectorAll('[data-eidx]').forEach(b => {
       b.addEventListener('click', () => addToCart(liteProd, Number(b.dataset.eidx)));
     });
 
@@ -860,14 +1117,93 @@
     const allGrid = document.getElementById('all-grid');
     allGrid.innerHTML = products.map(p => `
       <div class="mini-shop">
-        <img src="${p.heroCutout}" alt="${p.name}" />
+        <button type="button" class="peek-tag" data-apeek="${p.id}">🔍 Model</button>
+        <img src="${p.heroCutout}" alt="${p.name}" data-apeek="${p.id}" title="Klik untuk lihat foto penuh model" />
         <strong>${p.name}</strong>
         <span>${p.ageLabel}</span>
         <button class="shelf-buy" data-aadd="${p.id}">RM${p.priceOffer} <s style="opacity:.6;">RM${p.priceRetail}</s></button>
       </div>
     `).join('');
+    allGrid.querySelectorAll('[data-apeek]').forEach(el => {
+      el.addEventListener('click', () => openBoutiqueModal(products.find(x => x.id === el.dataset.apeek), 0, 'model'));
+    });
     allGrid.querySelectorAll('[data-aadd]').forEach(b => {
       b.addEventListener('click', () => addToCart(products.find(x => x.id === b.dataset.aadd), 0));
+    });
+
+    // Boutique Full-View Model & Product Modal
+    let bmProd = products[0];
+    let bmVar = 0;
+    let bmMode = 'model';
+    const bmBackdrop = document.getElementById('bm-modal');
+    const bmStage = document.getElementById('bm-stage');
+    const bmImg = document.getElementById('bm-img');
+    const bmTabModel = document.getElementById('bm-tab-model');
+    const bmTabCutout = document.getElementById('bm-tab-cutout');
+
+    function updateBoutiqueModalImg() {
+      const v = bmProd.variants[bmVar] || bmProd.variants[0];
+      bmStage.classList.toggle('mode-cutout', bmMode === 'cutout');
+      bmTabModel.classList.toggle('active', bmMode === 'model');
+      bmTabCutout.classList.toggle('active', bmMode === 'cutout');
+      bmImg.src = bmMode === 'model' ? bmProd.modelPhoto : v.img;
+      bmImg.alt = bmMode === 'model' ? `${bmProd.name} dipakai model` : `${bmProd.name} - ${v.name}`;
+      document.getElementById('bm-var-name').textContent = v.name;
+    }
+
+    function openBoutiqueModal(p, vIdx = 0, mode = 'model') {
+      bmProd = p;
+      bmVar = vIdx;
+      bmMode = mode;
+      document.getElementById('bm-kicker').textContent = `${p.series} · ${p.badge}`;
+      document.getElementById('bm-title').textContent = p.name;
+      document.getElementById('bm-offer').textContent = `RM${p.priceOffer}`;
+      document.getElementById('bm-retail').textContent = `RM${p.priceRetail}`;
+      document.getElementById('bm-save').textContent = `Jimat RM${p.priceRetail - p.priceOffer}`;
+      document.getElementById('bm-specs').innerHTML = `
+        <span>👶 ${p.ageLabel}</span>
+        <span>🔄 ${p.positions}</span>
+        <span>🧵 ${p.material}</span>
+      `;
+      document.getElementById('bm-bullets').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('bm-add-btn').textContent = `+ Tambah ke Beg — RM${p.priceOffer}`;
+
+      const swWrap = document.getElementById('bm-swatches');
+      swWrap.innerHTML = p.variants.map((v, i) => `
+        <button class="bm-sw ${i === bmVar ? 'active' : ''}" title="${v.name}" data-i="${i}">
+          <span style="background:${v.hex}"></span>
+        </button>
+      `).join('');
+      swWrap.querySelectorAll('.bm-sw').forEach(btn => {
+        btn.addEventListener('click', () => {
+          bmVar = Number(btn.dataset.i);
+          bmMode = 'cutout';
+          swWrap.querySelectorAll('.bm-sw').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          updateBoutiqueModalImg();
+        });
+      });
+
+      updateBoutiqueModalImg();
+      bmBackdrop.classList.add('open');
+      bmBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeBoutiqueModal() {
+      bmBackdrop.classList.remove('open');
+      bmBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    bmTabModel.addEventListener('click', () => { bmMode = 'model'; updateBoutiqueModalImg(); });
+    bmTabCutout.addEventListener('click', () => { bmMode = 'cutout'; updateBoutiqueModalImg(); });
+    document.getElementById('bm-close').addEventListener('click', closeBoutiqueModal);
+    bmBackdrop.addEventListener('click', e => { if (e.target === bmBackdrop) closeBoutiqueModal(); });
+    document.getElementById('bm-add-btn').addEventListener('click', () => {
+      addToCart(bmProd, bmVar);
+      closeBoutiqueModal();
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && bmBackdrop.classList.contains('open')) closeBoutiqueModal();
     });
 
     // Cart

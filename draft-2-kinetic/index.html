@@ -490,15 +490,16 @@
     .k-card:hover { transform: translateY(-5px); box-shadow: 0 18px 34px rgba(39, 28, 22, 0.09); }
     .k-media {
       position: relative;
-      height: 245px;
+      height: 310px;
       background: radial-gradient(circle at 50% 45%, #FFFFFF, #F5F1EC);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
+      cursor: pointer;
     }
     .k-media .img-cutout {
-      max-height: 192px;
+      max-height: 225px;
       width: auto;
       z-index: 2;
       filter: drop-shadow(0 16px 16px rgba(39, 28, 22, 0.16));
@@ -509,11 +510,12 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: top center;
+      background: #E8DDDB;
+      object-fit: contain;
+      object-position: center bottom;
       opacity: 0;
-      transform: scale(1.05);
-      transition: opacity 0.4s, transform 0.45s;
+      transform: scale(1.03);
+      transition: opacity 0.38s ease, transform 0.42s ease;
       z-index: 3;
     }
     .k-card:hover .img-model { opacity: 1; transform: scale(1); }
@@ -523,14 +525,206 @@
       bottom: 10px;
       right: 10px;
       z-index: 4;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
       font-size: 10.5px;
       font-weight: 700;
       color: var(--text);
+      box-shadow: 0 4px 12px rgba(39, 28, 22, 0.08);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
     }
+    .k-card:hover .hover-hint {
+      background: var(--world-ink);
+      color: #FFFFFF;
+      border-color: var(--world-ink);
+    }
+
+    /* Full-View Model & Product Lightbox Modal */
+    .pv-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(26, 20, 17, 0.56);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 28px);
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    .pv-backdrop.open { display: flex; opacity: 1; }
+    .pv-modal {
+      position: relative;
+      width: min(940px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: 0 30px 70px rgba(20, 14, 10, 0.25);
+      display: grid;
+      grid-template-columns: minmax(300px, 1.05fr) 1fr;
+      overflow: hidden;
+      animation: pvPop 0.28s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes pvPop {
+      from { transform: translateY(16px) scale(0.96); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @media (max-width: 780px) {
+      .pv-modal { grid-template-columns: 1fr; max-height: 92vh; overflow-y: auto; }
+    }
+    .pv-stage {
+      position: relative;
+      background: #E8DDDB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      max-height: 82vh;
+      padding: 18px 18px 60px;
+    }
+    .pv-stage.mode-cutout {
+      background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F2ECE5 100%);
+      padding: 28px 28px 64px;
+    }
+    .pv-stage img {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(39, 28, 22, 0.10);
+      transition: transform 0.25s ease;
+    }
+    .pv-stage.mode-cutout img {
+      max-height: 54vh;
+      box-shadow: none;
+      filter: drop-shadow(0 24px 26px rgba(39, 28, 22, 0.22));
+    }
+    .pv-toggle {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(39, 28, 22, 0.1);
+      white-space: nowrap;
+    }
+    .pv-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pv-toggle button.active {
+      background: var(--world-ink);
+      color: #FFFFFF;
+    }
+    .pv-info {
+      padding: 28px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow-y: auto;
+      max-height: 82vh;
+    }
+    .pv-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .pv-close:hover { background: var(--world-ink); color: #FFF; transform: scale(1.06); }
+    .pv-kicker {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #F4EDE6;
+      color: var(--world-ink);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .pv-info h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      line-height: 1.1;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .pv-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 10px 0 14px;
+    }
+    .pv-specs span {
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .pv-bullets {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      gap: 5px;
+      margin-bottom: 14px;
+    }
+    .pv-swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 18px;
+    }
+    .btn-ghost-sm {
+      width: 100%;
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-ghost-sm:hover { background: #EFE8E0; border-color: var(--world-ink); }
     .k-body {
       padding: 16px;
       display: flex;
@@ -710,6 +904,7 @@
         <div style="font-size:12.5px;color:var(--muted);">Corak Aktif: <strong style="color:var(--text);" id="w-var-name">Dusty Denim</strong></div>
         <div class="swatches" id="w-swatches"></div>
         <button class="btn-cta" id="w-add-btn">Tambah ke Beg — RM229</button>
+        <button class="btn-ghost-sm" id="w-model-btn" type="button">👩 Lihat Foto Penuh Model</button>
         <div style="margin-top:10px;font-size:11.5px;color:var(--muted);text-align:center;">
           FPX · DuitNow · Atome 0% · WhatsApp @cuddlemebabyworld
         </div>
@@ -748,9 +943,9 @@
   <section class="sec">
     <div class="sec-head">
       <div>
-        <span class="sec-kicker k-sky">Katalog Aktif · Hover Lihat Model</span>
+        <span class="sec-kicker k-sky">Katalog Aktif · Hover &amp; Klik Lihat Penuh</span>
         <h2>Koleksi Aktif Cuddle Me</h2>
-        <p>Halakan tetikus pada kad produk untuk melihat foto sebenar model memakai gendongan.</p>
+        <p>Halakan tetikus untuk pratonton model penuh, atau klik gambar untuk buka pop-up besar bersama pilihan corak.</p>
       </div>
     </div>
     <div class="shop-grid" id="shop-grid"></div>
@@ -778,6 +973,34 @@
     Cuddle Me Malaysia · <strong>Baby World (cuddlemebaby.com)</strong> · Branch Johor Bahru (Skudai) &amp; Branch Selangor (Shah Alam) · 9:00 AM – 7:00 PM · +60 17-774 1772 ·
     <a href="../checkout/index.html?from=draft-2" style="color:var(--world-ink);font-weight:700;">Demo Checkout &amp; Gateway</a>
   </footer>
+
+  <!-- FULL-VIEW MODEL & PRODUCT MODAL -->
+  <div class="pv-backdrop" id="pv-modal" aria-hidden="true">
+    <div class="pv-modal" role="dialog" aria-modal="true" aria-labelledby="pv-title">
+      <button class="pv-close" id="pv-close" aria-label="Tutup">✕</button>
+      <div class="pv-stage" id="pv-stage">
+        <img id="pv-img" src="../assets/models/magnetico.jpg" alt="Foto Penuh Model Cuddle Me" />
+        <div class="pv-toggle">
+          <button type="button" class="active" id="pv-tab-model">👩 Foto Model Penuh</button>
+          <button type="button" id="pv-tab-cutout">🎒 Produk 3D</button>
+        </div>
+      </div>
+      <div class="pv-info">
+        <span class="pv-kicker" id="pv-kicker">Flagship Corduroy</span>
+        <h2 id="pv-title">Ultimo Magnetico</h2>
+        <div class="price-big" style="margin-bottom:8px;">
+          <strong id="pv-offer">RM229</strong>
+          <s id="pv-retail">RM279</s>
+          <span class="save-tag" id="pv-save">JIMAT RM50</span>
+        </div>
+        <div class="pv-specs" id="pv-specs"></div>
+        <ul class="pv-bullets" id="pv-bullets"></ul>
+        <div style="font-size:12px;color:var(--muted);">Pilih Corak: <strong style="color:var(--text);" id="pv-var-name">Dusty Denim</strong></div>
+        <div class="pv-swatches" id="pv-swatches"></div>
+        <button class="btn-cta" id="pv-add-btn" type="button">Tambah ke Beg — RM229</button>
+      </div>
+    </div>
+  </div>
 
   <!-- CART DRAWER -->
   <div class="drawer-bg" id="drawer-bg"></div>
@@ -932,10 +1155,10 @@
     const shopGrid = document.getElementById('shop-grid');
     shopGrid.innerHTML = products.map(p => `
       <article class="k-card" data-pid="${p.id}">
-        <div class="k-media">
+        <div class="k-media" title="Klik untuk lihat foto model penuh">
           <img class="img-cutout" src="${p.heroCutout}" alt="${p.name}" />
           <img class="img-model" src="${p.modelPhoto}" alt="${p.name} dipakai model" />
-          <span class="hover-hint">Hover lihat model</span>
+          <span class="hover-hint">🔍 Klik lihat penuh</span>
         </div>
         <div class="k-body">
           <h3>${p.name}</h3>
@@ -949,7 +1172,89 @@
     `).join('');
     shopGrid.querySelectorAll('.k-card').forEach(card => {
       const p = products.find(x => x.id === card.dataset.pid);
+      card.querySelector('.k-media').addEventListener('click', () => openPreviewModal(p, 0, 'model'));
+      card.querySelector('.k-body h3').style.cursor = 'pointer';
+      card.querySelector('.k-body h3').addEventListener('click', () => openPreviewModal(p, 0, 'model'));
       card.querySelector('.k-add').addEventListener('click', () => addToCart(p, 0));
+    });
+
+    // Full-View Model & Product Lightbox Modal
+    let pvProd = products[0];
+    let pvVarIdx = 0;
+    let pvMode = 'model';
+    const pvBackdrop = document.getElementById('pv-modal');
+    const pvStage = document.getElementById('pv-stage');
+    const pvImg = document.getElementById('pv-img');
+    const pvTabModel = document.getElementById('pv-tab-model');
+    const pvTabCutout = document.getElementById('pv-tab-cutout');
+
+    function updatePvImage() {
+      const v = pvProd.variants[pvVarIdx] || pvProd.variants[0];
+      pvStage.classList.toggle('mode-cutout', pvMode === 'cutout');
+      pvTabModel.classList.toggle('active', pvMode === 'model');
+      pvTabCutout.classList.toggle('active', pvMode === 'cutout');
+      pvImg.src = pvMode === 'model' ? pvProd.modelPhoto : v.img;
+      pvImg.alt = pvMode === 'model' ? `${pvProd.name} dipakai model` : `${pvProd.name} - ${v.name}`;
+      document.getElementById('pv-var-name').textContent = v.name;
+    }
+
+    function openPreviewModal(p, vIdx = 0, mode = 'model') {
+      pvProd = p;
+      pvVarIdx = vIdx;
+      pvMode = mode;
+      document.getElementById('pv-kicker').textContent = `${p.series} · ${p.badge}`;
+      document.getElementById('pv-title').textContent = p.name;
+      document.getElementById('pv-offer').textContent = `RM${p.priceOffer}`;
+      document.getElementById('pv-retail').textContent = `RM${p.priceRetail}`;
+      document.getElementById('pv-save').textContent = `JIMAT RM${p.priceRetail - p.priceOffer}`;
+      document.getElementById('pv-specs').innerHTML = `
+        <span>👶 ${p.ageLabel}</span>
+        <span>🔄 ${p.positions}</span>
+        <span>🧵 ${p.material}</span>
+      `;
+      document.getElementById('pv-bullets').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('pv-add-btn').textContent = `Tambah ke Beg — RM${p.priceOffer}`;
+
+      const sw = document.getElementById('pv-swatches');
+      sw.innerHTML = p.variants.map((vv, i) => `
+        <button class="sw ${i === pvVarIdx ? 'active' : ''}" title="${vv.name}" data-i="${i}">
+          <span style="background:${vv.hex}"></span>
+        </button>
+      `).join('');
+      sw.querySelectorAll('.sw').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pvVarIdx = Number(btn.dataset.i);
+          pvMode = 'cutout';
+          sw.querySelectorAll('.sw').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          updatePvImage();
+        });
+      });
+
+      updatePvImage();
+      pvBackdrop.classList.add('open');
+      pvBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    function closePreviewModal() {
+      pvBackdrop.classList.remove('open');
+      pvBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    pvTabModel.addEventListener('click', () => { pvMode = 'model'; updatePvImage(); });
+    pvTabCutout.addEventListener('click', () => { pvMode = 'cutout'; updatePvImage(); });
+    document.getElementById('pv-close').addEventListener('click', closePreviewModal);
+    pvBackdrop.addEventListener('click', e => { if (e.target === pvBackdrop) closePreviewModal(); });
+    document.getElementById('pv-add-btn').addEventListener('click', () => {
+      addToCart(pvProd, pvVarIdx);
+      closePreviewModal();
+    });
+    document.getElementById('w-model-btn').addEventListener('click', () => {
+      const p = products.find(x => x.id === worlds[worldIdx].id);
+      openPreviewModal(p, varIdx, 'model');
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && pvBackdrop.classList.contains('open')) closePreviewModal();
     });
 
     function addToCart(p, vIdx = 0) {
