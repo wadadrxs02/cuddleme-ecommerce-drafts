@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draf 2: Kinetic World 3D — Cuddle Me Malaysia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --world-a: #182740;
+      --world-b: #0B1220;
+      --world-accent: #7FA8E0;
+      --surface-dark: #111318;
+      --card-dark: #181B22;
+      --border: rgba(255, 255, 255, 0.13);
+      --text: #F7F5F2;
+      --muted: #B6B2AC;
+      --offer: #FF5A52;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #0D0F14;
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Sticky Glass Nav */
+    nav {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1240px, calc(100% - 28px));
+      z-index: 50;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: rgba(14, 16, 22, 0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .nav-logo {
+      background: #FAF5F0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav-logo img { height: 22px; display: block; }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .nav-links a { text-decoration: none; color: #E5E1DC; transition: color 0.2s; }
+    .nav-links a:hover { color: #FFF; }
+    @media (max-width: 760px) { .nav-links { display: none; } }
+    .bag-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: none;
+      background: #FFF;
+      color: #111;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .bag-btn:hover { background: #F5C29B; }
+    .bag-pill {
+      background: #111;
+      color: #FFF;
+      border-radius: 999px;
+      font-size: 11px;
+      padding: 2px 7px;
+    }
+
+    /* WORLD-SHIFTING 3D HERO CAROUSEL (OFFFORM + BIBIMBAP inspiration) */
+    .world-hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 96px 24px 36px;
+      background: radial-gradient(circle at 50% 44%, var(--world-a) 0%, var(--world-b) 72%);
+      transition: background 0.7s ease;
+      overflow: hidden;
+      perspective: 1400px;
+    }
+    #world-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .giant-word {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -56%);
+      z-index: 2;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(4.6rem, 15vw, 14rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: rgba(255, 255, 255, 0.14);
+      user-select: none;
+      pointer-events: none;
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), opacity 0.35s;
+    }
+    .giant-word.fade { opacity: 0; transform: translate(-50%, -44%) scale(0.94); }
+
+    .hero-stage-grid {
+      position: relative;
+      z-index: 5;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 310px 1fr 310px;
+      gap: 24px;
+      align-items: center;
+    }
+    @media (max-width: 1020px) {
+      .hero-stage-grid { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    .hud-glass {
+      background: rgba(14, 17, 24, 0.52);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .world-badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #FFD9B8;
+      margin-bottom: 10px;
+    }
+    .hud-glass h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      line-height: 1.08;
+      margin-bottom: 10px;
+    }
+    .hud-glass p { font-size: 13.5px; color: #D8D4CE; margin-bottom: 16px; }
+    .hud-specs {
+      display: grid;
+      gap: 8px;
+      font-size: 12.5px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .hud-specs div { display: flex; justify-content: space-between; gap: 10px; }
+    .hud-specs span { color: var(--muted); }
+
+    /* Center 3D Orbital Carrier */
+    .center-orbit {
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      cursor: grab;
+    }
+    .center-orbit:active { cursor: grabbing; }
+    .orbit-carrier {
+      position: relative;
+      z-index: 6;
+      height: 340px;
+      max-width: 86%;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 38px 36px rgba(0, 0, 0, 0.55));
+      transition: transform 0.2s ease-out, opacity 0.3s;
+      animation: orbitFloat 4.2s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+    .orbit-carrier.fly-out {
+      opacity: 0;
+      transform: translateX(-80px) rotateY(-35deg) scale(0.84) !important;
+    }
+    @keyframes orbitFloat {
+      0%, 100% { translate: 0 0px; }
+      50% { translate: 0 -14px; }
+    }
+    .orbit-arrows {
+      position: absolute;
+      inset: 50% 0 auto;
+      transform: translateY(-50%);
+      display: flex;
+      justify-content: space-between;
+      z-index: 8;
+      pointer-events: none;
+    }
+    .arrow-btn {
+      pointer-events: auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(14,17,24,0.58);
+      backdrop-filter: blur(10px);
+      color: #FFF;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .arrow-btn:hover { background: #FFF; color: #111; transform: scale(1.08); }
+
+    /* Right HUD Buy Box */
+    .price-big {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 1020px) { .price-big, .swatches { justify-content: center; } }
+    .price-big strong { font-family: 'Syne', sans-serif; font-size: 2.2rem; color: #FFF; }
+    .price-big s { color: var(--muted); font-size: 1rem; }
+    .save-tag {
+      background: var(--offer);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+    .sw {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 2px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .sw span { display: block; width: 100%; height: 100%; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); }
+    .sw.active, .sw:hover { border-color: #FFF; transform: scale(1.12); }
+
+    .btn-cta {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      background: #FFF;
+      color: #111;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-cta:hover { background: #F5C29B; transform: translateY(-2px); }
+
+    /* Bottom World Switcher Dock */
+    .world-dock {
+      position: relative;
+      z-index: 6;
+      max-width: 960px;
+      width: 100%;
+      margin: 26px auto 0;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .dock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px 8px 8px;
+      border-radius: 999px;
+      background: rgba(14,17,24,0.62);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #E7E3DD;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s;
+    }
+    .dock-pill img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+      background: rgba(255,255,255,0.12);
+      border-radius: 50%;
+      padding: 3px;
+    }
+    .dock-pill.active, .dock-pill:hover {
+      background: #FFF;
+      color: #111;
+      transform: translateY(-3px);
+    }
+
+    /* WEIGHT SLIDER MATCHER SECTION */
+    .sec {
+      max-width: 1260px;
+      margin: 84px auto 0;
+      padding: 0 24px;
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .sec-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+      line-height: 1.05;
+    }
+    .sec-head p { color: var(--muted); max-width: 500px; font-size: 14.5px; }
+
+    .slider-panel {
+      background: linear-gradient(145deg, #171B24, #101218);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+    }
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .kg-readout {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: #F5C29B;
+    }
+    .kg-stage-label {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(245,194,155,0.16);
+      border: 1px solid rgba(245,194,155,0.35);
+      color: #F5C29B;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #F5C29B;
+      height: 8px;
+      cursor: pointer;
+      margin-bottom: 24px;
+    }
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 1020px) { .match-grid { grid-template-columns: repeat(2, 1fr); } }
+    .match-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      transition: all 0.3s cubic-bezier(.22,1,.36,1);
+    }
+    .match-card.fit {
+      border-color: #6BE09E;
+      background: rgba(107, 224, 158, 0.1);
+      transform: translateY(-4px);
+    }
+    .match-card.dim {
+      opacity: 0.34;
+      filter: grayscale(0.8);
+      transform: scale(0.96);
+    }
+    .match-card img { height: 96px; width: auto; margin: 0 auto 8px; display: block; }
+    .match-card strong { display: block; font-size: 13.5px; }
+    .match-card span { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 6px; }
+    .fit-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .match-card.fit .fit-pill { background: #6BE09E; color: #0B1A11; }
+    .match-card.dim .fit-pill { background: rgba(255,255,255,0.1); color: var(--muted); }
+
+    /* HOVER MODEL-REVEAL SHOP GRID (FIRN inspiration!) */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 1080px) { .shop-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .shop-grid { grid-template-columns: 1fr; } }
+
+    .k-card {
+      background: var(--card-dark);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .k-card:hover { transform: translateY(-6px); border-color: rgba(245,194,155,0.5); }
+    .k-media {
+      position: relative;
+      height: 250px;
+      background: radial-gradient(circle at 50% 45%, #262C38, #14171F);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .k-media .img-cutout {
+      max-height: 196px;
+      width: auto;
+      z-index: 2;
+      filter: drop-shadow(0 18px 18px rgba(0,0,0,0.4));
+      transition: opacity 0.35s, transform 0.35s;
+    }
+    .k-media .img-model {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0.4s, transform 0.45s;
+      z-index: 3;
+    }
+    .k-card:hover .img-model { opacity: 1; transform: scale(1); }
+    .k-card:hover .img-cutout { opacity: 0; transform: scale(0.92); }
+    .hover-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      z-index: 4;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(10,12,16,0.75);
+      font-size: 10.5px;
+      color: #E7E3DD;
+    }
+    .k-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .k-body h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; margin-bottom: 4px; }
+    .k-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .k-foot {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .k-price strong { font-size: 1.15rem; color: #F5C29B; }
+    .k-price s { font-size: 12px; color: var(--muted); margin-left: 5px; }
+    .k-add {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: none;
+      background: #FFF;
+      color: #111;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .k-add:hover { background: #F5C29B; }
+
+    /* Cart Drawer */
+    .drawer-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px);
+      z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    }
+    .drawer-bg.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(410px, 94vw);
+      background: #14171F; border-left: 1px solid var(--border); z-index: 90;
+      transform: translateX(102%); transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-head h3 { font-family: 'Syne', sans-serif; }
+    .drawer-items { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .c-row { display: flex; gap: 12px; align-items: center; background: #1D212C; border-radius: 14px; padding: 10px 12px; }
+    .c-row img { width: 48px; height: 48px; object-fit: contain; }
+    .c-row-txt { flex: 1; font-size: 13px; }
+    .c-row-txt span { display: block; font-size: 11.5px; color: var(--muted); }
+    .qty button { width: 24px; height: 24px; border-radius: 6px; border: none; background: rgba(255,255,255,0.14); color: #FFF; cursor: pointer; }
+    .drawer-foot { padding: 18px 20px; border-top: 1px solid var(--border); background: #0E1016; }
+    .wa-btn {
+      display: block; width: 100%; text-align: center; padding: 14px; border-radius: 12px;
+      background: #25A85A; color: #FFF; font-weight: 700; text-decoration: none; font-size: 14px; margin-top: 10px;
+    }
+
+    .draft-switcher {
+      position: fixed; bottom: 18px; left: 18px; z-index: 70;
+      display: flex; gap: 6px; padding: 6px; border-radius: 999px;
+      background: rgba(14,16,22,0.88); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .draft-switcher a {
+      text-decoration: none; color: #D7D2CC; font-size: 12px; font-weight: 700;
+      padding: 7px 12px; border-radius: 999px;
+    }
+    .draft-switcher a.current, .draft-switcher a:hover { background: #FFF; color: #111; }
+
+    footer {
+      margin-top: 84px;
+      border-top: 1px solid var(--border);
+      padding: 36px 24px 86px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="#"><img src="../assets/logo-cuddleme.png" alt="Cuddle Me" /></a>
+    <ul class="nav-links">
+      <li><a href="#dunia">Dunia 3D</a></li>
+      <li><a href="#padanan">Gelungsur Berat</a></li>
+      <li><a href="#koleksi">Semua Model</a></li>
+    </ul>
+    <button class="bag-btn" id="open-bag">Beg <span class="bag-pill" id="bag-count">0</span></button>
+  </nav>
+
+  <!-- WORLD-SHIFTING 3D HERO -->
+  <section class="world-hero" id="dunia">
+    <canvas id="world-canvas"></canvas>
+    <div class="giant-word" id="giant-word">MAGNETICO</div>
+
+    <div class="hero-stage-grid">
+      <div class="hud-glass">
+        <span class="world-badge" id="w-badge">TERLARIS · NEW</span>
+        <h1 id="w-title">Ultimo Magnetico</h1>
+        <p id="w-desc"></p>
+        <div class="hud-specs">
+          <div><span>Umur &amp; Berat</span><strong id="w-age"></strong></div>
+          <div><span>Posisi Gendong</span><strong id="w-pos"></strong></div>
+          <div><span>Material</span><strong id="w-mat"></strong></div>
+        </div>
+      </div>
+
+      <div class="center-orbit" id="center-orbit">
+        <div class="orbit-arrows">
+          <button class="arrow-btn" id="prev-world" aria-label="Sebelum">‹</button>
+          <button class="arrow-btn" id="next-world" aria-label="Seterusnya">›</button>
+        </div>
+        <img class="orbit-carrier" id="orbit-img" src="../assets/carriers/magnetico-denim.png" alt="Carrier 3D" />
+      </div>
+
+      <div class="hud-glass">
+        <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:4px;">In-Store Offer Terkini</div>
+        <div class="price-big">
+          <strong id="w-offer">RM229</strong>
+          <s id="w-retail">RM279</s>
+          <span class="save-tag" id="w-save">JIMAT RM50</span>
+        </div>
+        <div style="font-size:12.5px;color:#E5E1DC;">Corak: <strong id="w-var-name">Dusty Denim</strong></div>
+        <div class="swatches" id="w-swatches"></div>
+        <button class="btn-cta" id="w-add-btn">Tambah ke Beg — RM229</button>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--muted);text-align:center;">
+          FPX · DuitNow · Atome 0% · WhatsApp @cuddlemebabyworld
+        </div>
+      </div>
+    </div>
+
+    <div class="world-dock" id="world-dock"></div>
+  </section>
+
+  <!-- INTERACTIVE BABY WEIGHT SLIDER -->
+  <section class="sec" id="padanan">
+    <div class="sec-head">
+      <div>
+        <h2>Gelungsur Berat Bayi Anda</h2>
+        <p>Tarik gelungsur dari 2 kg hingga 25 kg untuk lihat serta-merta model Cuddle Me yang paling sesuai dengan bayi anda.</p>
+      </div>
+    </div>
+    <div class="slider-panel">
+      <div class="slider-top">
+        <div>
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);">Berat Bayi Sekarang</div>
+          <div class="kg-readout" id="kg-val">6.0 kg</div>
+        </div>
+        <div class="kg-stage-label" id="kg-stage">Bayi 3 – 5 Bulan · 9 Model Sesuai</div>
+      </div>
+      <input type="range" id="kg-slider" min="2" max="25" step="0.5" value="6" />
+      <div class="match-grid" id="match-grid"></div>
+    </div>
+  </section>
+
+  <!-- HOVER MODEL REVEAL CATALOG -->
+  <section class="sec" id="koleksi">
+    <div class="sec-head">
+      <div>
+        <h2>Koleksi Aktif Cuddle Me</h2>
+        <p>Halakan tetikus pada kad produk untuk melihat foto sebenar model memakai gendongan (gaya FIRN reveal).</p>
+      </div>
+    </div>
+    <div class="shop-grid" id="shop-grid"></div>
+  </section>
+
+  <footer>
+    Cuddle Me Malaysia (<strong>cuddlemebaby.com</strong>) · Draf 2: Kinetic World 3D · Inspirasi PrettySites OFFFORM &amp; FIRN
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-bg" id="drawer-bg"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <h3>Beg Belian</h3>
+      <button id="close-bag" style="background:none;border:none;color:#FFF;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div class="drawer-items" id="drawer-items"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:800;">
+        <span>Jumlah Offer</span>
+        <span id="cart-total">RM0</span>
+      </div>
+      <a class="wa-btn" id="wa-btn" href="#" target="_blank" rel="noopener">Tempah di WhatsApp (@cuddlemebabyworld) →</a>
+    </div>
+  </aside>
+
+  <div class="draft-switcher">
+    <a href="../index.html">Portal</a>
+    <a href="../draft-1-atelier/index.html">Draf 1</a>
+    <a class="current" href="../draft-2-kinetic/index.html">Draf 2</a>
+    <a href="../draft-3-boutique/index.html">Draf 3</a>
+  </div>
+
+  <script src="../assets/products-data.js"></script>
+  <script>
+    const products = window.CUDDLEME_DATA.products;
+    const worlds = [
+      { id: "ultimo-magnetico", a: "#274166", b: "#0B1322", threeHex: 0x7CA7E8 },
+      { id: "wingme-popart", a: "#3E3831", b: "#12100E", threeHex: 0xE6C6A4 },
+      { id: "levana-air", a: "#6E311C", b: "#180B07", threeHex: 0xF09B72 },
+      { id: "lite-carrier", a: "#2D4A31", b: "#0C170E", threeHex: 0x9AD19B },
+      { id: "geosfit-air", a: "#5E1F2E", b: "#17090D", threeHex: 0xF29BB0 },
+      { id: "wrapper", a: "#22447A", b: "#0A1426", threeHex: 0x78B6FF }
+    ];
+
+    let worldIdx = 0;
+    let varIdx = 0;
+    let cart = [];
+    let threeColorTarget = new THREE.Color(worlds[0].threeHex);
+
+    const orbitImg = document.getElementById('orbit-img');
+    const giantWord = document.getElementById('giant-word');
+
+    function setWorld(idx, vIdx = 0, animate = true) {
+      worldIdx = (idx + worlds.length) % worlds.length;
+      varIdx = vIdx;
+      const w = worlds[worldIdx];
+      const p = products.find(x => x.id === w.id);
+      const v = p.variants[vIdx] || p.variants[0];
+
+      document.documentElement.style.setProperty('--world-a', w.a);
+      document.documentElement.style.setProperty('--world-b', w.b);
+      threeColorTarget.setHex(w.threeHex);
+
+      if (animate) {
+        orbitImg.classList.add('fly-out');
+        giantWord.classList.add('fade');
+        setTimeout(() => {
+          orbitImg.src = v.img;
+          giantWord.textContent = p.shortName.toUpperCase();
+          orbitImg.classList.remove('fly-out');
+          giantWord.classList.remove('fade');
+        }, 220);
+      } else {
+        orbitImg.src = v.img;
+        giantWord.textContent = p.shortName.toUpperCase();
+      }
+
+      document.getElementById('w-badge').textContent = `${p.series} · ${p.badge}`;
+      document.getElementById('w-title').textContent = p.name;
+      document.getElementById('w-desc').textContent = p.tagline;
+      document.getElementById('w-age').textContent = p.ageLabel;
+      document.getElementById('w-pos').textContent = p.positions;
+      document.getElementById('w-mat').textContent = p.material;
+      document.getElementById('w-offer').textContent = `RM${p.priceOffer}`;
+      document.getElementById('w-retail').textContent = `RM${p.priceRetail}`;
+      document.getElementById('w-save').textContent = `JIMAT RM${p.priceRetail - p.priceOffer}`;
+      document.getElementById('w-var-name').textContent = v.name;
+      document.getElementById('w-add-btn').textContent = `Tambah ke Beg — RM${p.priceOffer}`;
+
+      const swWrap = document.getElementById('w-swatches');
+      swWrap.innerHTML = p.variants.slice(0, 8).map((vv, i) => `
+        <button class="sw ${i === vIdx ? 'active' : ''}" title="${vv.name}" data-i="${i}">
+          <span style="background:${vv.hex}"></span>
+        </button>
+      `).join('');
+      swWrap.querySelectorAll('.sw').forEach(btn => {
+        btn.addEventListener('click', () => setWorld(worldIdx, Number(btn.dataset.i), true));
+      });
+
+      document.querySelectorAll('.dock-pill').forEach((d, i) => d.classList.toggle('active', i === worldIdx));
+    }
+
+    // Build Dock
+    const dock = document.getElementById('world-dock');
+    dock.innerHTML = worlds.map((w, i) => {
+      const p = products.find(x => x.id === w.id);
+      return `<button class="dock-pill" data-wi="${i}"><img src="${p.heroCutout}" alt="${p.shortName}"/>${p.shortName} · RM${p.priceOffer}</button>`;
+    }).join('');
+    dock.querySelectorAll('.dock-pill').forEach(btn => {
+      btn.addEventListener('click', () => setWorld(Number(btn.dataset.wi), 0, true));
+    });
+
+    document.getElementById('prev-world').addEventListener('click', () => setWorld(worldIdx - 1));
+    document.getElementById('next-world').addEventListener('click', () => setWorld(worldIdx + 1));
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') setWorld(worldIdx + 1);
+      if (e.key === 'ArrowLeft') setWorld(worldIdx - 1);
+    });
+
+    // Cursor 3D Tilt on Orbital Carrier
+    const heroEl = document.getElementById('dunia');
+    heroEl.addEventListener('mousemove', e => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      orbitImg.style.transform = `rotateY(${nx * 30}deg) rotateX(${-ny * 22}deg)`;
+      giantWord.style.transform = `translate(calc(-50% + ${-nx * 44}px), calc(-56% + ${-ny * 20}px))`;
+    });
+
+    // Weight Slider Matcher
+    const slider = document.getElementById('kg-slider');
+    function updateWeightMatcher() {
+      const kg = parseFloat(slider.value);
+      document.getElementById('kg-val').textContent = `${kg.toFixed(1)} kg`;
+      const fits = products.filter(p => kg >= p.minKg && kg <= p.maxKg);
+      let stage = "Bayi Baru Lahir (0–3 Bulan)";
+      if (kg >= 7 && kg < 12) stage = "Bayi Aktif (4–12 Bulan · Sesuai Lite Cotton Bamboo!)";
+      else if (kg >= 12 && kg < 18) stage = "Toddler Muda (1–2.5 Tahun)";
+      else if (kg >= 18) stage = "Toddler Besar (2.5–3.5 Tahun · Sokongan 25 kg)";
+      document.getElementById('kg-stage').textContent = `${stage} · ${fits.length} Model Sesuai`;
+
+      const mg = document.getElementById('match-grid');
+      mg.innerHTML = products.map(p => {
+        const ok = kg >= p.minKg && kg <= p.maxKg;
+        return `
+          <div class="match-card ${ok ? 'fit' : 'dim'}">
+            <img src="${p.heroCutout}" alt="${p.name}" />
+            <strong>${p.shortName}</strong>
+            <span>${p.minKg}–${p.maxKg} kg · RM${p.priceOffer}</span>
+            <span class="fit-pill">${ok ? 'PADANAN IDEAL ✓' : 'Luar Julat Berat'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+    slider.addEventListener('input', updateWeightMatcher);
+
+    // Shop Grid with FIRN Hover Model Reveal
+    const shopGrid = document.getElementById('shop-grid');
+    shopGrid.innerHTML = products.map(p => `
+      <article class="k-card" data-pid="${p.id}">
+        <div class="k-media">
+          <img class="img-cutout" src="${p.heroCutout}" alt="${p.name}" />
+          <img class="img-model" src="${p.modelPhoto}" alt="${p.name} dipakai model" />
+          <span class="hover-hint">Hover lihat model</span>
+        </div>
+        <div class="k-body">
+          <h3>${p.name}</h3>
+          <div class="k-meta">${p.ageLabel}<br/>${p.material}</div>
+          <div class="k-foot">
+            <div class="k-price"><strong>RM${p.priceOffer}</strong><s>RM${p.priceRetail}</s></div>
+            <button class="k-add">+ Beg</button>
+          </div>
+        </div>
+      </article>
+    `).join('');
+    shopGrid.querySelectorAll('.k-card').forEach(card => {
+      const p = products.find(x => x.id === card.dataset.pid);
+      card.querySelector('.k-add').addEventListener('click', () => addToCart(p, 0));
+    });
+
+    // Cart
+    function addToCart(p, vIdx = 0) {
+      const v = p.variants[vIdx] || p.variants[0];
+      const ex = cart.find(c => c.id === p.id && c.variant === v.name);
+      if (ex) ex.qty++;
+      else cart.push({ id: p.id, name: p.name, variant: v.name, priceOffer: p.priceOffer, img: v.img, qty: 1 });
+      renderCart();
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawer-bg').classList.add('open');
+    }
+    function renderCart() {
+      document.getElementById('bag-count').textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.priceOffer * i.qty, 0);
+      document.getElementById('cart-total').textContent = `RM${total}`;
+      const wrap = document.getElementById('drawer-items');
+      wrap.innerHTML = cart.length ? cart.map((item, i) => `
+        <div class="c-row">
+          <img src="${item.img}" alt="${item.name}" />
+          <div class="c-row-txt"><strong>${item.name}</strong><span>${item.variant} · RM${item.priceOffer}</span></div>
+          <div class="qty">
+            <button data-a="dec" data-i="${i}">-</button>
+            <span style="padding:0 6px;">${item.qty}</span>
+            <button data-a="inc" data-i="${i}">+</button>
+          </div>
+        </div>
+      `).join('') : `<p style="color:var(--muted);text-align:center;margin-top:40px;">Beg belian kosong.</p>`;
+      wrap.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          const i = Number(b.dataset.i);
+          if (b.dataset.a === 'inc') cart[i].qty++;
+          else { cart[i].qty--; if (cart[i].qty <= 0) cart.splice(i, 1); }
+          renderCart();
+        });
+      });
+      document.getElementById('wa-btn').href = window.cuddleMeWhatsAppUrl(cart);
+    }
+    document.getElementById('w-add-btn').addEventListener('click', () => {
+      const p = products.find(x => x.id === worlds[worldIdx].id);
+      addToCart(p, varIdx);
+    });
+    document.getElementById('open-bag').addEventListener('click', () => {
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('drawer-bg').classList.add('open');
+    });
+    const closeDrawer = () => {
+      document.getElementById('drawer').classList.remove('open');
+      document.getElementById('drawer-bg').classList.remove('open');
+    };
+    document.getElementById('close-bag').addEventListener('click', closeDrawer);
+    document.getElementById('drawer-bg').addEventListener('click', closeDrawer);
+
+    // Three.js Morphing World Rings + Wireframe Orb
+    (function initWorldThree() {
+      const canvas = document.getElementById('world-canvas');
+      if (!window.THREE || !canvas) return;
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 8.5;
+
+      const resize = () => {
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const matRing = new THREE.MeshBasicMaterial({ color: 0x7CA7E8, transparent: true, opacity: 0.25 });
+      const torus = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.025, 16, 120), matRing);
+      scene.add(torus);
+
+      const matWire = new THREE.MeshBasicMaterial({ color: 0x7CA7E8, wireframe: true, transparent: true, opacity: 0.11 });
+      const ico = new THREE.Mesh(new THREE.IcosahedronGeometry(2.5, 1), matWire);
+      scene.add(ico);
+
+      const pGeo = new THREE.BufferGeometry();
+      const pos = new Float32Array(90 * 3);
+      for (let i = 0; i < 90; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 16;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 10;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 6;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0xFFFFFF, size: 0.07, transparent: true, opacity: 0.45 });
+      const stars = new THREE.Points(pGeo, pMat);
+      scene.add(stars);
+
+      let mx = 0, my = 0;
+      window.addEventListener('mousemove', e => {
+        mx = e.clientX / window.innerWidth - 0.5;
+        my = e.clientY / window.innerHeight - 0.5;
+      });
+
+      function tick(t) {
+        requestAnimationFrame(tick);
+        matRing.color.lerp(threeColorTarget, 0.06);
+        matWire.color.lerp(threeColorTarget, 0.06);
+        torus.rotation.x = 1.1 + my * 0.5;
+        torus.rotation.y = mx * 0.7;
+        torus.rotation.z = t * 0.00035;
+        ico.rotation.y = t * 0.00025 + mx * 0.6;
+        ico.rotation.x = t * 0.00018 + my * 0.4;
+        stars.rotation.y = -t * 0.00008;
+        renderer.render(scene, camera);
+      }
+      tick(0);
+    })();
+
+    setWorld(0, 0, false);
+    updateWeightMatcher();
+    renderCart();
+  </script>
+</body>
+</html>

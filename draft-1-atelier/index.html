@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draf 1: Atelier Stage 3D — Cuddle Me Malaysia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #FAF6F1;
+      --surface: #FFFFFF;
+      --clay: #EFE5DC;
+      --clay-deep: #E2D3C5;
+      --ink: #331F14;
+      --ink-soft: #755C4E;
+      --accent: #B35C37;
+      --offer: #C42B2B;
+      --border: rgba(51, 31, 20, 0.12);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    /* Announcement bar */
+    .promo-strip {
+      background: var(--ink);
+      color: #F7ECE2;
+      font-size: 12.5px;
+      text-align: center;
+      padding: 9px 16px;
+      letter-spacing: 0.02em;
+    }
+    .promo-strip strong { color: #F5C29B; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 246, 241, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .nav-logo img { height: 28px; display: block; }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    @media (max-width: 820px) { .nav-links { display: none; } }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-bag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ink);
+      color: #FAF6F1;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-bag:hover { background: var(--accent); transform: translateY(-1px); }
+    .bag-count {
+      background: #F5C29B;
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+    }
+
+    /* HERO ATELIER 3D STAGE (Inspired by PrettySites Four in Hand + Product Stage) */
+    .atelier-hero {
+      position: relative;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 28px 24px 36px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 32px;
+      align-items: center;
+    }
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .stage-box {
+      position: relative;
+      min-height: 540px;
+      border-radius: 30px;
+      background: radial-gradient(circle at 50% 42%, #FFFDFB 0%, #F1E6DB 60%, #DFCFC1 100%);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      cursor: grab;
+      user-select: none;
+    }
+    .stage-box:active { cursor: grabbing; }
+    #atelier-canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .stage-editorial-bg {
+      position: absolute;
+      z-index: 2;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(4.5rem, 11vw, 9.5rem);
+      color: rgba(51, 31, 20, 0.065);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: transform 0.6s cubic-bezier(.22,1,.36,1);
+    }
+    .stage-controls-top {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .stage-pill {
+      pointer-events: auto;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 253, 250, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .btn-zoom-toggle {
+      pointer-events: auto;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(51, 31, 20, 0.9);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-zoom-toggle:hover { background: var(--accent); transform: scale(1.03); }
+
+    /* 3D Floating Carrier Object */
+    .carrier-3d-rig {
+      position: relative;
+      z-index: 5;
+      width: 245px;
+      max-width: 66%;
+      margin-bottom: 54px;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, scale 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    #hotspot-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      transform: translateZ(60px);
+    }
+    .carrier-3d-rig.zoomed {
+      scale: 1.24;
+    }
+    .carrier-3d-rig.switching {
+      opacity: 0;
+      transform: translateY(-28px) rotateY(25deg) scale(0.92) !important;
+      transition: all 0.28s ease;
+    }
+    .carrier-3d-img {
+      width: 100%;
+      max-height: 335px;
+      object-fit: contain;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 30px 28px rgba(45, 24, 12, 0.26));
+      animation: gentleFloat 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) translateZ(20px); }
+      50% { transform: translateY(-12px) translateZ(34px); }
+    }
+    .stage-floor-shadow {
+      position: absolute;
+      bottom: 42px;
+      width: 190px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(51,31,20,0.28) 0%, rgba(51,31,20,0) 70%);
+      z-index: 3;
+      pointer-events: none;
+      animation: shadowPulse 4.8s ease-in-out infinite;
+    }
+    @keyframes shadowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(0.84); opacity: 0.55; }
+    }
+
+    /* Interactive 3D Hotspots */
+    .hotspot {
+      position: absolute;
+      z-index: 9;
+      pointer-events: auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid #FFF;
+      background: var(--accent);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(179, 92, 55, 0.45);
+      transform: translate(-50%, -50%) translateZ(45px);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .hotspot::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(179, 92, 55, 0.5);
+      animation: ping 2s infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .hotspot:hover, .hotspot.active {
+      background: var(--ink);
+      transform: translate(-50%, -50%) translateZ(60px) scale(1.12);
+    }
+    .hotspot-card {
+      position: absolute;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 12;
+      background: rgba(255, 253, 250, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 14px 34px rgba(51, 31, 20, 0.12);
+    }
+    .hotspot-card h4 { font-size: 13.5px; color: var(--accent); margin-bottom: 2px; }
+    .hotspot-card p { font-size: 12.5px; color: var(--ink-soft); }
+
+    /* Right Editorial Inspector */
+    .inspector {
+      padding: 8px 4px;
+    }
+    .series-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .inspector h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .price-offer {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--offer);
+    }
+    .price-retail {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      text-decoration: line-through;
+    }
+    .save-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FDEAEA;
+      color: var(--offer);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .inspector-desc {
+      font-size: 14.5px;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+    .spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .spec-pill {
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--clay);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .swatch-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .swatch-label strong { color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 13px; }
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 22px;
+    }
+    .swatch-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      padding: 3px;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .swatch-btn span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .swatch-btn.active, .swatch-btn:hover {
+      border-color: var(--ink);
+      transform: scale(1.12);
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      flex: 1;
+      min-width: 190px;
+      padding: 15px 22px;
+      border-radius: 14px;
+      border: none;
+      background: var(--ink);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-outline {
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--ink); background: var(--clay); }
+
+    /* SWAYING BOUTIQUE RAIL (Four in Hand inspiration!) */
+    .rail-section {
+      margin-top: 28px;
+      padding: 20px 22px 22px;
+      border-radius: 24px;
+      background: var(--clay);
+      border: 1px solid var(--border);
+    }
+    .rail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .rail-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 12px;
+    }
+    .rail-track::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, rgba(51,31,20,0.35), transparent);
+    }
+    @media (max-width: 900px) {
+      .rail-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .rail-item {
+      position: relative;
+      background: rgba(255, 253, 250, 0.8);
+      border: 1.5px solid transparent;
+      border-radius: 18px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      transform-origin: top center;
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), border-color 0.25s, background 0.25s, box-shadow 0.25s;
+    }
+    .rail-item::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 2px;
+      height: 12px;
+      background: rgba(51,31,20,0.3);
+    }
+    .rail-item:hover {
+      transform: rotate(-2.5deg) translateY(-5px);
+      background: #FFF;
+      box-shadow: 0 12px 24px rgba(51,31,20,0.1);
+    }
+    .rail-item.active {
+      border-color: var(--accent);
+      background: #FFF;
+      transform: translateY(-7px);
+      box-shadow: 0 14px 28px rgba(179,92,55,0.18);
+    }
+    .rail-item img {
+      height: 82px;
+      width: auto;
+      margin: 0 auto 8px;
+      display: block;
+      filter: drop-shadow(0 8px 10px rgba(0,0,0,0.14));
+    }
+    .rail-item strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .rail-item span { font-size: 12px; font-weight: 700; color: var(--offer); }
+
+    /* Trust Bar */
+    .trust-strip {
+      max-width: 1320px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 820px) { .trust-grid { grid-template-columns: repeat(2, 1fr); } }
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .trust-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--clay);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .trust-card strong { display: block; font-size: 13px; }
+    .trust-card span { font-size: 12px; color: var(--ink-soft); }
+
+    /* Editorial Lookbook Section */
+    .section-wrap {
+      max-width: 1320px;
+      margin: 72px auto 0;
+      padding: 0 24px;
+    }
+    .sec-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .sec-title-row h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.05;
+    }
+    .sec-title-row p { color: var(--ink-soft); font-size: 14px; max-width: 480px; }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 880px) { .lookbook-grid { grid-template-columns: 1fr; } }
+    .look-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #FFF;
+      border: 1px solid var(--border);
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1), box-shadow 0.35s;
+    }
+    .look-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(51,31,20,0.12);
+    }
+    .look-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .look-caption {
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .look-caption strong { display: block; font-size: 15px; }
+    .look-caption span { font-size: 12.5px; color: var(--ink-soft); }
+    .look-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--clay);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .look-btn:hover { background: var(--ink); color: #FFF; }
+
+    /* Full Catalog Grid */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--ink);
+      color: #FFF;
+      border-color: var(--ink);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 1100px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .catalog-grid { grid-template-columns: 1fr; } }
+    .prod-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .prod-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 36px rgba(51,31,20,0.09);
+    }
+    .prod-media {
+      position: relative;
+      height: 230px;
+      background: radial-gradient(circle at 50% 45%, #FFF 0%, #F3EAE2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .prod-media img {
+      max-height: 184px;
+      max-width: 86%;
+      object-fit: contain;
+      filter: drop-shadow(0 14px 16px rgba(51,31,20,0.18));
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1);
+    }
+    .prod-card:hover .prod-media img { transform: scale(1.07) translateY(-4px); }
+    .prod-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(51,31,20,0.88);
+      color: #FFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .prod-info {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .prod-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .prod-meta { font-size: 12px; color: var(--ink-soft); margin-bottom: 10px; }
+    .mini-swatches {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .mini-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(0,0,0,0.16);
+      cursor: pointer;
+    }
+    .mini-dot.active { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .prod-price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .prod-price strong { color: var(--offer); font-size: 1.15rem; }
+    .prod-price s { color: var(--ink-soft); font-size: 12px; margin-left: 4px; }
+    .btn-add-mini {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: none;
+      background: var(--ink);
+      color: #FFF;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-add-mini:hover { background: var(--accent); }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 8, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 94vw);
+      background: #FAF6F1;
+      z-index: 90;
+      transform: translateX(102%);
+      transition: transform 0.3s cubic-bezier(.22,1,.36,1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -16px 0 40px rgba(0,0,0,0.18);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-head h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; }
+    .drawer-close {
+      background: var(--clay);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cart-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: #FFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .cart-row img { width: 52px; height: 52px; object-fit: contain; }
+    .cart-row-info { flex: 1; font-size: 13px; }
+    .cart-row-info strong { display: block; }
+    .cart-row-info span { color: var(--ink-soft); font-size: 12px; }
+    .qty-ctrl { display: flex; align-items: center; gap: 6px; }
+    .qty-ctrl button {
+      width: 24px; height: 24px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--clay); cursor: pointer; font-weight: 700;
+    }
+    .drawer-foot {
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--border);
+      background: #FFF;
+    }
+    .pay-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+    .pay-pills span {
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--clay);
+    }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .btn-wa {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 14px;
+      border-radius: 14px;
+      background: #1B7A43;
+      color: #FFF;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .btn-wa:hover { background: #146235; }
+
+    /* Modal Quick View */
+    .modal-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(20, 12, 8, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-wrap.open { display: flex; }
+    .modal-card {
+      width: min(860px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: #FAF6F1;
+      border-radius: 26px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      position: relative;
+    }
+    @media (max-width: 720px) { .modal-card { grid-template-columns: 1fr; } }
+    .modal-img-box {
+      background: #FFF;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+    .modal-img-box img { width: 100%; height: 100%; max-height: 400px; object-fit: cover; object-position: top; }
+
+    /* Floating Draft Switcher */
+    .draft-switcher {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 70;
+      display: flex;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(24, 15, 10, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    }
+    .draft-switcher a {
+      text-decoration: none;
+      color: #E7D8CB;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .draft-switcher a.current, .draft-switcher a:hover {
+      background: #FAF6F1;
+      color: #24150D;
+    }
+
+    footer {
+      margin-top: 84px;
+      background: var(--ink);
+      color: #E6D8CC;
+      padding: 44px 24px 86px;
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="promo-strip">
+    <strong>IN-STORE OFFER TERKINI:</strong> Jimat sehingga RM53 untuk Ultimo &amp; Wingme · Pos Pantas Seluruh Malaysia · Konsultasi Percuma @cuddlemebabyworld
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="#">
+        <img src="../assets/logo-cuddleme.png" alt="Cuddle Me Malaysia" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#pentas">Pentas 3D</a></li>
+        <li><a href="#lookbook">Gaya Ibu</a></li>
+        <li><a href="#katalog">Katalog Lengkap</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-bag" id="open-bag-btn">
+          Beg Belian <span class="bag-count" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO ATELIER 3D STAGE -->
+  <section class="atelier-hero" id="pentas">
+    <div class="hero-grid">
+      <div class="stage-box" id="stage-box">
+        <canvas id="atelier-canvas"></canvas>
+        <div class="stage-editorial-bg" id="stage-bg-word">Magnetico</div>
+
+        <div class="stage-controls-top">
+          <span class="stage-pill">Gerak kursor untuk pusing 3D · Klik titik merah</span>
+          <button class="btn-zoom-toggle" id="zoom-toggle-btn">🔍 Lihat Dekat (3D)</button>
+        </div>
+
+        <div class="carrier-3d-rig" id="carrier-rig">
+          <img class="carrier-3d-img" id="hero-carrier-img" src="../assets/carriers/magnetico-denim.png" alt="Cuddle Me Carrier 3D" />
+          <div id="hotspot-layer"></div>
+        </div>
+        <div class="stage-floor-shadow"></div>
+
+        <div class="hotspot-card" id="hotspot-card">
+          <div>
+            <h4 id="hs-title">Magni Patch Bermagnet</h4>
+            <p id="hs-desc">Tampalan dekoratif bermagnet eksklusif, mudah tukar gaya.</p>
+          </div>
+          <span class="stage-pill" style="white-space:nowrap;">Ergonomik M-Shape ✓</span>
+        </div>
+      </div>
+
+      <div class="inspector">
+        <div class="series-kicker" id="hero-series">Flagship Corduroy · TERLARIS</div>
+        <h1 id="hero-title">Ultimo Magnetico</h1>
+        <div class="price-row">
+          <span class="price-offer" id="hero-offer">RM229</span>
+          <span class="price-retail" id="hero-retail">RM279</span>
+          <span class="save-pill" id="hero-save">Jimat RM50</span>
+        </div>
+        <p class="inspector-desc" id="hero-desc"></p>
+
+        <div class="spec-pills" id="hero-specs"></div>
+
+        <div class="swatch-label">
+          Pilih Corak Aktif: <strong id="active-variant-name">Dusty Denim</strong>
+        </div>
+        <div class="swatch-row" id="hero-swatches"></div>
+
+        <div class="cta-group">
+          <button class="btn-primary" id="hero-add-btn">Tambah ke Beg — RM229</button>
+          <button class="btn-outline" id="hero-model-btn">Lihat Model Pakai</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SWAYING BOUTIQUE RAIL -->
+    <div class="rail-section">
+      <div class="rail-head">
+        <span>REL BUTIK CUDDLE ME — Klik mana-mana gendongan untuk angkat ke pentas 3D</span>
+        <span>6 Pilihan Utama · Harga In-Store Offer</span>
+      </div>
+      <div class="rail-track" id="boutique-rail"></div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="trust-strip">
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-ico">🌿</div>
+        <div><strong>Ergonomik M-Shape</strong><span>Menyokong pinggul &amp; tulang belakang bayi</span></div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-ico">💨</div>
+        <div><strong>Sesuai Iklim Tropika</strong><span>AirMesh, Cotton Bamboo &amp; Corduroy bernafas</span></div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-ico">💳</div>
+        <div><strong>FPX, DuitNow &amp; Atome</strong><span>Bayaran mudah &amp; selamat di Malaysia</span></div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-ico">💬</div>
+        <div><strong>Bimbingan Babywearing</strong><span>Bantuan saiz &amp; posisi terus dengan Rozie</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL MODEL LOOKBOOK -->
+  <section class="section-wrap" id="lookbook">
+    <div class="sec-title-row">
+      <div>
+        <h2>Gaya Sebenar Ibu Bapa Moden</h2>
+        <p>Direka untuk keselesaan ibu selepas bersalin hingga toddler 25 kg — ringkas, elegan dan menyokong 4+1 posisi.</p>
+      </div>
+    </div>
+    <div class="lookbook-grid" id="lookbook-grid"></div>
+  </section>
+
+  <!-- COMPLETE CATALOG -->
+  <section class="section-wrap" id="katalog">
+    <div class="sec-title-row">
+      <div>
+        <h2>Katalog Lengkap Cuddle Me</h2>
+        <p>Hanya model &amp; corak berstok aktif dipaparkan bersama harga in-store offer terkini.</p>
+      </div>
+    </div>
+    <div class="filter-bar" id="filter-bar">
+      <button class="filter-btn active" data-filter="all">Semua Model (10)</button>
+      <button class="filter-btn" data-filter="newborn">Bayi Baru Lahir (0+)</button>
+      <button class="filter-btn" data-filter="4m">4 Bulan+ (Cotton Bamboo)</button>
+      <button class="filter-btn" data-filter="ffo">4+1 Posisi (FFO)</button>
+      <button class="filter-btn" data-filter="budget">Bawah RM150</button>
+    </div>
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#FFF;font-size:15px;">Cuddle Me Malaysia · cuddlemebaby.com</strong><br/>
+        Gendongan Bayi Ergonomik M-Shape · WhatsApp @cuddlemebabyworld
+      </div>
+      <div>Draf 1 — Atelier Stage 3D · Inspirasi PrettySites Four in Hand &amp; Artipoppe</div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-head">
+      <h3>Beg Belian Anda</h3>
+      <button class="drawer-close" id="close-bag-btn">✕</button>
+    </div>
+    <div class="drawer-items" id="drawer-items"></div>
+    <div class="drawer-foot">
+      <div class="pay-pills">
+        <span>FPX Online</span><span>DuitNow QR</span><span>Atome 0%</span><span>GrabPay</span>
+      </div>
+      <div class="total-line">
+        <span>Jumlah Offer</span>
+        <span id="cart-total">RM0</span>
+      </div>
+      <a class="btn-wa" id="wa-checkout-btn" href="#" target="_blank" rel="noopener">
+        Teruskan Tempahan di WhatsApp (@cuddlemebabyworld) →
+      </a>
+    </div>
+  </aside>
+
+  <!-- MODEL QUICK VIEW MODAL -->
+  <div class="modal-wrap" id="model-modal">
+    <div class="modal-card">
+      <div class="modal-img-box">
+        <img id="modal-model-img" src="../assets/models/magnetico.jpg" alt="Model Cuddle Me" />
+      </div>
+      <div style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="series-kicker" id="modal-series"></div>
+        <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.1rem;margin-bottom:8px;" id="modal-title"></h2>
+        <div class="price-row">
+          <span class="price-offer" id="modal-offer"></span>
+          <span class="price-retail" id="modal-retail"></span>
+        </div>
+        <ul id="modal-bullets" style="padding-left:18px;font-size:13.5px;color:var(--ink-soft);display:grid;gap:7px;margin-bottom:20px;"></ul>
+        <div class="cta-group">
+          <button class="btn-primary" id="modal-add-btn">Tambah ke Beg</button>
+          <button class="btn-outline" id="close-modal-btn">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING DRAFT SWITCHER -->
+  <div class="draft-switcher">
+    <a href="../index.html">Portal</a>
+    <a class="current" href="../draft-1-atelier/index.html">Draf 1</a>
+    <a href="../draft-2-kinetic/index.html">Draf 2</a>
+    <a href="../draft-3-boutique/index.html">Draf 3</a>
+  </div>
+
+  <script src="../assets/products-data.js"></script>
+  <script>
+    const products = window.CUDDLEME_DATA.products;
+    const featuredIds = ["ultimo-magnetico", "wingme-popart", "wingme-basic", "levana-air", "lite-carrier", "geosfit-air"];
+    let activeProduct = products[0];
+    let activeVariantIdx = 0;
+    let isZoomed = false;
+    let cart = [];
+
+    const rig = document.getElementById('carrier-rig');
+    const stageBox = document.getElementById('stage-box');
+    const heroImg = document.getElementById('hero-carrier-img');
+    const bgWord = document.getElementById('stage-bg-word');
+
+    function renderHero(prod, vIdx = 0, animate = true) {
+      activeProduct = prod;
+      activeVariantIdx = vIdx;
+      const variant = prod.variants[vIdx] || prod.variants[0];
+
+      if (animate) {
+        rig.classList.add('switching');
+        setTimeout(() => {
+          heroImg.src = variant.img;
+          rig.classList.remove('switching');
+        }, 210);
+      } else {
+        heroImg.src = variant.img;
+      }
+
+      bgWord.textContent = prod.shortName;
+      document.getElementById('hero-series').textContent = `${prod.series} · ${prod.badge}`;
+      document.getElementById('hero-title').textContent = prod.name;
+      document.getElementById('hero-offer').textContent = `RM${prod.priceOffer}`;
+      document.getElementById('hero-retail').textContent = `RM${prod.priceRetail}`;
+      document.getElementById('hero-save').textContent = `Jimat RM${prod.priceRetail - prod.priceOffer}`;
+      document.getElementById('hero-desc').textContent = prod.tagline;
+      document.getElementById('active-variant-name').textContent = variant.name;
+      document.getElementById('hero-add-btn').textContent = `Tambah ke Beg — RM${prod.priceOffer}`;
+
+      document.getElementById('hero-specs').innerHTML = `
+        <span class="spec-pill">👶 ${prod.ageLabel}</span>
+        <span class="spec-pill">🔄 ${prod.positions}</span>
+        <span class="spec-pill">🧵 ${prod.material}</span>
+      `;
+
+      // Swatches
+      const swWrap = document.getElementById('hero-swatches');
+      swWrap.innerHTML = prod.variants.map((v, i) => `
+        <button class="swatch-btn ${i === vIdx ? 'active' : ''}" title="${v.name}" data-vidx="${i}">
+          <span style="background:${v.hex}"></span>
+        </button>
+      `).join('');
+      swWrap.querySelectorAll('.swatch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          renderHero(activeProduct, Number(btn.dataset.vidx), true);
+        });
+      });
+
+      // Hotspots
+      const hsLayer = document.getElementById('hotspot-layer');
+      hsLayer.innerHTML = prod.hotspots.map((h, i) => `
+        <button class="hotspot ${i === 1 ? 'active' : ''}" style="left:${h.x}%;top:${h.y}%;" data-hidx="${i}" title="${h.title}">${i + 1}</button>
+      `).join('');
+      const showHs = (idx) => {
+        const h = prod.hotspots[idx];
+        document.getElementById('hs-title').textContent = h.title;
+        document.getElementById('hs-desc').textContent = h.desc;
+        hsLayer.querySelectorAll('.hotspot').forEach((el, j) => el.classList.toggle('active', j === idx));
+      };
+      showHs(1);
+      hsLayer.querySelectorAll('.hotspot').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          showHs(Number(btn.dataset.hidx));
+        });
+      });
+
+      // Rail active state
+      document.querySelectorAll('.rail-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.id === prod.id);
+      });
+    }
+
+    // Build Boutique Rail
+    const railEl = document.getElementById('boutique-rail');
+    railEl.innerHTML = featuredIds.map(id => {
+      const p = products.find(x => x.id === id);
+      return `
+        <div class="rail-item" data-id="${p.id}">
+          <img src="${p.heroCutout}" alt="${p.name}" />
+          <strong>${p.shortName}</strong>
+          <span>RM${p.priceOffer}</span>
+        </div>
+      `;
+    }).join('');
+    railEl.querySelectorAll('.rail-item').forEach(el => {
+      el.addEventListener('click', () => {
+        const p = products.find(x => x.id === el.dataset.id);
+        renderHero(p, 0, true);
+      });
+    });
+
+    // 3D Mouse Tilt on Hero Stage
+    stageBox.addEventListener('mousemove', e => {
+      const r = stageBox.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      rig.style.transform = `rotateY(${nx * 28}deg) rotateX(${-ny * 20}deg)`;
+      bgWord.style.transform = `translate(${-nx * 36}px, ${-ny * 18}px)`;
+    });
+    stageBox.addEventListener('mouseleave', () => {
+      rig.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      bgWord.style.transform = 'translate(0, 0)';
+    });
+
+    document.getElementById('zoom-toggle-btn').addEventListener('click', (e) => {
+      isZoomed = !isZoomed;
+      rig.classList.toggle('zoomed', isZoomed);
+      e.target.textContent = isZoomed ? '↩ Kembali Saiz Asal' : '🔍 Lihat Dekat (3D)';
+    });
+
+    // Editorial Lookbook
+    const lookIds = ["ultimo-magnetico", "levana-air", "wingme-popart"];
+    document.getElementById('lookbook-grid').innerHTML = lookIds.map(id => {
+      const p = products.find(x => x.id === id);
+      return `
+        <article class="look-card">
+          <img src="${p.modelPhoto}" alt="${p.name} Model" />
+          <div class="look-caption">
+            <div>
+              <strong>${p.name} · RM${p.priceOffer}</strong>
+              <span>${p.ageLabel} · ${p.positions}</span>
+            </div>
+            <button class="look-btn" data-look="${p.id}">Lihat 3D</button>
+          </div>
+        </article>
+      `;
+    }).join('');
+    document.querySelectorAll('[data-look]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = products.find(x => x.id === btn.dataset.look);
+        renderHero(p, 0, true);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Full Catalog with Filter & In-card Swatches
+    function renderCatalog(filter = 'all') {
+      const filtered = products.filter(p => {
+        if (filter === 'newborn') return p.newbornReady;
+        if (filter === '4m') return p.id === 'lite-carrier';
+        if (filter === 'ffo') return p.ffoReady;
+        if (filter === 'budget') return p.priceOffer < 150;
+        return true;
+      });
+      const grid = document.getElementById('catalog-grid');
+      grid.innerHTML = filtered.map(p => `
+        <article class="prod-card" data-pid="${p.id}">
+          <div class="prod-media">
+            <span class="prod-badge">${p.badge}</span>
+            <img src="${p.variants[0].img}" alt="${p.name}" class="card-prod-img" />
+          </div>
+          <div class="prod-info">
+            <h3>${p.name}</h3>
+            <div class="prod-meta">${p.ageLabel} · ${p.material}</div>
+            <div class="mini-swatches">
+              ${p.variants.slice(0, 6).map((v, i) => `
+                <button class="mini-dot ${i === 0 ? 'active' : ''}" style="background:${v.hex}" title="${v.name}" data-v="${i}"></button>
+              `).join('')}
+              ${p.variants.length > 6 ? `<span style="font-size:11px;color:var(--ink-soft);align-self:center;">+${p.variants.length - 6}</span>` : ''}
+            </div>
+            <div class="prod-price-row">
+              <div class="prod-price">
+                <strong>RM${p.priceOffer}</strong>
+                <s>RM${p.priceRetail}</s>
+              </div>
+              <button class="btn-add-mini">+ Beg</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('.prod-card').forEach(card => {
+        const p = products.find(x => x.id === card.dataset.pid);
+        let chosen = 0;
+        const img = card.querySelector('.card-prod-img');
+        card.querySelectorAll('.mini-dot').forEach(dot => {
+          dot.addEventListener('click', () => {
+            chosen = Number(dot.dataset.v);
+            img.src = p.variants[chosen].img;
+            card.querySelectorAll('.mini-dot').forEach(d => d.classList.remove('active'));
+            dot.classList.add('active');
+          });
+        });
+        card.querySelector('.prod-media').addEventListener('click', () => openModelModal(p, chosen));
+        card.querySelector('.btn-add-mini').addEventListener('click', () => addToCart(p, chosen));
+      });
+    }
+
+    document.getElementById('filter-bar').querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderCatalog(btn.dataset.filter);
+      });
+    });
+
+    // Modal Model Quick View
+    let modalProd = products[0];
+    let modalVar = 0;
+    function openModelModal(p, vIdx = 0) {
+      modalProd = p;
+      modalVar = vIdx;
+      document.getElementById('modal-model-img').src = p.modelPhoto;
+      document.getElementById('modal-series').textContent = `${p.series} · ${p.positions}`;
+      document.getElementById('modal-title').textContent = p.name;
+      document.getElementById('modal-offer').textContent = `RM${p.priceOffer}`;
+      document.getElementById('modal-retail').textContent = `RM${p.priceRetail}`;
+      document.getElementById('modal-bullets').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+      document.getElementById('model-modal').classList.add('open');
+    }
+    document.getElementById('hero-model-btn').addEventListener('click', () => openModelModal(activeProduct, activeVariantIdx));
+    document.getElementById('close-modal-btn').addEventListener('click', () => document.getElementById('model-modal').classList.remove('open'));
+    document.getElementById('model-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'model-modal') e.target.classList.remove('open');
+    });
+    document.getElementById('modal-add-btn').addEventListener('click', () => {
+      addToCart(modalProd, modalVar);
+      document.getElementById('model-modal').classList.remove('open');
+    });
+
+    // Cart System
+    function addToCart(prod, vIdx = 0) {
+      const variant = prod.variants[vIdx] || prod.variants[0];
+      const existing = cart.find(c => c.id === prod.id && c.variant === variant.name);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, name: prod.name, variant: variant.name, priceOffer: prod.priceOffer, img: variant.img, qty: 1 });
+      renderCart();
+      openCart();
+    }
+    function renderCart() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.priceOffer * i.qty, 0);
+      document.getElementById('bag-count').textContent = count;
+      document.getElementById('cart-total').textContent = `RM${total}`;
+      const wrap = document.getElementById('drawer-items');
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color:var(--ink-soft);text-align:center;margin-top:40px;font-size:14px;">Beg belian anda masih kosong. Pilih mana-mana gendongan Cuddle Me untuk mula.</p>`;
+      } else {
+        wrap.innerHTML = cart.map((item, idx) => `
+          <div class="cart-row">
+            <img src="${item.img}" alt="${item.name}" />
+            <div class="cart-row-info">
+              <strong>${item.name}</strong>
+              <span>${item.variant} · RM${item.priceOffer}</span>
+            </div>
+            <div class="qty-ctrl">
+              <button data-act="dec" data-i="${idx}">-</button>
+              <span>${item.qty}</span>
+              <button data-act="inc" data-i="${idx}">+</button>
+            </div>
+          </div>
+        `).join('');
+        wrap.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            const idx = Number(b.dataset.i);
+            if (b.dataset.act === 'inc') cart[idx].qty++;
+            else {
+              cart[idx].qty--;
+              if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            }
+            renderCart();
+          });
+        });
+      }
+      document.getElementById('wa-checkout-btn').href = window.cuddleMeWhatsAppUrl(cart);
+    }
+    function openCart() {
+      document.getElementById('cart-drawer').classList.add('open');
+      document.getElementById('drawer-backdrop').classList.add('open');
+    }
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.remove('open');
+      document.getElementById('drawer-backdrop').classList.remove('open');
+    }
+    document.getElementById('hero-add-btn').addEventListener('click', () => addToCart(activeProduct, activeVariantIdx));
+    document.getElementById('open-bag-btn').addEventListener('click', openCart);
+    document.getElementById('close-bag-btn').addEventListener('click', closeCart);
+    document.getElementById('drawer-backdrop').addEventListener('click', closeCart);
+
+    // Three.js Warm Luxury Silk Rings & Floating Gold Dust inside Atelier Stage
+    (function initAtelierThree() {
+      const canvas = document.getElementById('atelier-canvas');
+      if (!window.THREE || !canvas) return;
+      const box = document.getElementById('stage-box');
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      const resize = () => {
+        const w = box.clientWidth, h = box.clientHeight;
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.z = 7.5;
+      resize();
+      window.addEventListener('resize', resize);
+
+      const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(2.4, 0.018, 16, 120),
+        new THREE.MeshBasicMaterial({ color: 0xB35C37, transparent: true, opacity: 0.24 })
+      );
+      ring1.rotation.set(1.1, 0.35, 0);
+      scene.add(ring1);
+
+      const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(3.1, 0.012, 16, 120),
+        new THREE.MeshBasicMaterial({ color: 0x6F4A33, transparent: true, opacity: 0.14 })
+      );
+      ring2.rotation.set(0.95, -0.45, 0.2);
+      scene.add(ring2);
+
+      const pGeo = new THREE.BufferGeometry();
+      const pts = new Float32Array(55 * 3);
+      for (let i = 0; i < 55; i++) {
+        pts[i * 3] = (Math.random() - 0.5) * 8;
+        pts[i * 3 + 1] = (Math.random() - 0.5) * 6;
+        pts[i * 3 + 2] = (Math.random() - 0.5) * 4;
+      }
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pts, 3));
+      const dust = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0xB35C37, size: 0.08, transparent: true, opacity: 0.36 }));
+      scene.add(dust);
+
+      let mx = 0, my = 0;
+      box.addEventListener('mousemove', e => {
+        const r = box.getBoundingClientRect();
+        mx = (e.clientX - r.left) / r.width - 0.5;
+        my = (e.clientY - r.top) / r.height - 0.5;
+      });
+      function tick(t) {
+        requestAnimationFrame(tick);
+        ring1.rotation.z = t * 0.0003;
+        ring1.rotation.x = 1.1 + my * 0.45;
+        ring1.rotation.y = 0.35 + mx * 0.55;
+        ring2.rotation.z = -t * 0.0002;
+        ring2.rotation.y = -0.45 - mx * 0.4;
+        dust.rotation.y = t * 0.00012 + mx * 0.25;
+        renderer.render(scene, camera);
+      }
+      tick(0);
+    })();
+
+    // Initialize
+    renderHero(products[0], 0, false);
+    renderCatalog('all');
+    renderCart();
+  </script>
+</body>
+</html>

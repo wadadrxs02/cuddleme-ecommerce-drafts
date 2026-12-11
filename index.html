@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuddle Me Malaysia — 3 Draf Rekaan E-Dagang 3D &amp; Motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #0E0B09;
+      --surface: rgba(255, 248, 242, 0.05);
+      --surface-hover: rgba(255, 248, 242, 0.09);
+      --border: rgba(255, 235, 218, 0.14);
+      --text: #FAF5F0;
+      --muted: #B9AA9E;
+      --warm: #E89A6C;
+      --rose: #DF8CA0;
+      --sage: #8DB893;
+      --gold: #F2C98A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .wrap {
+      position: relative;
+      z-index: 2;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    header {
+      padding: 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-badge {
+      background: #FAF5F0;
+      padding: 8px 14px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .logo-badge img {
+      height: 24px;
+      width: auto;
+      display: block;
+    }
+    .brand-meta {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .brand-meta strong {
+      color: var(--text);
+      display: block;
+      font-size: 14px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(232, 154, 108, 0.14);
+      border: 1px solid rgba(232, 154, 108, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6BE09E;
+      box-shadow: 0 0 10px #6BE09E;
+    }
+
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--warm);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5.4vw, 4.3rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #FFFDFB 0%, #F4D7C0 55%, #E89A6C 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stat-pill {
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .stat-pill span { color: var(--warm); font-weight: 700; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 56px 0 24px;
+    }
+    .section-head h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+    .section-head p { color: var(--muted); font-size: 14px; max-width: 520px; }
+
+    .draft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      perspective: 1400px;
+    }
+    @media (max-width: 980px) {
+      .draft-grid { grid-template-columns: 1fr; }
+    }
+
+    .draft-card {
+      position: relative;
+      border-radius: 26px;
+      background: linear-gradient(160deg, rgba(255,248,242,0.08), rgba(255,248,242,0.02));
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(.22,1,.36,1), border-color 0.25s, box-shadow 0.25s;
+    }
+    .draft-card:hover {
+      border-color: rgba(232, 154, 108, 0.55);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+    }
+    .card-stage {
+      position: relative;
+      height: 290px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 20px;
+    }
+    .stage-1 {
+      background: radial-gradient(circle at 50% 35%, #FAF2EA 0%, #E7D5C6 65%, #C8AE9B 100%);
+    }
+    .stage-2 {
+      background: radial-gradient(circle at 50% 40%, #2C466D 0%, #152136 62%, #0A101C 100%);
+    }
+    .stage-3 {
+      background: radial-gradient(circle at 50% 35%, #FFF7EE 0%, #F7DFD2 62%, #E3C9BC 100%);
+    }
+    .stage-bg-word {
+      position: absolute;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      user-select: none;
+      pointer-events: none;
+      line-height: 0.9;
+    }
+    .stage-1 .stage-bg-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 74px;
+      color: rgba(74, 46, 27, 0.13);
+      top: 22px;
+    }
+    .stage-2 .stage-bg-word {
+      font-family: 'Syne', sans-serif;
+      font-size: 66px;
+      color: rgba(255, 255, 255, 0.12);
+    }
+    .stage-3 .stage-bg-word {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 62px;
+      color: rgba(88, 52, 34, 0.11);
+      bottom: 24px;
+    }
+    .card-stage img {
+      position: relative;
+      z-index: 2;
+      max-height: 220px;
+      width: auto;
+      filter: drop-shadow(0 26px 26px rgba(20, 12, 6, 0.34));
+      transform: translateZ(38px);
+      transition: transform 0.5s cubic-bezier(.22,1,.36,1);
+      animation: floatY 4.5s ease-in-out infinite;
+    }
+    .draft-card:nth-child(2) .card-stage img { animation-delay: -1.5s; }
+    .draft-card:nth-child(3) .card-stage img { animation-delay: -3s; }
+    .draft-card:hover .card-stage img {
+      transform: translateZ(60px) scale(1.07) rotate(-2deg);
+    }
+    @keyframes floatY {
+      0%, 100% { translate: 0 0px; }
+      50% { translate: 0 -10px; }
+    }
+    .stage-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 3;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: rgba(14, 11, 9, 0.78);
+      color: #FAF5F0;
+      backdrop-filter: blur(8px);
+    }
+    .stage-ref {
+      position: absolute;
+      bottom: 12px;
+      right: 14px;
+      z-index: 3;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.85);
+      color: #2C1A11;
+    }
+
+    .card-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-body h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--warm);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 22px;
+      font-size: 13px;
+      color: #E7DCD2;
+    }
+    .feature-list li {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .feature-list li::before {
+      content: "✦";
+      color: var(--warm);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .btn-launch {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      background: #FAF5F0;
+      color: #16100C;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-launch:hover {
+      background: var(--warm);
+      color: #16100C;
+      transform: translateY(-2px);
+    }
+
+    /* Competitor Table & Client Verification */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(12px);
+    }
+    .comp-table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 680px;
+    }
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--warm);
+    }
+    td strong { color: var(--text); }
+    .tier-badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255,255,255,0.08);
+      color: #E7DCD2;
+    }
+    .highlight-row {
+      background: rgba(232, 154, 108, 0.11);
+    }
+    .highlight-row td { border-bottom: none; }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    @media (max-width: 900px) {
+      .check-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .check-grid { grid-template-columns: 1fr; }
+    }
+    .check-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .check-box .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .check-box h4 { font-size: 14px; margin-bottom: 6px; }
+    .check-box p { font-size: 12.5px; color: var(--muted); }
+
+    footer {
+      margin: 64px 0 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="noise-overlay"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand-pill">
+        <div class="logo-badge">
+          <img src="./assets/logo-cuddleme.png" alt="Cuddle Me Malaysia" />
+        </div>
+        <div class="brand-meta">
+          <strong>Cadangan Rekaan E-Dagang · cuddlemebaby.com</strong>
+          Disiapkan khas untuk Rozie (@cuddlemebabyworld)
+        </div>
+      </div>
+      <div class="status-chip">
+        <span class="status-dot"></span>
+        3 Konsep Interaktif 3D + Motion Sedia Untuk Semakan
+      </div>
+    </header>
+
+    <section class="hero">
+      <span class="eyebrow">Kajian Pesaing + 3 Konsep 3D Interaktif</span>
+      <h1>PILIH GAYA KEDAI CUDDLE ME BAHARU</h1>
+      <p>
+        Ketiga-tiga draf ini dibina berdasarkan kajian pesaing kedai bayi tempatan &amp; global,
+        menggabungkan pergerakan 3D interaktif ala PrettySites bersama katalog sebenar,
+        harga in-store offer terkini (RM69–RM286), dan pengalaman beli-belah pantas untuk ibu bapa Malaysia.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-pill"><span>10</span> Model Aktif Sahaja</div>
+        <div class="stat-pill"><span>RM69 – RM286</span> Harga Offer Terkini</div>
+        <div class="stat-pill"><span>0</span> Corak Dipangkah / Habis Stok</div>
+        <div class="stat-pill"><span>3D WebGL</span> + Beg Belian &amp; WhatsApp</div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>3 Draf Rekaan Interaktif Untuk Dipilih</h2>
+        <p>Gerakkan tetikus pada kad di bawah dan klik untuk teroka laman penuh setiap konsep (berfungsi di desktop &amp; telefon).</p>
+      </div>
+    </div>
+
+    <section class="draft-grid">
+      <!-- DRAF 1 -->
+      <article class="draft-card tilt-card">
+        <div class="card-stage stage-1">
+          <span class="stage-tag">Draf 01 · Editorial Mewah</span>
+          <div class="stage-bg-word">Atelier</div>
+          <img src="./assets/carriers/magnetico-denim.png" alt="Ultimo Magnetico 3D Stage" />
+          <span class="stage-ref">Gaya: Four in Hand + Artipoppe</span>
+        </div>
+        <div class="card-body">
+          <h3>Atelier Stage 3D</h3>
+          <div class="card-sub">Butik Premium Hangat &amp; Eksplorasi Produk Dekat</div>
+          <p class="card-desc">
+            Susun atur editorial mewah bertona krim &amp; koko jenama Cuddle Me. Fokus pada pentas 3D produk terapung dengan titik info ergonomik dan rel butik berayun.
+          </p>
+          <ul class="feature-list">
+            <li>Pentas 3D interaktif dengan mod <strong>Lihat Dekat (Zoom 3D)</strong> &amp; 3 hotspot ciri</li>
+            <li>Rel butik berayun: klik model untuk naik terus ke pentas utama</li>
+            <li>Tukar warna/corak secara langsung pada carrier 3D + Beg Belian</li>
+          </ul>
+          <a class="btn-launch" href="./draft-1-atelier/index.html">
+            Buka Draf 1 — Atelier Stage 3D →
+          </a>
+        </div>
+      </article>
+
+      <!-- DRAF 2 -->
+      <article class="draft-card tilt-card">
+        <div class="card-stage stage-2">
+          <span class="stage-tag">Draf 02 · Kinetik Berani</span>
+          <div class="stage-bg-word">WINGME</div>
+          <img src="./assets/carriers/wingme-pop-classic.png" alt="Wingme Pop Art Kinetic 3D" />
+          <span class="stage-ref">Gaya: OFFFORM + FIRN</span>
+        </div>
+        <div class="card-body">
+          <h3>Kinetic World 3D</h3>
+          <div class="card-sub">Karousel 3D Berubah Dunia &amp; Gelungsur Berat Bayi</div>
+          <p class="card-desc">
+            Gaya pelancaran jenama moden paling menonjol di pasaran bayi Malaysia. Setiap carrier membawa dunia warna, cahaya 3D WebGL, dan tipografi besar tersendiri.
+          </p>
+          <ul class="feature-list">
+            <li>Karousel 3D berubah atmosfera warna &amp; cincin WebGL bagi setiap model</li>
+            <li>Tipografi raksasa berlapis di belakang carrier 3D yang bergerak ikut kursor</li>
+            <li><strong>Gelungsur Berat Bayi (2–25 kg)</strong> yang tapis padanan carrier secara langsung</li>
+          </ul>
+          <a class="btn-launch" href="./draft-2-kinetic/index.html">
+            Buka Draf 2 — Kinetic World 3D →
+          </a>
+        </div>
+      </article>
+
+      <!-- DRAF 3 -->
+      <article class="draft-card tilt-card">
+        <div class="card-stage stage-3">
+          <span class="stage-tag">Draf 03 · Mesra &amp; Ceria</span>
+          <div class="stage-bg-word">Cuddle</div>
+          <img src="./assets/carriers/lite-camping.png" alt="Lite Carrier Floating Boutique" />
+          <span class="stage-ref">Gaya: Pocket Garden + Dusk Supply</span>
+        </div>
+        <div class="card-body">
+          <h3>Floating Boutique 3D</h3>
+          <div class="card-sub">Kad 3D Terapung Boleh Terbalik &amp; Bilik Padanan Ibu</div>
+          <p class="card-desc">
+            Estetika butik ibu moden yang hangat, ceria dan sangat mudah difahami. Pembeli boleh klik kad carrier terapung untuk terbalikkan 3D dan lihat spesifikasi penuh.
+          </p>
+          <ul class="feature-list">
+            <li>Kad carrier terapung 3D — klik untuk <strong>pusing 180°</strong> lihat berat, fabrik &amp; harga</li>
+            <li><strong>Bilik Padanan Interaktif</strong> ikut umur bayi &amp; keutamaan fabrik sejuk</li>
+            <li>Galeri khas <strong>8 rekaan ekstra Lite Carrier</strong> + kalkulator penjimatan offer</li>
+          </ul>
+          <a class="btn-launch" href="./draft-3-boutique/index.html">
+            Buka Draf 3 — Floating Boutique 3D →
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Ringkasan Kajian Pesaing Kedai Bayi</h2>
+        <p>Perbandingan pesaing tempatan &amp; global yang menjadi asas strategi UX untuk menaikkan jualan cuddlemebaby.com.</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <div class="comp-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Jenama / Kedai</th>
+              <th>Kategori</th>
+              <th>Kelebihan Utama UX Mereka</th>
+              <th>Peluang Untuk Cuddle Me Menang</th>
+            </tr>
+          </thead>
+          <tbody id="comp-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div>
+        <h2>Semakan Data Sebenar Client (Sudah Dikemas Kini)</h2>
+        <p>Semua nota pembetulan daripada WhatsApp &amp; fail Google Drive telah diterapkan dalam ketiga-tiga draf.</p>
+      </div>
+    </div>
+
+    <section class="check-grid">
+      <div class="check-box">
+        <div class="num">01</div>
+        <h4>Pembetulan Lite Carrier</h4>
+        <p>Dikemas kini kepada <strong>7kg–20kg (4 bulan ke atas)</strong> dan material <strong>Cotton Bamboo</strong>, termasuk 8 corak tambahan.</p>
+      </div>
+      <div class="check-box">
+        <div class="num">02</div>
+        <h4>Harga In-Store Offer</h4>
+        <p>Semua harga dipaparkan dengan harga retail dipotong: Geosfit RM69, Wrapper RM81, Lite RM114, Levana RM139, Ultimo RM220–229, Wingme RM263–286.</p>
+      </div>
+      <div class="check-box">
+        <div class="num">03</div>
+        <h4>Corak Dipangkah Dibuang</h4>
+        <p>Tiada WCSSC Ultimo, tiada Wingme Woven Heritage, tiada Safari Taupe, Houndstooth Grey, Feather Geosfit, atau corak Levana yang dipangkah.</p>
+      </div>
+      <div class="check-box">
+        <div class="num">04</div>
+        <h4>Sedia Integrasi Checkout</h4>
+        <p>Beg belian interaktif lengkap dengan paparan FPX, DuitNow, Atome, GrabPay serta butang terus WhatsApp <strong>@cuddlemebabyworld</strong>.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Cadangan Rekaan E-Dagang Cuddle Me Malaysia (<strong>cuddlemebaby.com</strong>)</div>
+      <div>Dibina khusus untuk pembentangan client · Semua aset produk daripada katalog rasmi Cuddle Me</div>
+    </footer>
+  </div>
+
+  <script src="./assets/products-data.js"></script>
+  <script>
+    // Populate competitor comparison table
+    const tbody = document.getElementById('comp-tbody');
+    const rows = window.CUDDLEME_DATA.competitors.map(c => `
+      <tr>
+        <td><strong>${c.brand}</strong></td>
+        <td><span class="tier-badge">${c.tier}</span></td>
+        <td>${c.strength}</td>
+        <td>${c.gap}</td>
+      </tr>
+    `).join('');
+    tbody.innerHTML = rows + `
+      <tr class="highlight-row">
+        <td><strong>Cuddle Me (Cadangan Baharu)</strong></td>
+        <td><span class="tier-badge" style="background:rgba(232,154,108,0.28);color:#FFD9BA;">D2C 3D + Motion</span></td>
+        <td><strong>Gabungan terbaik:</strong> visual 3D editorial setaraf Artipoppe + panduan M-Shape ala Ergobaby + harga offer RM69–RM286 &amp; FPX/DuitNow/WhatsApp mesra ibu Malaysia.</td>
+        <td><strong>Kelebihan mutlak:</strong> Satu-satunya kedai baby carrier di Malaysia dengan pengalaman 3D interaktif yang meyakinkan pembeli tanpa perlu tunggu balasan chat.</td>
+      </tr>
+    `;
+
+    // 3D Tilt Cards
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `rotateY(${x * 11}deg) rotateX(${-y * 10}deg) translateY(-6px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0)';
+      });
+    });
+
+    // Subtle Three.js warm floating bokeh/particles backdrop
+    (function initThree() {
+      const canvas = document.getElementById('bg-canvas');
+      if (!window.THREE || !canvas) return;
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 8;
+
+      const count = 90;
+      const geo = new THREE.BufferGeometry();
+      const pos = new Float32Array(count * 3);
+      const colors = new Float32Array(count * 3);
+      const palette = [
+        new THREE.Color('#E89A6C'),
+        new THREE.Color('#F2C98A'),
+        new THREE.Color('#DF8CA0'),
+        new THREE.Color('#8DB893')
+      ];
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 20;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 8;
+        const c = palette[i % palette.length];
+        colors[i * 3] = c.r;
+        colors[i * 3 + 1] = c.g;
+        colors[i * 3 + 2] = c.b;
+      }
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      const mat = new THREE.PointsMaterial({ size: 0.11, vertexColors: true, transparent: true, opacity: 0.55 });
+      const points = new THREE.Points(geo, mat);
+      scene.add(points);
+
+      const ringGeo = new THREE.TorusGeometry(3.8, 0.015, 16, 120);
+      const ringMat = new THREE.MeshBasicMaterial({ color: 0xE89A6C, transparent: true, opacity: 0.18 });
+      const ring = new THREE.Mesh(ringGeo, ringMat);
+      ring.rotation.x = 1.15;
+      scene.add(ring);
+
+      let mx = 0, my = 0;
+      window.addEventListener('mousemove', e => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 1.2;
+        my = (e.clientY / window.innerHeight - 0.5) * 1.2;
+      });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate(t) {
+        requestAnimationFrame(animate);
+        points.rotation.y = t * 0.00008 + mx * 0.25;
+        points.rotation.x = t * 0.00004 + my * 0.2;
+        ring.rotation.z = t * 0.00025;
+        ring.rotation.x = 1.15 + my * 0.3;
+        ring.rotation.y = mx * 0.3;
+        renderer.render(scene, camera);
+      }
+      animate(0);
+    })();
+  </script>
+</body>
+</html>
